@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="MiniCalc+/MiniCalc+.vcxproj" Id="4455b911-29a8-4e82-b559-7b9a576bfcde" />
+</Solution>
