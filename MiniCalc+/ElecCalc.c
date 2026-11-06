@@ -11,10 +11,10 @@ void to_lowercase(char* str) { //To convert any sentence to lower case.
     for (int i = 0; str[i] != '\0'; i++) {
         str[i] = tolower((unsigned char)str[i]);
     }
-} // Fixed missing closing brace
+}
 
 float ElecCalc(int new_index, int old_index, int trans_coeff, char* sub_type, float t1, float t2, float t3, float t4, float discount, float other_taxes_services, float REPE, float RGPE, float contract_kw, float contribution) {
-    float final_value = 0; // The final bil lamount including all tarifs
+    float final_value = 0; // The final bill lamount including all tarifs
     float consumption = 0; // Consumption in Kwh
     float raw_price = 0; // Price without any tarifs
     float subscription_value; // Used by Sonelgaz  (a tarif)

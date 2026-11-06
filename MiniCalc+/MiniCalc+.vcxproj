@@ -143,6 +143,12 @@
     <ClCompile Include="ElecCalc.c" />
     <ClCompile Include="GazCalc.c" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\Desktop\Sonelgaz facture.docx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\..\Desktop\important.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
