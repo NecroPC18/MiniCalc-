@@ -140,8 +140,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="ElecCalc.c" />
-    <ClCompile Include="GazCalc.c" />
+    <ClCompile Include="new_elec_gaz.c" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\..\..\Desktop\Sonelgaz facture.docx" />
