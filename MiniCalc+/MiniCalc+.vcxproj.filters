@@ -13,7 +13,7 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="Fichiers sources\assests">
+    <Filter Include="assests">
       <UniqueIdentifier>{df3cca20-9638-4a77-a92f-b761c8809a30}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -27,12 +27,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\..\..\Desktop\Sonelgaz facture.docx">
-      <Filter>Fichiers sources\assests</Filter>
+      <Filter>assests</Filter>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Text Include="..\..\..\..\Desktop\important.txt">
-      <Filter>Fichiers sources\assests</Filter>
-    </Text>
   </ItemGroup>
 </Project>

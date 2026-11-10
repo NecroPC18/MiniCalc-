@@ -22,7 +22,7 @@ float ElecCalc(int new_index, int old_index, int trans_coeff, char* sub_type, fl
     float fixed_tax = 0;
     float habitation_tax; // Chnages from normal homes to establishements
     // float special_discounts; // Unused variable removed
-    float HT;
+    float HT; //Fixed subscription.
     float TTC; // Fixed typo from TCC to TTC
     if (new_index == 0 || old_index == 0) return -1;
     if (new_index < old_index) return -1;
