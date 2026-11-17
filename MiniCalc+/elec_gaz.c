@@ -1,20 +1,24 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
-#include <string.h> //Required for strcmp
+#include <string.h> // Required for strcmp
+#include <db_operations.h> //This header file is used to manipulate db operations
+#include <BillTypes.h> // This header file is used to define the bill structure
+ElecGazBill bill = { 0 }; // This is our custom type that will hold all the information about a bill.
+// This varibale should be globale to be used in all the functions and it will be filled with the calculated values of the bill in each stage
 int main() {
 
     return 0;
 }
 
-void to_lowercase(char* str) { //To convert any sentence to lower case.
+void to_lowercase(char* str) { // To convert any sentence to lower case.
     for (int i = 0; str[i] != '\0'; i++) {
         str[i] = tolower((unsigned char)str[i]);
     }
 }
 float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* tva19)
 {
-    int consumption = (new_index - old_index) * 9.38; //Consumption in thermie unit.
+    int consumption = (new_index - old_index) * 9.38; // Consumption in thermie unit.
     float gaz_tva9 = 0;
     float gaz_tva19 = 0;
     float total_price = 0;
@@ -26,21 +30,25 @@ float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* 
         if (sub_type == "23m") {
             if (consumption <= 1125) {
                 t_price = consumption * 0.1682;
+				bill.t1_gaz = t_price;
                 raw_price += t_price;
                 gaz_tva9 += t_price * 0.09;
             }
             else if (consumption > 1125 && consumption <= 2500) {
                 t_price = 1125 * 0.1582 + (consumption - 1125) * 0.1682;
+                bill.t2_gaz = t_price;
                 raw_price += t_price;
                 gaz_tva9 += t_price * 0.09;
             }
             else if (consumption > 2500 && consumption <= 7500) {
                 t_price = 1125 * (0.1682 + 0.3245) + (consumption - 2500) * 0.4025;
+                bill.t3_gaz = t_price;
                 raw_price += t_price;
                 gaz_tva19 += t_price * 0.19;
             }
             else {
                 t_price = 1125 * (0.1682 + 0.3245 + 0.4025) + (consumption - 1125 * 3) * 0.4599;
+                bill.t4_gaz = t_price;
                 raw_price += t_price;
                 gaz_tva19 += t_price * 0.19;
             }
@@ -48,16 +56,19 @@ float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* 
         else {
             if (consumption <= 2500) {
                 t_price = consumption * 0.3245;
+                bill.t1_gaz = t_price;
                 raw_price += t_price;
                 gaz_tva9 += t_price * 0.09;
             }
             else if (consumption > 2500 && consumption <= 7500) {
                 t_price = 2500 * 0.3245 + (consumption - 2500) * 0.4025;
+				bill.t2_gaz = t_price;
                 raw_price += t_price;
                 gaz_tva19 += t_price * 0.19;
             }
             else {
                 t_price = 2500 * (0.3245 + 0.4025) + (consumption - 2500 * 2) * 0.4599;
+                bill.t3_gaz = t_price;
                 raw_price += t_price;
                 gaz_tva19 += t_price * 0.19;
             }
@@ -65,10 +76,10 @@ float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* 
         *tva9 += gaz_tva9 * 0.09;
         *tva19 += gaz_tva19 * 0.19;
         HT = raw_price;
-        return HT;
+        // return HT;
     }
 }
-float ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz_old_index, char* sub_type, float discount, float other_taxes_services, float REPE, float RGPE, float contract_kw, float contribution) {
+void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz_old_index, char* sub_type, float discount, float other_taxes_services, float REPE, float RGPE, float contract_kw, float contribution) {
     float final_value = 0; // The final bill lamount including all tarifs
     float consumption = 0; // Consumption in Kwh
     float raw_price = 0; // Price without any tarifs
@@ -86,6 +97,10 @@ float ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int ga
     if (elec_new_index == 0 || elec_old_index == 0) return -1;
     if (elec_new_index < elec_old_index) return -1;
     consumption = (elec_new_index - elec_old_index) * 1;
+	bill.new_elec_index = elec_new_index;
+	bill.old_elec_index = elec_old_index;
+	bill.old_gaz_index = gaz_old_index;
+	bill.new_gaz_index = gaz_new_index;
     // to_lowercase(sub_type);
     // Fixed string comparison and char array argument
     if (strcmp(sub_type, "54m") == 0) {
@@ -106,7 +121,7 @@ float ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int ga
             float t_price;
             t_price = 125 * 1.7787 + 125 * 4.1789 + (consumption - 250) * 4.8120;
             raw_price += t_price;
-            tva19 += t_price * 0.19; // Fixed 19/100 integer division
+            tva19 += t_price * 0.19;
         }
         else {
             float t_price;
@@ -121,19 +136,18 @@ float ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int ga
         if (consumption <= 250) {
             t_price = consumption * 4.1789;
             raw_price += t_price;
-            tva9 += t_price * 0.09; // Fixed missing semicolon and division
+            tva9 += t_price * 0.09; 
         }
         else if (consumption > 250 && consumption < 1000) {
-            t_price = 250 * 4.1789 + (consumption - 250) * 4.8120; // Changed += to =
+            t_price = 250 * 4.1789 + (consumption - 250) * 4.8120;
             raw_price += t_price;
             tva19 += t_price * 0.19; // Fixed missing semicolon
         }
         else if (consumption >= 1000) { // Fixed missing parenthesis and made it >=
             t_price = 250 * (4.1789 + 4.8120) + (consumption - 1000) * 5.4796; // Fixed missing multiplication *
             raw_price += t_price;
-            tva19 += t_price * 0.19; // Fixed missing semicolon
+            tva19 += t_price * 0.19;
         }
-
         RedevanceHT = 4.37 * 3 * contract_kw + 28.5; //Calculated by: the agreed amount of electricity voltage *4.37 for the mounth + a fixed gaz subscription.
 		total_tva9 =(tva9 + RedevanceHT) * 0.09;
 		total_tva19 = tva19 * 0.19;
@@ -146,5 +160,15 @@ float ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int ga
     HT = raw_price + gaz_amount + other_taxes_services+fixed_tax;
     TTC = HT+total_tva+fixed_tax+habitation_tax+contribution+REPE+RGPE;
     final_value = TTC + 36; //36 represents the 'tembre' value.
-    return final_value;
+    //Complete all the bill structure with the calculated values.
+    bill.habit_tax = habitation_tax; 
+	bill.fixed_ht = RedevanceHT;
+	bill.ht = HT;
+	bill.fixed_consump = fixed_tax;
+	bill.total_tva9 = total_tva9;
+	bill.total_tva19 = total_tva19;
+	bill.ttc = final_value;
+	bill.repe = REPE;
+	bill.rgpe = RGPE;
+   // return final_value;
 }
