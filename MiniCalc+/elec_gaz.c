@@ -28,13 +28,13 @@ float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* 
     if (consumption > 0) { // Check for negative consumption!
         float t_price = 0; // It represents the current tranch price.
         if (sub_type == "23m") {
-            if (consumption <= 1125) {
+            if (consumption <= 1125) {  //the prof demande de declare des constant in place of using numbers to make easier the modification from rami
                 t_price = consumption * 0.1682;
 				bill.t1_gaz = t_price;
                 raw_price += t_price;
                 gaz_tva9 += t_price * 0.09;
             }
-            else if (consumption > 1125 && consumption <= 2500) {
+            else if (consumption > 1125 && consumption <= 2500) { // we can not use the condition >1125
                 t_price = 1125 * 0.1582 + (consumption - 1125) * 0.1682;
                 bill.t2_gaz = t_price;
                 raw_price += t_price;
@@ -44,7 +44,7 @@ float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* 
                 t_price = 1125 * (0.1682 + 0.3245) + (consumption - 2500) * 0.4025;
                 bill.t3_gaz = t_price;
                 raw_price += t_price;
-                gaz_tva19 += t_price * 0.19;
+                gaz_tva19 += t_price * 0.19;  //this is not a problem in code but i want ask you is the tva is in form the price of t1 and t2 *0.09 and t3 and t4 * 0.19
             }
             else {
                 t_price = 1125 * (0.1682 + 0.3245 + 0.4025) + (consumption - 1125 * 3) * 0.4599;
@@ -150,13 +150,13 @@ void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz
         }
         RedevanceHT = 4.37 * 3 * contract_kw + 28.5; //Calculated by: the agreed amount of electricity voltage *4.37 for the mounth + a fixed gaz subscription.
 		total_tva9 =(tva9 + RedevanceHT) * 0.09;
-		total_tva19 = tva19 * 0.19;
+		total_tva19 = tva19 * 0.19; //multiplication in 0.019 twice ?? 
 		total_tva += total_tva9 + total_tva19;
 		if (consumption > 70 && consumption < 100) fixed_tax = 25; //Fixed tax is a tax that is applied to all consumers based on their consumption.
         if (consumption > 190 && consumption < 390) fixed_tax += 50;
         if (consumption > 390) fixed_tax += 100;
     }
-	float gaz_amount = GazCalc(gaz_new_index, gaz_old_index, sub_type, &total_tva9, &total_tva19);
+	float gaz_amount = GazCalc(gaz_new_index, gaz_old_index, sub_type, &total_tva9, &total_tva19); // the gaz function does not return a value and if u want to use the return value of gaz function u can only use only one parameter and put in it the called function in place of 2 parameters old index gaz and new index gaz
     HT = raw_price + gaz_amount + other_taxes_services+fixed_tax;
     TTC = HT+total_tva+fixed_tax+habitation_tax+contribution+REPE+RGPE;
     final_value = TTC + 36; //36 represents the 'tembre' value.
@@ -170,5 +170,6 @@ void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz
 	bill.ttc = final_value;
 	bill.repe = REPE;
 	bill.rgpe = RGPE;
-   // return final_value;
+   // return final_value; 
+	// also does not return value ?? maybe you mean it
 }
