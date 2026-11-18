@@ -30,14 +30,14 @@ void waterbill(int water_new_index, int water_old_index, float* tva9,const char 
 	printf("type 3 for: Industrial consumer\n");
 	scanf("%d", &consumertype);
 	//the condition of consumption_amount
-	consumption_amount = water_new_index - water_old_index;
+	consumption_amount = water_new_index - water_old_index; // check <0
 	if (consumertype == 1) {
 		fixed_water_fee = 240;
 		fixed_sanitation_fee = 60;
 		consumer_type = "domestic consumer";
 		if (consumption_amount <= 25)
 		{
-			tranche1 = consumption_amount;
+			tranche1 = consumption_amount;    //we can write less code by give tranch 1 2 3 4 the value 0 in the declaration from rami 
 			tranche2 = 0;
 			tranche3 = 0;
 			tranche4 = 0;
