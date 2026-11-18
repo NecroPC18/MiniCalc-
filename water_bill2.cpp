@@ -30,7 +30,7 @@ void waterbill(int water_new_index, int water_old_index, float* tva9,const char 
 	printf("type 3 for: Industrial consumer\n");
 	scanf("%d", &consumertype);
 	//the condition of consumption_amount
-	consumption_amount = water_new_index - water_old_index; // check <0
+	consumption_amount = water_new_index - water_old_index; // check <0 from rami
 	if (consumertype == 1) {
 		fixed_water_fee = 240;
 		fixed_sanitation_fee = 60;
