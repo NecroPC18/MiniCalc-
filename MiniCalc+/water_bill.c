@@ -14,7 +14,7 @@ void WaterBillCalc(int water_new_index, int water_old_index, float* tva9,const c
 	float water_cost; // progressive price of water
 	float sanitation_cost; // progressive price of sanitation
 	int consumertype;//
-	float tranche1, tranche2, tranche3, tranche4;//
+	float tranche1=0, tranche2=0, tranche3=0, tranche4=0;//
 	float water_tranche1_cost, water_tranche2_cost;//
 	float water_tranche3_cost, water_tranche4_cost;//
 	float management_fee;
@@ -36,24 +36,18 @@ void WaterBillCalc(int water_new_index, int water_old_index, float* tva9,const c
 		consumer_type = "domestic consumer";
 		if (consumption_amount <= 25)
 		{
-			tranche1 = consumption_amount;    //we can write less code by give tranch 1 2 3 4 the value 0 in the declaration from rami 
-			tranche2 = 0;
-			tranche3 = 0;
-			tranche4 = 0;
+			tranche1 = consumption_amount;  
 		}
 		else if (consumption_amount <= 55)
 		{
 			tranche1 = 25;
 			tranche2 = consumption_amount - 25;
-			tranche3 = 0;
-			tranche4 = 0;
 		}
 		else if (consumption_amount <= 82)
 		{
 			tranche1 = 25;
 			tranche2 = 30;
 			tranche3 = consumption_amount - 55;
-			tranche4 = 0;
 		}
 		else
 		{
