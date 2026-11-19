@@ -72,7 +72,6 @@ int SaveWaterDB(WaterBill bill) {
     sqlite3* db = NULL;
     sqlite3_stmt* stmt = NULL;
     int rc;
-
     // Open the SQLite database
     rc = sqlite3_open("MiniCalcDb+.db", &db);
     if (rc != SQLITE_OK) {
@@ -88,7 +87,7 @@ int SaveWaterDB(WaterBill bill) {
         "t1_s, t2_s, t3_s, t4_s, "
         "water_cost, sanitation_cost, ht, "
         "management_fee, quality_fee, economy_fee, "
-        "fixed_sanitaion_fee, fixed_water_fee, "
+        "fixed_sanitation_fee, fixed_water_fee, "
         "total_taxes, ttc, tva"
         ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
 
@@ -135,8 +134,49 @@ int SaveWaterDB(WaterBill bill) {
         sqlite3_close(db);
         return rc;
     }
-
     // Clean up and return success
+    sqlite3_finalize(stmt);
+    sqlite3_close(db);
+    return SQLITE_OK;
+}
+int InsertUser(int id, int elec_counter_id, int gaz_counter_id, int water_counter_id, char* name, char* family_name)
+{
+    // Implementation for inserting user into the database
+    sqlite3* db = NULL;
+    sqlite3_stmt* stmt = NULL;
+    int rc;
+    // Open the SQLite database
+    rc = sqlite3_open("MiniCalcDb+.db", &db);
+    if (rc != SQLITE_OK) {
+        fprintf(stderr, "Cannot open database: %s\n", sqlite3_errmsg(db));
+        sqlite3_close(db);
+        return rc;
+    }
+    const char* insert_sql = "INSERT INTO clients ("
+        "name, family_name, id, elec_counter_id, gaz_counter_id, water_counter_id"
+        ") VALUES (?, ?, ?, ?, ?, ?);";
+    rc = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
+    if (rc != SQLITE_OK) {
+        fprintf(stderr, "Prepare failed: %s\n", sqlite3_errmsg(db));
+        sqlite3_finalize(stmt);
+        sqlite3_close(db);
+        return rc;
+    }
+    sqlite3_bind_text(stmt, 1, name, -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 2, family_name, -1, SQLITE_STATIC);
+    sqlite3_bind_int(stmt, 3, id);
+    sqlite3_bind_int(stmt, 4, elec_counter_id);
+    sqlite3_bind_int(stmt, 5, gaz_counter_id);
+    sqlite3_bind_int(stmt, 6, water_counter_id );
+    // Execute query
+    rc = sqlite3_step(stmt);
+    if (rc != SQLITE_DONE) {
+        fprintf(stderr, "User info insert failed: %s\n", sqlite3_errmsg(db));
+        sqlite3_finalize(stmt);
+        sqlite3_close(db);
+        return rc;
+    }
+    // Clean up and return if there was a success or not.
     sqlite3_finalize(stmt);
     sqlite3_close(db);
     return SQLITE_OK;
