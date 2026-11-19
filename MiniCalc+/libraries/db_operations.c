@@ -13,7 +13,6 @@ int SaveElecGazDB(ElecGazBill bill) {
         sqlite3_close(db);
         return rc;
     }
-
     //This block here prepares the SQL query to insert the data into the elec_gaz_biils table
     const char* insert_sql = "INSERT INTO elec_gaz_bills ("
         "client_id, facture_id, new_elec_index, old_elec_index, "
@@ -22,14 +21,12 @@ int SaveElecGazDB(ElecGazBill bill) {
         "total_tva9, total_tva19, total_tva, fixed_consump, "
         "habit_tax, contrib, repe, rgpe, ttc, delay"
         ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
-
     rc = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
     if (rc != SQLITE_OK) {
         fprintf(stderr, "Prepare failed: %s\n", sqlite3_errmsg(db));
         sqlite3_close(db);
         return rc;
     }
-
     //This block here replaces the placeholders in the SQL query with the actual values passed to the function.
     sqlite3_bind_int(stmt, 1, bill.client_id);
     sqlite3_bind_int(stmt, 2, bill.facture_id);
@@ -58,17 +55,88 @@ int SaveElecGazDB(ElecGazBill bill) {
     sqlite3_bind_double(stmt, 25, bill.rgpe);
     sqlite3_bind_double(stmt, 26, bill.ttc);
     sqlite3_bind_int(stmt, 27, bill.delay);
-
-    //Here, we execute the command into the sqlite3 engine, and check for errors
+    //Here, we execute the command into the sqlite3 engine and check for errors
     rc = sqlite3_step(stmt);
     if (rc != SQLITE_DONE) {
-        fprintf(stderr, "Insert failed: %s\n", sqlite3_errmsg(db));
+        fprintf(stderr, "ElecGaz bill info insert failed: %s\n", sqlite3_errmsg(db));
+        sqlite3_finalize(stmt);
+        sqlite3_close(db);
+        return rc;
+    }
+    //Close the connection and return the status code "SQLITE_OK"
+    sqlite3_finalize(stmt);
+    sqlite3_close(db);
+    return SQLITE_OK;
+}
+int SaveWaterDB(WaterBill bill) {
+    sqlite3* db = NULL;
+    sqlite3_stmt* stmt = NULL;
+    int rc;
+
+    // Open the SQLite database
+    rc = sqlite3_open("MiniCalcDb+.db", &db);
+    if (rc != SQLITE_OK) {
+        fprintf(stderr, "Cannot open database: %s\n", sqlite3_errmsg(db));
+        sqlite3_close(db);
+        return rc;
+    }
+
+    // Prepare the SQL query to insert data into water_bills (25 columns)
+    const char* insert_sql = "INSERT INTO water_bills ("
+        "client_id, facture_id, counter_id, new_index, old_index, consumption, "
+        "t1_w, t2_w, t3_w, t4_w, "
+        "t1_s, t2_s, t3_s, t4_s, "
+        "water_cost, sanitation_cost, ht, "
+        "management_fee, quality_fee, economy_fee, "
+        "fixed_sanitaion_fee, fixed_water_fee, "
+        "total_taxes, ttc, tva"
+        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+
+    rc = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
+    if (rc != SQLITE_OK) {
+        fprintf(stderr, "Prepare failed: %s\n", sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         sqlite3_close(db);
         return rc;
     }
 
-    //Close the connection and return the status code "SQLITE_OK".
+    // Bind values to placeholders (1-indexed)
+    sqlite3_bind_int(stmt, 1, bill.client_id);
+    sqlite3_bind_int(stmt, 2, bill.facture_id); // use sqlite3_bind_int64 if facture_id can exceed 32-bit int
+    sqlite3_bind_int(stmt, 3, bill.counter_id);
+    sqlite3_bind_int(stmt, 4, bill.new_water_index);
+    sqlite3_bind_int(stmt, 5, bill.old_water_index);
+    sqlite3_bind_int(stmt, 6, bill.consumption);
+    sqlite3_bind_double(stmt, 7, bill.t1_w);
+    sqlite3_bind_double(stmt, 8, bill.t2_w);
+    sqlite3_bind_double(stmt, 9, bill.t3_w);
+    sqlite3_bind_double(stmt, 10, bill.t4_w);
+    sqlite3_bind_double(stmt, 11, bill.t1_s);
+    sqlite3_bind_double(stmt, 12, bill.t2_s);
+    sqlite3_bind_double(stmt, 13, bill.t3_s);
+    sqlite3_bind_double(stmt, 14, bill.t4_s);
+    sqlite3_bind_double(stmt, 15, bill.water_cost);
+    sqlite3_bind_double(stmt, 16, bill.sanitation_cost);
+    sqlite3_bind_double(stmt, 17, bill.ht);
+    sqlite3_bind_double(stmt, 18, bill.management_fee);
+    sqlite3_bind_double(stmt, 19, bill.water_quality_fee);
+    sqlite3_bind_double(stmt, 20, bill.water_economy_fee);
+    sqlite3_bind_double(stmt, 21, bill.fixed_sanitation_fee);
+    sqlite3_bind_double(stmt, 22, bill.fixed_water_fee);
+    sqlite3_bind_double(stmt, 23, bill.fixed_sanitation_fee+ bill.fixed_water_fee+ bill.water_economy_fee+ bill.water_quality_fee + bill.management_fee);
+    sqlite3_bind_double(stmt, 24, bill.ttc);
+    sqlite3_bind_double(stmt, 25, bill.tva9);
+
+    // Execute statement
+    rc = sqlite3_step(stmt);
+    if (rc != SQLITE_DONE) {
+        fprintf(stderr, "Water bill info insert failed: %s\n", sqlite3_errmsg(db));
+        sqlite3_finalize(stmt);
+        sqlite3_close(db);
+        return rc;
+    }
+
+    // Clean up and return success
     sqlite3_finalize(stmt);
     sqlite3_close(db);
     return SQLITE_OK;

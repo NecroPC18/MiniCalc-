@@ -1,9 +1,8 @@
 #include<stdio.h>
-int main() {
+#include<BillTypes.h>
+#include<db_operations.h>
 
-	return 0;
-}
-void waterbill(int water_new_index, int water_old_index, float* tva9,const char *consumer_type)
+void WaterBillCalc(int water_new_index, int water_old_index, float* tva9,const char *consumer_type)
 {
 	float ht = 0; // amount befor taxes
 	float consumption_amount = 0; // consumption in m3
@@ -101,8 +100,8 @@ void waterbill(int water_new_index, int water_old_index, float* tva9,const char 
 	management_fee = consumption_amount * 3;// Management fee RDG
 	water_quality_fee = water_cost * 0.04;	// Water quality fee RQE
 	water_economy_fee = water_cost * 0.04;	// Water economy fee REE
-	ht = water_cost + sanitation_cost+ fixed_water_fee + fixed_sanitation_fee;// Total before taxes	
+	ht = water_cost + sanitation_cost+ fixed_water_fee + fixed_sanitation_fee; //Total before taxes	
 	*tva9 += ht * 0.09;
 	TTC = ht + *tva9 + management_fee+ water_quality_fee + water_economy_fee;
-
+	
 }

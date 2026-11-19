@@ -147,6 +147,7 @@
     <ClCompile Include="libraries\db_operations.c" />
     <ClCompile Include="libraries\sqlite3.c" />
     <ClCompile Include="elec_gaz.c" />
+    <ClCompile Include="water_bill.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="libraries\BillTypes.h" />

@@ -163,7 +163,7 @@ void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz
     //Complete all the bill structure with the calculated values.
     bill.habit_tax = habitation_tax; 
 	bill.fixed_ht = RedevanceHT;
-	bill.ht = HT;
+    bill.ht = HT;
 	bill.fixed_consump = fixed_tax;
 	bill.total_tva9 = total_tva9;
 	bill.total_tva19 = total_tva19;
