@@ -144,6 +144,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\internetcalc.c" />
     <ClCompile Include="libraries\db_operations.c" />
     <ClCompile Include="libraries\sqlite3.c" />
     <ClCompile Include="elec_gaz.c" />

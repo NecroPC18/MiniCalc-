@@ -1,3 +1,5 @@
+//Anes is required to explain what he did, and state the layout required by rami to design the html bill template
+
 #include<stdio.h>
 
 // internet bill calculator
@@ -7,7 +9,6 @@ int main() {
 	return 0;
 }
 void internetbillcalc() {
-
 	int internet_price = 0;
 	int choose_type = 0;    // type of internet , fiber or adsl 
 	int connection_speed = 0;
@@ -16,9 +17,7 @@ void internetbillcalc() {
 	int telephone_price = 0;  
     int totalprice = 0; 
 	char sub_type[55];   // to save the subsectription type 
- 
 	scanf("%d", &choose_type);  // 1 for fiber ,2 for adsl
-
 	if (choose_type == 1) {
 		sub_type == "Fiber";      // save the subsecription type 
      while(connection_speed != 60 || 120 || 240 || 480 || 600 || 1000 || 1500){   // it must be one of those below so i addded a loop that cant exit intile the user enter a valid one 
