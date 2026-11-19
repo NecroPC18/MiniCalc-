@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <sqlite3.h>
+#include <BillTypes.h>
 //Welcome to db operations files, where we can insert all sort of bills, customer data and retreive them as well
-int SaveElecGazDB(int client_id, int facture_id, int new_elec_index, int old_elec_index, int new_gaz_index, int old_gaz_index, float t1_elec, float t2_elec, float t3_elec, float t4_elec, float t1_gaz, float t2_gaz, float t3_gaz, float t4_gaz, float fixed_ht, float other, float ht, float total_tva9, float total_tva19, float total_tva, float fixed_consump, float habit_tax, float contrib, float repe, float rgpe, float ttc, int delay) {
+int SaveElecGazDB(ElecGazBill bill) {
     sqlite3* db = NULL;
     sqlite3_stmt* stmt = NULL;
     int rc;
@@ -30,33 +31,33 @@ int SaveElecGazDB(int client_id, int facture_id, int new_elec_index, int old_ele
     }
 
     //This block here replaces the placeholders in the SQL query with the actual values passed to the function.
-    sqlite3_bind_int(stmt, 1, client_id);
-    sqlite3_bind_int(stmt, 2, facture_id);
-    sqlite3_bind_int(stmt, 3, new_elec_index);
-    sqlite3_bind_int(stmt, 4, old_elec_index);
-    sqlite3_bind_int(stmt, 5, new_gaz_index);
-    sqlite3_bind_int(stmt, 6, old_gaz_index);
-    sqlite3_bind_double(stmt, 7, t1_elec);
-    sqlite3_bind_double(stmt, 8, t2_elec);
-    sqlite3_bind_double(stmt, 9, t3_elec);
-    sqlite3_bind_double(stmt, 10, t4_elec);
-    sqlite3_bind_double(stmt, 11, t1_gaz);
-    sqlite3_bind_double(stmt, 12, t2_gaz);
-    sqlite3_bind_double(stmt, 13, t3_gaz);
-    sqlite3_bind_double(stmt, 14, t4_gaz);
-    sqlite3_bind_double(stmt, 15, fixed_ht);
-    sqlite3_bind_double(stmt, 16, other);
-    sqlite3_bind_double(stmt, 17, ht);
-    sqlite3_bind_double(stmt, 18, total_tva9);
-    sqlite3_bind_double(stmt, 19, total_tva19);
-    sqlite3_bind_double(stmt, 20, total_tva);
-    sqlite3_bind_double(stmt, 21, fixed_consump);
-    sqlite3_bind_double(stmt, 22, habit_tax);
-    sqlite3_bind_double(stmt, 23, contrib);
-    sqlite3_bind_double(stmt, 24, repe);
-    sqlite3_bind_double(stmt, 25, rgpe);
-    sqlite3_bind_double(stmt, 26, ttc);
-    sqlite3_bind_int(stmt, 27, delay);
+    sqlite3_bind_int(stmt, 1, bill.client_id);
+    sqlite3_bind_int(stmt, 2, bill.facture_id);
+    sqlite3_bind_int(stmt, 3, bill.new_elec_index);
+    sqlite3_bind_int(stmt, 4, bill.old_elec_index);
+    sqlite3_bind_int(stmt, 5, bill.new_gaz_index);
+    sqlite3_bind_int(stmt, 6, bill.old_gaz_index);
+    sqlite3_bind_double(stmt, 7, bill.t1_elec);
+    sqlite3_bind_double(stmt, 8, bill.t2_elec);
+    sqlite3_bind_double(stmt, 9, bill.t3_elec);
+    sqlite3_bind_double(stmt, 10, bill.t4_elec);
+    sqlite3_bind_double(stmt, 11, bill.t1_gaz);
+    sqlite3_bind_double(stmt, 12, bill.t2_gaz);
+    sqlite3_bind_double(stmt, 13, bill.t3_gaz);
+    sqlite3_bind_double(stmt, 14, bill.t4_gaz);
+    sqlite3_bind_double(stmt, 15, bill.fixed_ht);
+    sqlite3_bind_double(stmt, 16, bill.other);
+    sqlite3_bind_double(stmt, 17, bill.ht);
+    sqlite3_bind_double(stmt, 18, bill.total_tva9);
+    sqlite3_bind_double(stmt, 19, bill.total_tva19);
+    sqlite3_bind_double(stmt, 20, bill.total_tva);
+    sqlite3_bind_double(stmt, 21, bill.fixed_consump);
+    sqlite3_bind_double(stmt, 22, bill.habit_tax);
+    sqlite3_bind_double(stmt, 23, bill.contrib);
+    sqlite3_bind_double(stmt, 24, bill.repe);
+    sqlite3_bind_double(stmt, 25, bill.rgpe);
+    sqlite3_bind_double(stmt, 26, bill.ttc);
+    sqlite3_bind_int(stmt, 27, bill.delay);
 
     //Here, we execute the command into the sqlite3 engine, and check for errors
     rc = sqlite3_step(stmt);

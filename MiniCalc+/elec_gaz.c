@@ -76,7 +76,7 @@ float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* 
         *tva9 += gaz_tva9 * 0.09;
         *tva19 += gaz_tva19 * 0.19;
         HT = raw_price;
-        // return HT;
+        return HT;
     }
 }
 void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz_old_index, char* sub_type, float discount, float other_taxes_services, float REPE, float RGPE, float contract_kw, float contribution) {
@@ -170,6 +170,8 @@ void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz
 	bill.ttc = final_value;
 	bill.repe = REPE;
 	bill.rgpe = RGPE;
-   // return final_value; 
-	// also does not return value ?? maybe you mean it
+	int flag = SaveElecGazDB(bill); // Save the bill structure to the database
+	//Here, we can send the email to the client by calling the email_function and passing the bill structure to it.
+    //Also, call teh bill_print void to print the bill from an html template.
+    //We can make it return the bill structure to the main program, or directly print teh bills details using printf.
 }
