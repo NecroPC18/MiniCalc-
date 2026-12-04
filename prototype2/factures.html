@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utility Bills</title>
+  <style>
+  
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0 auto;
+      max-width: 1440px;
+      padding: 36px 24px;
+      font-family: system-ui, sans-serif;
+      background: #141615;
+      color: #eceee9;
+      line-height: 1.5;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+    }
+
+    .sub {
+      margin: 0 0 28px;
+      font-size: 0.9rem;
+      color: #9aa09b;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    /* Bill card */
+    .bill {
+      background: #1c1f1e;
+      border: 1px solid #2d3230;
+      border-radius: 10px;
+      padding: 20px 16px;
+      transition: transform 0.2s;
+    }
+
+    .bill:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Bill header */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      color: #141615;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .company {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .kind {
+      margin: 0;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    /* Customer details */
+    .meta {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      color: #d8dcd6;
+    }
+
+    .meta span {
+      display: block;
+      font-size: 0.7rem;
+      color: #848b86;
+    }
+
+    /* Bill table */
+    table {
+      width: 100%;
+      margin-top: 16px;
+      border-top: 1px solid #2d3230;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 7px 6px;
+      font-size: 0.83rem;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 400;
+      color: #9aa09b;
+    }
+
+    td {
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .diff td {
+      font-weight: 600;
+    }
+
+    .plan th,
+    .plan td {
+      padding: 14px 6px;
+    }
+
+    .total th,
+    .total td {
+      padding: 12px 8px;
+      font-weight: 700;
+    }
+
+    .total td {
+      font-size: 1.15rem;
+    }
+
+    .prev th,
+    .prev td {
+      padding-top: 12px;
+      font-size: 0.78rem;
+      color: #9aa09b;
+    }
+
+    /* Utility colors */
+    .elec .logo {
+      background: #e5a043;
+    }
+
+    .elec .total {
+      background: #2d2417;
+    }
+
+    .elec .kind,
+    .elec .diff td,
+    .elec .total th,
+    .elec .total td {
+      color: #e5a043;
+    }
+
+    .gas .logo {
+      background: #e07a63;
+    }
+
+    .gas .total {
+      background: #2d1e1b;
+    }
+
+    .gas .kind,
+    .gas .diff td,
+    .gas .total th,
+    .gas .total td {
+      color: #e07a63;
+    }
+
+    .water .logo {
+      background: #4fb3bf;
+    }
+
+    .water .total {
+      background: #17292c;
+    }
+
+    .water .kind,
+    .water .diff td,
+    .water .total th,
+    .water .total td {
+      color: #4fb3bf;
+    }
+
+    .net .logo {
+      background: #8c98d8;
+    }
+
+    .net .total {
+      background: #1f2230;
+    }
+
+    .net .kind,
+    .net .diff td,
+    .net .total th,
+    .net .total td {
+      color: #8c98d8;
+    }
+
+    .phone .logo {
+      background: #66b58a;
+    }
+
+    .phone .total {
+      background: #192921;
+    }
+
+    .phone .kind,
+    .phone .diff td,
+    .phone .total th,
+    .phone .total td {
+      color: #66b58a;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Household Statements</h1>
+  <p class="sub"> utility bills </p>
+
+  <div class="grid">
+
+    
+    <div class="bill elec">
+      <header>
+        <span class="logo">EL</span>
+        <div>
+          <p class="company">Sonalgaz</p>
+          <p class="kind">Electricity</p>
+        </div>
+      </header>
+
+      <p class="meta">
+        <span>My name</span>
+        rami
+      </p>
+
+      <p class="meta">
+        <span>My location</span>
+        BBA
+      </p>
+
+      <table>
+        <tr>
+          <th>Previous index</th>
+          <td>4,820 kWh</td>
+        </tr>
+        <tr>
+          <th>Next index</th>
+          <td>5,165 kWh</td>
+        </tr>
+        <tr class="diff">
+          <th>Difference</th>
+          <td>345 kWh</td>
+        </tr>
+        <tr class="plan">
+          <th>Subscription type</th>
+          <td>Home 6 kVA</td>
+        </tr>
+        <tr>
+          <th>Price without tax</th>
+          <td>$64.00</td>
+        </tr>
+        <tr>
+          <th>Fixed taxes</th>
+          <td>$4.50</td>
+        </tr>
+        <tr>
+          <th>Total taxes</th>
+          <td>$10.90</td>
+        </tr>
+        <tr class="total">
+          <th>Total price</th>
+          <td>$74.90</td>
+        </tr>
+        <tr class="prev">
+          <th>Previous total price</th>
+          <td>$71.20</td>
+        </tr>
+      </table>
+    </div>
+
+   
+    <div class="bill gas">
+      <header>
+        <span class="logo">GA</span>
+        <div>
+          <p class="company">Sonalgaz</p>
+          <p class="kind">Gas</p>
+        </div>
+      </header>
+
+      <p class="meta">
+        <span>My name</span>
+        Rami
+      </p>
+
+      <p class="meta">
+        <span>My location</span>
+        BBA
+      </p>
+
+      <table>
+        <tr>
+          <th>Previous index</th>
+          <td>1,290 m³</td>
+        </tr>
+        <tr>
+          <th>Next index</th>
+          <td>1,368 m³</td>
+        </tr>
+        <tr class="diff">
+          <th>Difference</th>
+          <td>78 m³</td>
+        </tr>
+        <tr class="plan">
+          <th>Subscription type</th>
+          <td>Heating Tier 2</td>
+        </tr>
+        <tr>
+          <th>Price without tax</th>
+          <td>$48.00</td>
+        </tr>
+        <tr>
+          <th>Fixed taxes</th>
+          <td>$3.20</td>
+        </tr>
+        <tr>
+          <th>Total taxes</th>
+          <td>$8.00</td>
+        </tr>
+        <tr class="total">
+          <th>Total price</th>
+          <td>$56.00</td>
+        </tr>
+        <tr class="prev">
+          <th>Previous total price</th>
+          <td>$52.40</td>
+        </tr>
+      </table>
+    </div>
+
+    
+    <div class="bill water">
+      <header>
+        <span class="logo">WA</span>
+        <div>
+          <p class="company">Algeria Water</p>
+          <p class="kind">Water</p>
+        </div>
+      </header>
+
+      <p class="meta">
+        <span>My name</span>
+        Rami
+      </p>
+
+      <p class="meta">
+        <span>My location</span>
+        BBA
+      </p>
+
+      <table>
+        <tr>
+          <th>Previous index</th>
+          <td>612 m³</td>
+        </tr>
+        <tr>
+          <th>Next index</th>
+          <td>631 m³</td>
+        </tr>
+        <tr class="diff">
+          <th>Difference</th>
+          <td>19 m³</td>
+        </tr>
+        <tr class="plan">
+          <th>Subscription type</th>
+          <td>Standard Home</td>
+        </tr>
+        <tr>
+          <th>Price without tax</th>
+          <td>$26.00</td>
+        </tr>
+        <tr>
+          <th>Fixed taxes</th>
+          <td>$2.80</td>
+        </tr>
+        <tr>
+          <th>Total taxes</th>
+          <td>$5.40</td>
+        </tr>
+        <tr class="total">
+          <th>Total price</th>
+          <td>$31.40</td>
+        </tr>
+        <tr class="prev">
+          <th>Previous total price</th>
+          <td>$29.85</td>
+        </tr>
+      </table>
+    </div>
+
+    
+    <div class="bill net">
+      <header>
+        <span class="logo">AT</span>
+        <div>
+          <p class="company">Algeria Telecom</p>
+          <p class="kind">Internet</p>
+        </div>
+      </header>
+
+      <p class="meta">
+        <span>My name</span>
+        Brahimi rami
+      </p>
+
+      <p class="meta">
+        <span>My location</span>
+        BBA
+      </p>
+
+      <table>
+        <tr>
+          <th>Previous index</th>
+          <td>—</td>
+        </tr>
+        <tr>
+          <th>Next index</th>
+          <td>—</td>
+        </tr>
+        <tr class="diff">
+          <th>Difference</th>
+          <td>—</td>
+        </tr>
+        <tr class="plan">
+          <th>Subscription type</th>
+          <td>Fiber 500 Mb</td>
+        </tr>
+        <tr>
+          <th>Price without tax</th>
+          <td>$50.00</td>
+        </tr>
+        <tr>
+          <th>Fixed taxes</th>
+          <td>$2.50</td>
+        </tr>
+        <tr>
+          <th>Total taxes</th>
+          <td>$7.50</td>
+        </tr>
+        <tr class="total">
+          <th>Total price</th>
+          <td>$57.50</td>
+        </tr>
+        <tr class="prev">
+          <th>Previous total price</th>
+          <td>$57.50</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Phone -->
+    <div class="bill phone">
+      <header>
+        <span class="logo">AT</span>
+        <div>
+          <p class="company">Algeria Telecom</p>
+          <p class="kind">Phone</p>
+        </div>
+      </header>
+
+      <p class="meta">
+        <span>My name</span>
+        Brahimi rami
+      </p>
+
+      <p class="meta">
+        <span>My location</span>
+        BBA
+      </p>
+
+      <table>
+        <tr>
+          <th>Previous index</th>
+          <td>—</td>
+        </tr>
+        <tr>
+          <th>Next index</th>
+          <td>—</td>
+        </tr>
+        <tr class="diff">
+          <th>Difference</th>
+          <td>—</td>
+        </tr>
+        <tr class="plan">
+          <th>Subscription type</th>
+          <td>5G 40 GB</td>
+        </tr>
+        <tr>
+          <th>Price without tax</th>
+          <td>$30.00</td>
+        </tr>
+        <tr>
+          <th>Fixed taxes</th>
+          <td>$1.90</td>
+        </tr>
+        <tr>
+          <th>Total taxes</th>
+          <td>$4.90</td>
+        </tr>
+        <tr class="total">
+          <th>Total price</th>
+          <td>$34.90</td>
+        </tr>
+        <tr class="prev">
+          <th>Previous total price</th>
+          <td>$34.90</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+
+</body>
+</html>
