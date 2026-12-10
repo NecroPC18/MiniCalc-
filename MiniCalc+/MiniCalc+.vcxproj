@@ -114,15 +114,22 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
-      <AdditionalIncludeDirectories>$(ProjectDir)libraries;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)libraries\curl\include;$(ProjectDir)libraries;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CompileAs>CompileAsC</CompileAs>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>libcurl.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)libraries\curl\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
+    <PostBuildEvent>
+      <Command>if not exist "$(OutDir)" mkdir "$(OutDir)"
+xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -133,18 +140,27 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)libraries;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)libraries\curl\include;$(ProjectDir)libraries;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CompileAs>CompileAsC</CompileAs>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>$(ProjectDir)libraries\curl\lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)libraries\curl\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
+    <PostBuildEvent>
+      <Command>if not exist "$(OutDir)" mkdir "$(OutDir)"
+xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\internetcalc.c" />
+    <ClCompile Include="email_sender.c" />
+    <ClCompile Include="libraries\BillTypes.c" />
     <ClCompile Include="libraries\db_operations.c" />
     <ClCompile Include="libraries\sqlite3.c" />
     <ClCompile Include="elec_gaz.c" />
@@ -152,8 +168,121 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="libraries\BillTypes.h" />
+    <ClInclude Include="libraries\curl\include\brotli\decode.h" />
+    <ClInclude Include="libraries\curl\include\brotli\encode.h" />
+    <ClInclude Include="libraries\curl\include\brotli\port.h" />
+    <ClInclude Include="libraries\curl\include\brotli\shared_dictionary.h" />
+    <ClInclude Include="libraries\curl\include\brotli\types.h" />
+    <ClInclude Include="libraries\curl\include\curl\curl.h" />
+    <ClInclude Include="libraries\curl\include\curl\curlver.h" />
+    <ClInclude Include="libraries\curl\include\curl\easy.h" />
+    <ClInclude Include="libraries\curl\include\curl\header.h" />
+    <ClInclude Include="libraries\curl\include\curl\mprintf.h" />
+    <ClInclude Include="libraries\curl\include\curl\multi.h" />
+    <ClInclude Include="libraries\curl\include\curl\options.h" />
+    <ClInclude Include="libraries\curl\include\curl\stdcheaders.h" />
+    <ClInclude Include="libraries\curl\include\curl\system.h" />
+    <ClInclude Include="libraries\curl\include\curl\typecheck-gcc.h" />
+    <ClInclude Include="libraries\curl\include\curl\urlapi.h" />
+    <ClInclude Include="libraries\curl\include\curl\websockets.h" />
+    <ClInclude Include="libraries\curl\include\libpsl.h" />
+    <ClInclude Include="libraries\curl\include\libssh2.h" />
+    <ClInclude Include="libraries\curl\include\libssh2_publickey.h" />
+    <ClInclude Include="libraries\curl\include\libssh2_sftp.h" />
+    <ClInclude Include="libraries\curl\include\nghttp2\nghttp2.h" />
+    <ClInclude Include="libraries\curl\include\nghttp2\nghttp2ver.h" />
+    <ClInclude Include="libraries\curl\include\nghttp3\nghttp3.h" />
+    <ClInclude Include="libraries\curl\include\nghttp3\version.h" />
+    <ClInclude Include="libraries\curl\include\ngtcp2\ngtcp2.h" />
+    <ClInclude Include="libraries\curl\include\ngtcp2\ngtcp2_crypto.h" />
+    <ClInclude Include="libraries\curl\include\ngtcp2\ngtcp2_crypto_quictls.h" />
+    <ClInclude Include="libraries\curl\include\ngtcp2\version.h" />
+    <ClInclude Include="libraries\curl\include\openssl\aes.h" />
+    <ClInclude Include="libraries\curl\include\openssl\asn1.h" />
+    <ClInclude Include="libraries\curl\include\openssl\asn1t.h" />
+    <ClInclude Include="libraries\curl\include\openssl\bio.h" />
+    <ClInclude Include="libraries\curl\include\openssl\blowfish.h" />
+    <ClInclude Include="libraries\curl\include\openssl\bn.h" />
+    <ClInclude Include="libraries\curl\include\openssl\buffer.h" />
+    <ClInclude Include="libraries\curl\include\openssl\camellia.h" />
+    <ClInclude Include="libraries\curl\include\openssl\cast.h" />
+    <ClInclude Include="libraries\curl\include\openssl\chacha.h" />
+    <ClInclude Include="libraries\curl\include\openssl\cmac.h" />
+    <ClInclude Include="libraries\curl\include\openssl\cms.h" />
+    <ClInclude Include="libraries\curl\include\openssl\comp.h" />
+    <ClInclude Include="libraries\curl\include\openssl\conf.h" />
+    <ClInclude Include="libraries\curl\include\openssl\crypto.h" />
+    <ClInclude Include="libraries\curl\include\openssl\ct.h" />
+    <ClInclude Include="libraries\curl\include\openssl\curve25519.h" />
+    <ClInclude Include="libraries\curl\include\openssl\des.h" />
+    <ClInclude Include="libraries\curl\include\openssl\dh.h" />
+    <ClInclude Include="libraries\curl\include\openssl\dsa.h" />
+    <ClInclude Include="libraries\curl\include\openssl\dtls1.h" />
+    <ClInclude Include="libraries\curl\include\openssl\ec.h" />
+    <ClInclude Include="libraries\curl\include\openssl\ecdh.h" />
+    <ClInclude Include="libraries\curl\include\openssl\ecdsa.h" />
+    <ClInclude Include="libraries\curl\include\openssl\engine.h" />
+    <ClInclude Include="libraries\curl\include\openssl\err.h" />
+    <ClInclude Include="libraries\curl\include\openssl\evp.h" />
+    <ClInclude Include="libraries\curl\include\openssl\hkdf.h" />
+    <ClInclude Include="libraries\curl\include\openssl\hmac.h" />
+    <ClInclude Include="libraries\curl\include\openssl\idea.h" />
+    <ClInclude Include="libraries\curl\include\openssl\kdf.h" />
+    <ClInclude Include="libraries\curl\include\openssl\lhash.h" />
+    <ClInclude Include="libraries\curl\include\openssl\md4.h" />
+    <ClInclude Include="libraries\curl\include\openssl\md5.h" />
+    <ClInclude Include="libraries\curl\include\openssl\mlkem.h" />
+    <ClInclude Include="libraries\curl\include\openssl\modes.h" />
+    <ClInclude Include="libraries\curl\include\openssl\objects.h" />
+    <ClInclude Include="libraries\curl\include\openssl\obj_mac.h" />
+    <ClInclude Include="libraries\curl\include\openssl\ocsp.h" />
+    <ClInclude Include="libraries\curl\include\openssl\opensslconf.h" />
+    <ClInclude Include="libraries\curl\include\openssl\opensslfeatures.h" />
+    <ClInclude Include="libraries\curl\include\openssl\opensslv.h" />
+    <ClInclude Include="libraries\curl\include\openssl\ossl_typ.h" />
+    <ClInclude Include="libraries\curl\include\openssl\pem.h" />
+    <ClInclude Include="libraries\curl\include\openssl\pkcs12.h" />
+    <ClInclude Include="libraries\curl\include\openssl\pkcs7.h" />
+    <ClInclude Include="libraries\curl\include\openssl\poly1305.h" />
+    <ClInclude Include="libraries\curl\include\openssl\posix_time.h" />
+    <ClInclude Include="libraries\curl\include\openssl\rand.h" />
+    <ClInclude Include="libraries\curl\include\openssl\rc2.h" />
+    <ClInclude Include="libraries\curl\include\openssl\rc4.h" />
+    <ClInclude Include="libraries\curl\include\openssl\ripemd.h" />
+    <ClInclude Include="libraries\curl\include\openssl\rsa.h" />
+    <ClInclude Include="libraries\curl\include\openssl\safestack.h" />
+    <ClInclude Include="libraries\curl\include\openssl\sha.h" />
+    <ClInclude Include="libraries\curl\include\openssl\sm3.h" />
+    <ClInclude Include="libraries\curl\include\openssl\sm4.h" />
+    <ClInclude Include="libraries\curl\include\openssl\srtp.h" />
+    <ClInclude Include="libraries\curl\include\openssl\ssl.h" />
+    <ClInclude Include="libraries\curl\include\openssl\ssl3.h" />
+    <ClInclude Include="libraries\curl\include\openssl\stack.h" />
+    <ClInclude Include="libraries\curl\include\openssl\tls1.h" />
+    <ClInclude Include="libraries\curl\include\openssl\ts.h" />
+    <ClInclude Include="libraries\curl\include\openssl\txt_db.h" />
+    <ClInclude Include="libraries\curl\include\openssl\ui.h" />
+    <ClInclude Include="libraries\curl\include\openssl\x509.h" />
+    <ClInclude Include="libraries\curl\include\openssl\x509v3.h" />
+    <ClInclude Include="libraries\curl\include\openssl\x509_vfy.h" />
+    <ClInclude Include="libraries\curl\include\zconf.h" />
+    <ClInclude Include="libraries\curl\include\zdict.h" />
+    <ClInclude Include="libraries\curl\include\zlib.h" />
+    <ClInclude Include="libraries\curl\include\zlib_name_mangling.h" />
+    <ClInclude Include="libraries\curl\include\zstd.h" />
+    <ClInclude Include="libraries\curl\include\zstd_errors.h" />
     <ClInclude Include="libraries\db_operations.h" />
     <ClInclude Include="libraries\sqlite3.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="libraries\curl\bin\curl.exe" />
+    <None Include="libraries\curl\bin\libcurl-x64.def" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="libraries\curl\lib\libbrotlicommon.a" />
+    <Library Include="libraries\curl\lib\libbrotlidec.a" />
+    <Library Include="libraries\curl\lib\libcrypto.a" />
+    <Library Include="libraries\curl\lib\libcurl.lib" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

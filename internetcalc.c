@@ -1,4 +1,5 @@
 //Anes is required to explain what he did, and state the layout required by rami to design the html bill template
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 // internet bill calculator
 void internetbillcalc() {
