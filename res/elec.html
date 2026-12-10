@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonalgaz — Electricity Invoice</title>
+<meta name="description" content="Electricity invoice for Sonalgaz, using the supplied household statement information.">
+<style>
+
+*{box-sizing:border-box}
+
+
+body{margin:0;padding:48px 20px;background:var(--background);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+
+main{max-width:720px;margin:auto;background:var(--paper);padding:40px}
+
+h1,p{margin:0} h1{font-size:28px} h2{margin:0;font-size:14px;font-weight:normal}
+
+header{margin-bottom:28px} .customer{margin-bottom:28px}
+
+.customer p{margin:8px 0} .customer span{display:block;font-size:12px;color:var(--muted)}
+
+
+table{width:100%;border-collapse:collapse} th,td{padding:12px 0;border-bottom:1px solid var(--line)}
+th{text-align:left;font-weight:normal} td{text-align:right;font-weight:bold;padding-left:16px}
+
+
+.total th,.total td{font-weight:bold} .total td{font-size:24px}
+.prev th,.prev td{font-size:13px;color:var(--muted);border:0}
+
+@media(max-width:520px){body{padding:20px 12px}main{padding:24px 18px}th,td{font-size:13px}h1{font-size:24px}}
+
+
+@media print{body{padding:0;background:var(--paper)}main{max-width:none;border:0}}
+
+:root{--background:#f0f1f2;--paper:#fff;--ink:#242424;--muted:#666;--line:#ddd;--accent:#ba302b}
+
+main{border-top:8px solid var(--accent)}
+
+
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:24px;gap:16px}
+
+
+h2{text-transform:uppercase;color:var(--accent);font-weight:bold}
+.customer{display:flex;gap:80px}
+
+
+.diff td{color:var(--accent)} .total{border-top:2px solid var(--ink)}
+
+
+.total th,.total td{padding-top:24px;color:var(--accent)}
+
+@media(max-width:520px){header{display:block}h2{margin-top:8px}.customer{gap:40px}}
+
+</style>
+
+</head>
+
+<body>
+<main>
+
+<header><h1>Sonalgaz</h1><h2>electricite</h2></header>
+
+
+<section class="customer" aria-label="Customer details">
+
+
+<p >
+<span>My name</span>
+rami
+
+
+</p>
+<p >
+
+
+<span>My location</span>
+
+BBA
+
+
+</p>
+
+
+</section>
+<section class="details" aria-label="Invoice details">
+
+<table>
+
+<tr>
+<th>Previous index</th>
+<td>4,820 kWh</td>
+
+
+</tr>
+
+<tr>
+
+<th>Next index</th>
+
+<td>5,165 kWh</td>
+
+
+</tr>
+<tr class="diff">
+<th>Difference</th>
+
+<td>345 kWh</td>
+</tr>
+
+
+<tr class="plan">
+
+
+<th>Subscription type</th>
+
+
+<td>Home 6 kVA</td>
+
+
+</tr>
+
+<tr>
+<th>Price without tax</th>
+
+<td>$64.00</td>
+
+
+</tr>
+
+
+<tr>
+
+<th>Fixed taxes</th>
+
+<td>$4.50</td>
+
+</tr>
+
+
+<tr>
+
+
+<th>Total taxes</th>
+
+<td>$10.90</td>
+</tr>
+<tr class="total">
+
+<th>Total price</th>
+
+
+<td>$74.90</td>
+
+</tr>
+
+<tr class="prev">
+<th>Previous total price</th>
+<td>$71.20</td>
+
+
+</tr>
+
+</table>
+</section>
+
+</main>
+
+
+</body>
+
+</html>
