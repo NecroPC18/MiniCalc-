@@ -1,13 +1,6 @@
 //Anes is required to explain what he did, and state the layout required by rami to design the html bill template
-
-#include<stdio.h>
-
+#include <stdio.h>
 // internet bill calculator
-
-int main() {
-
-	return 0;
-}
 void internetbillcalc() {
 	int internet_price = 0;
 	int choose_type = 0;    // type of internet , fiber or adsl 

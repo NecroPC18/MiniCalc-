@@ -31,4 +31,15 @@ typedef struct {
     float water_cost, sanitation_cost;
     int delay;
 } WaterBill;
+typedef struct { //Waiting for Anes to explain the calculation process of the internet bill.
+    //This is my interpretation.
+    int client_id;
+    int facture_id;
+	int SubscribtionType; // 1 for fiber, 2 for adsl
+    float SubscribtionDurationMonths;
+    float TelephoneMinutes;
+    float TelephonePrice;
+    float TotalPrice;
+	int InternetSpeed; // in Mbps
+} InternetBill;
 #endif // !BILL_TYPES_H
