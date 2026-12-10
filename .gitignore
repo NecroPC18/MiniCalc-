@@ -28,6 +28,11 @@ x86/
 [Aa][Rr][Mm]64/
 bld/
 [Bb]in/
+!MiniCalc+/
+!MiniCalc+/libraries/
+!MiniCalc+/libraries/curl/
+!MiniCalc+/libraries/curl/bin/
+!MiniCalc+/libraries/curl/bin/*.dll
 [Oo]bj/
 [Oo]ut/
 [Ll]og/
