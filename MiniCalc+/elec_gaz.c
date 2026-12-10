@@ -19,6 +19,7 @@ void to_lowercase(char* str) { // To convert any sentence to lower case.
 float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* tva19)
 {
     int consumption = (new_index - old_index) * 9.38; // Consumption in thermie unit.
+	//can we creat a difference function that calculate the difference between new and old indexes optimisation 
     float gaz_tva9 = 0;
     float gaz_tva19 = 0;
     float total_price = 0;
@@ -34,7 +35,7 @@ float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* 
                 raw_price += t_price;
                 gaz_tva9 += t_price * 0.09;
             }
-            else if (consumption > 1125 && consumption <= 2500) { // we can not use the condition >1125
+            else if (consumption > 1125 && consumption <= 2500) { // we can not use the condition >1125 optimization
                 t_price = 1125 * 0.1582 + (consumption - 1125) * 0.1682;
                 bill.t2_gaz = t_price;
                 raw_price += t_price;
@@ -94,7 +95,7 @@ void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz
     // float special_discounts; // Unused variable removed
     float HT;
     float TTC; // Fixed typo from TCC to TTC
-    if (elec_new_index == 0 || elec_old_index == 0) return -1;
+    if (elec_new_index == 0 || elec_old_index == 0) return -1; 
     if (elec_new_index < elec_old_index) return -1;
     consumption = (elec_new_index - elec_old_index) * 1;
 	bill.new_elec_index = elec_new_index;
@@ -172,6 +173,8 @@ void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz
 	bill.rgpe = RGPE;
 	int flag = SaveElecGazDB(bill); // Save the bill structure to the database
 	//Here, we can send the email to the client by calling the email_function and passing the bill structure to it.
+    // i am not understanding strongly how to create this function and if there is not anyone who knows and strongly understand how to do it say in discord and do it 
     //Also, call teh bill_print void to print the bill from an html template.
     //We can make it return the bill structure to the main program, or directly print teh bills details using printf.
+	// i dont inderstund these 2 last point from rami
 }
