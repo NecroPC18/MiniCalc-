@@ -89,7 +89,7 @@ void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz
 	float total_tva9 = 0; // Total TVA at 9%
 	float total_tva19 = 0; // Total TVA at 19%
     float RedevanceHT; // Used by Sonelgaz  (an HT tarif)
-    float total_tva = 0;
+    float total_tva = 0; //Su; of tva9 and tva19
     float fixed_tax = 0; //Fixed tax
     float habitation_tax; // Chnages from normal homes to establishements
     // float special_discounts; // Unused variable removed
@@ -102,7 +102,6 @@ void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz
 	bill.old_elec_index = elec_old_index;
 	bill.old_gaz_index = gaz_old_index;
 	bill.new_gaz_index = gaz_new_index;
-    // to_lowercase(sub_type);
     // Fixed string comparison and char array argument
     if (strcmp(sub_type, "54m") == 0) {
         habitation_tax = 150;
