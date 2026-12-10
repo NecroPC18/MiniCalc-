@@ -277,6 +277,10 @@ xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
   <ItemGroup>
     <None Include="libraries\curl\bin\curl.exe" />
     <None Include="libraries\curl\bin\libcurl-x64.def" />
+    <None Include="libraries\curl\bin\libcurl-x64.dll" />
+    <None Include="libraries\curl\bin\trurl.exe" />
+    <None Include="libraries\curl\bin\wcurl" />
+    <None Include="libraries\curl\bin\wcurl.bat" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="libraries\curl\lib\libbrotlicommon.a" />
