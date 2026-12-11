@@ -164,15 +164,7 @@ xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="libraries\BillTypes.c" />
     <ClCompile Include="libraries\db_operations.c" />
     <ClCompile Include="libraries\sqlite3.c" />
-    <ClCompile Include="elec_gaz.c">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </ClCompile>
     <ClCompile Include="main\MiniCalc+.c" />
-    <ClCompile Include="water_bill.c">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bills.h" />
