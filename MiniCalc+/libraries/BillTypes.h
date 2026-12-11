@@ -42,4 +42,5 @@ typedef struct { //Waiting for Anes to explain the calculation process of the in
     float TotalPrice;
 	int InternetSpeed; // in Mbps
 } InternetBill;
+void GetDate(char* date_str); //Returns the date in DD-MM-YYYY format, and saves it in the pointer passed to the function.
 #endif // !BILL_TYPES_H
