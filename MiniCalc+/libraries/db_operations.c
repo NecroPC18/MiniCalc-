@@ -141,7 +141,7 @@ void SaveWaterDB(WaterBill bill) {
 void InsertClient(Client cl)
 {
     sqlite3_stmt* stmt = NULL;
-    int ResultCode;
+    int ResultCode, cl_id;
     // Open the SQLite database
     ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
     if (ResultCode != SQLITE_OK) {
@@ -159,9 +159,10 @@ void InsertClient(Client cl)
         sqlite3_close(db);
         return;
     }
+	cl_id = GenerateId(); // Generate a random 7-digit id for the client
     sqlite3_bind_text(stmt, 1, cl.name, -1, SQLITE_STATIC);
     sqlite3_bind_text(stmt, 2, cl.family_name, -1, SQLITE_STATIC);
-    sqlite3_bind_int(stmt, 3, GenerateId());
+    sqlite3_bind_int(stmt, 3, cl_id);
     sqlite3_bind_int(stmt, 4, cl.elec_counter_id);
     sqlite3_bind_int(stmt, 5, cl.gaz_counter_id);
     sqlite3_bind_int(stmt, 6, cl.water_counter_id );
@@ -177,7 +178,7 @@ void InsertClient(Client cl)
     // Clean up and return if there was a success or not.
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-    printf("\033[32mClient was saved successfully in the database.\033[0m\n");
+    printf("\033[32mClient was saved successfully in the database under the id: %d.\033[0m\n", cl_id);
 }
 //This is for deleting a client from the db with all associated bills.
 void DeleteClientDB(int client_id) {
@@ -193,7 +194,6 @@ void DeleteClientDB(int client_id) {
         "DELETE FROM elec_gaz_bills WHERE client_id = ?;",
         "DELETE FROM clients WHERE id = ?;"
     };
-
     for (int i = 0; i < 3; i++) {
         if (sqlite3_prepare_v2(db, queries[i], -1, &stmt, NULL) != SQLITE_OK) {
             fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
@@ -219,47 +219,68 @@ void DeleteClientDB(int client_id) {
     sqlite3_close(db); //Close the db connection.
 	printf("\033[32mClient with id %d and all associated bills were deleted successfully.\033[0m\n", client_id);
 }
+
 //Modify related client info in the db.
-void UpdateClientDB(char* new_name, char* new_family_name, int new_elec_counter_id, int new_gaz_counter_id, int new_water_counter_id, int client_id) {
+void UpdateClientDB(Client modified_cl) {
     sqlite3_stmt* stmt = NULL;
-    int ResultCode;
-    ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
+    int ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
     if (ResultCode != SQLITE_OK) {
         fprintf(stderr, "\033[31m[-] ErrorCode: %d Cannot open database: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
         return;
     }
-
-    const char* sql = "UPDATE clients SET "
-        "name = ?, family_name = ?, "
-        "elc_counter_id = ?, gaz_counter_id = ?, water_counter_id = ? "
+	const char* sql = "UPDATE clients SET " //This is the SQL query to update the client info in the db. COALESCE is used to keep the current value if the new value is NULL.
+        "name = COALESCE(?, name), "
+        "family_name = COALESCE(?, family_name), "
+        "elec_counter_id = COALESCE(?, elec_counter_id), "
+        "gaz_counter_id = COALESCE(?, gaz_counter_id), "
+        "water_counter_id = COALESCE(?, water_counter_id) "
         "WHERE id = ?;";
-
     ResultCode = sqlite3_prepare_v2(db, sql, -1, &stmt, NULL);
     if (ResultCode != SQLITE_OK) {
         fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
-        sqlite3_finalize(stmt);
         sqlite3_close(db);
-    
-    }
-    sqlite3_bind_text(stmt, 1, new_name, -1, SQLITE_TRANSIENT);
-    sqlite3_bind_text(stmt, 2, new_family_name, -1, SQLITE_TRANSIENT);
-    sqlite3_bind_int(stmt, 3, new_elec_counter_id);
-    sqlite3_bind_int(stmt, 4, new_gaz_counter_id);
-    sqlite3_bind_int(stmt, 5, new_water_counter_id);
-    sqlite3_bind_int(stmt, 6, client_id);
+        return;
+    } 
+    if (modified_cl.name != NULL && modified_cl.name[0] != '\0') // Put NULL if empty "" or NULL pointer
+        sqlite3_bind_text(stmt, 1, modified_cl.name, -1, SQLITE_TRANSIENT);
+    else
+        sqlite3_bind_null(stmt, 1);
+    if (modified_cl.family_name != NULL && modified_cl.family_name[0] != '\0')
+        sqlite3_bind_text(stmt, 2, modified_cl.family_name, -1, SQLITE_TRANSIENT);
+    else
+        sqlite3_bind_null(stmt, 2);
+    // put NULL if <= 0 ( -1 means blank)
+    if (modified_cl.elec_counter_id > 0)
+        sqlite3_bind_int(stmt, 3, modified_cl.elec_counter_id);
+    else
+        sqlite3_bind_null(stmt, 3);
+
+    if (modified_cl.gaz_counter_id > 0)
+        sqlite3_bind_int(stmt, 4, modified_cl.gaz_counter_id);
+    else
+        sqlite3_bind_null(stmt, 4);
+
+    if (modified_cl.water_counter_id > 0)
+        sqlite3_bind_int(stmt, 5, modified_cl.water_counter_id);
+    else
+        sqlite3_bind_null(stmt, 5);
+    sqlite3_bind_int(stmt, 6, modified_cl.id);
     ResultCode = sqlite3_step(stmt);
-    if (ResultCode != SQLITE_DONE) {
+	if (ResultCode != SQLITE_DONE) { //Check if the SQL operation was successful or not.
         fprintf(stderr, "\033[31mErrorCode: %d Update failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         sqlite3_close(db);
+        return;
     }
     if (sqlite3_changes(db) == 0) {
-        printf("\033[31mNo client found with id %d\033[0m\n", client_id);
+        printf("\033[31mNo client found with id %d\033[0m\n", modified_cl.id);
+    }
+    else {
+        printf("\033[32mClient with id %d was updated successfully.\033[0m\n", modified_cl.id);
     }
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-	printf("\033[32mClient with id %d was updated successfully.\033[0m\n", client_id);
 }
 void SearchBills(int client_id, int bill_type, char* date) {
     sqlite3_open("MiniCalcDb+.db", &db);
