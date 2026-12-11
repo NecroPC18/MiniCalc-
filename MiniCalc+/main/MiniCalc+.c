@@ -64,10 +64,15 @@ int main() {
 					} while (scanf("%d", &cl.internet_subscription) != 1 || (cl.internet_subscription != 0 && cl.internet_subscription != 1));
                     InsertClient(cl);
                     break;
-                case 2:
+                case 2:                 
+                    int cl_id;
                     // Delete Client
+                    printf("\033[33m[!] Enter the client id: (integers only)\033[0m\n");
+                    scanf("%d", &cl_id);
+                    DeleteClientDB(cl_id);
                     break;
                 case 3:
+               
                     // Update Client Information
                     break;
                 case 4:
