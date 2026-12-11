@@ -264,5 +264,44 @@ int UpdateClientDB(char* new_name, char* new_family_name, int new_elec_counter_i
     }
     sqlite3_finalize(stmt);
     sqlite3_close(db);
+	printf("Client with id %d was updated successfully.\n", client_id);
     return SQLITE_OK;
+}
+int SearchBills(int client_id, int bill_type, char* date) {
+    sqlite3* db = NULL;
+    sqlite3_stmt* stmt = NULL;
+    const char* sql = "SELECT id, client_id, order_date, amount "
+        "FROM orders "
+        "WHERE client_id = ? AND order_date = ?;";
+	switch (bill_type) { //Modify the Query based on the bill type, 0 for ElecGazBill, 1 for WaterBill, 2 for InternetBill
+    case 0: // ElecGazBill
+        sql = "SELECT facture_id, client_id, date, amount FROM elec_gaz_bills WHERE client_id = ? AND date = ?;";
+        break;
+    case 1: // WaterBill
+        sql = "SELECT facture_id, client_id, date, amount FROM water_bills WHERE client_id = ? AND date = ?;";
+        break;
+    case 2: // InternetBill
+        sql = "SELECT facture_id, client_id, date FROM internet_bills WHERE client_id = ? AND date = ?;";
+        break;
+    }
+   int rc = sqlite3_prepare_v2(db, sql, -1, &stmt, NULL); //Build the SQLQuery (The SQL job)
+    if (rc != SQLITE_OK) {
+        fprintf(stderr, "Failed to prepare data: %s\n", sqlite3_errmsg(db));
+        return;
+    }
+    sqlite3_bind_int(stmt, 1, client_id); //Replace placeholders with real parameters(index starts from 1).
+    // SQLITE_STATIC tells Sqlite the string remains valid until the query finishes
+    sqlite3_bind_text(stmt, 2, date, -1, SQLITE_STATIC);
+    while ((rc = sqlite3_step(stmt)) == SQLITE_ROW) { //Save the results in 
+        int id = sqlite3_column_int(stmt, 0);
+        int c_id = sqlite3_column_int(stmt, 1);
+        const unsigned char* date = sqlite3_column_text(stmt, 2);
+        double amount = sqlite3_column_double(stmt, 3);
+		printf("BILL ID: %d | Client: %d | Date: %s | Amount: %.2f\n", //Print the results in a user friendly way.
+            id, c_id, date ? (const char*)date : "NULL", amount);
+    }
+	if (rc != SQLITE_DONE) { //Check if teh SQl operation was successful or not.
+        fprintf(stderr, "Execution failed: %s\n", sqlite3_errmsg(db));
+    }
+    sqlite3_finalize(stmt); //Close up the connection to DB
 }
