@@ -208,7 +208,7 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
 }
 
 
-void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type)
+void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, int ClientId)
 {
     float tva9=0;
     float ht = 0; // amount befor taxes
@@ -333,9 +333,10 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type)
     water_bill.t4_w = water_tranche4_cost;
     water_bill.tva9 = tva9;
     water_bill.facture_id = GenerateId();
+    water_bill.client_id = ClientId;
     SaveWaterDB(water_bill); //Save the bill to the database
     char choice;
-    printf("\033[34m[?][?]Do you want to send the bill over mail? (y/n):\033[0m");  
+    printf("\033[34m[?]Do you want to send the bill over mail? (y/n):\033[0m");  
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
         // Call the email function to send the bill to the client
