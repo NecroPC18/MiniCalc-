@@ -387,5 +387,6 @@
       <Filter>Fichiers sources</Filter>
     </None>
     <None Include="MiniCalcDb+.db" />
+    <None Include="main\MiniCalcDb+.db" />
   </ItemGroup>
 </Project>
