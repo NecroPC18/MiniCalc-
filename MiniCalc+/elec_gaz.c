@@ -12,7 +12,7 @@ void to_lowercase(char* str) { // To convert any sentence to lower case.
         str[i] = tolower((unsigned char)str[i]);
     }
 }
-float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* tva19) //thsi fucntion should not eb called from the int main.
+float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* tva19) //this fucntion should not be called from the int main.
 {
     int consumption = (new_index - old_index) * 9.38; // Consumption in thermie unit.
 	//can we creat a difference function that calculate the difference between new and old indexes optimisation 
@@ -85,14 +85,17 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
     float total_tva9 = 0; // Total TVA at 9%
     float total_tva19 = 0; // Total TVA at 19%
     float RedevanceHT; // Used by Sonelgaz  (an HT tarif)
-    float total_tva = 0; //Su; of tva9 and tva19
+    float total_tva = 0; //Sum of tva9 and tva19
     float fixed_tax = 0; //Fixed tax
-    float habitation_tax; // Chnages from normal homes to establishements
+    float habitation_tax; // Changes from normal homes to establishements
     // float special_discounts; // Unused variable removed
     float HT;
     float TTC; // Fixed typo from TCC to TTC
     if (elec_new_index == 0 || elec_old_index == 0) return -1;
-    if (elec_new_index < elec_old_index) printf("Error: New index is less than old index\n");
+    if (elec_new_index < elec_old_index) {
+        printf("Error: New index is less than old index\n");
+        return -1;
+    }   
     consumption = (elec_new_index - elec_old_index) * 1;
     bill.new_elec_index = elec_new_index;
     bill.old_elec_index = elec_old_index;
