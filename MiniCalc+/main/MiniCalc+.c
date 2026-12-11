@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <BillTypes.h>
 #include <db_operations.h>
-
+#include <Bills.h>
 int show_menu(void) {
     int choice = 0;
     printf("\033[36m+--------------------------------------+\033[0m\n");
@@ -26,6 +26,7 @@ int show_menu(void) {
     return choice;
 }
 int main() {
+	srand((unsigned int)time(NULL)); // This is important to generate different random numbers each time the program runs. Because C is a crap!
     printf(
         "$$\\      $$\\ $$\\           $$\\  $$$$$$\\            $$\\                     \n"
         "$$$\\    $$$ |\\__|          \\__|$$  __$$\\           $$ |             $$\\    \n"
@@ -98,12 +99,85 @@ int main() {
                     }
                     break;
                 case 4:
+					int subscription_type;             
+                    printf("\033[33m[!] Enter the subscription type: (0 for electricity and gaz, 1 for water, 2 for internet)\033[0m\n");
+                    scanf("%d", &subscription_type);
+                    printf("\033[33m[!] Enter the client id: (integers only)\033[0m\n");
+                    scanf("%d", &cl_id);
                     // Check Client Subscriptions
+			     	if(ClientSubscriptionExists(cl_id, subscription_type)==1){
+                        printf("\033[32m[+] Client has the specified subscription.\033[0m\n");
+                    }
+                    else{
+                        printf("\033[31m[-] Client does not have the specified subscription.\033[0m\n");
+                    }
                     break;
                 case 5:
+					char date[11];
                     // Search Bills
+                    printf("\033[33m[!] Enter the subscription type: (0 for electricity and gaz, 1 for water, 2 for internet)\033[0m\n");
+                    scanf("%d", &subscription_type);
+                    printf("\033[33m[!] Enter the client id: (integers only)\033[0m\n");
+                    scanf("%d", &cl_id);
+                    printf("\033[33m[!] Enter the date (DD-MM-YYYY): \033[0m\n");
+                    scanf("%s", date);
+                    SearchBills(cl_id, subscription_type, date);
                     break;
 				case 6:
+                    printf("\033[33m[!] Enter the subscription type: (0 for electricity and gaz, 1 for water, 2 for internet)\033[0m\n");
+                    scanf("%d", &subscription_type);
+					switch (subscription_type) {
+					case 0:
+						int new_index_elec, old_index_elec, new_index_gaz, old_index_gaz,contract_kw;
+						float discount, REPE, RGPE, contribution, other_taxes_services;
+                        char elec_sub_type[3], gaz_sub_type[3];   
+                        printf("\033[33m[!] Enter client id: \033[0m\n");
+                        scanf("%d", &cl_id);
+                        if(ClientExists(cl_id)) {
+                            if (ClientSubscriptionExists(cl_id, 0) ==0) {
+                                printf("\033[31m[-] The client exists, but doesn't have an electricity and gas subscription.\033[0m\n");
+                                break;
+                            }
+                        } else {
+                            printf("\033[31m[-] Client does not exist.\033[0m\n");
+                            break;
+                        }
+                       
+                        printf("\033[33m[!] Enter electricity new index: \033[0m\n");
+						scanf("%d", &new_index_elec);
+                        printf("\033[33m[!] Enter electricity old index: \033[0m\n");
+                        scanf("%d", &old_index_elec);
+                        printf("\033[33m[!] Enter gaz new index: \033[0m\n");
+                        scanf("%d", &new_index_gaz);
+                        printf("\033[33m[!] Enter gaz old index: \033[0m\n");
+                        scanf("%d", &old_index_gaz);
+                        printf("\033[33m[!] Enter electricity subscription type (54m or 54nm): \033[0m\n");
+                        scanf("%s", &elec_sub_type);
+                        printf("\033[33m[!] Enter gaz subscription type (23m or 23nm): \033[0m\n");
+                        scanf("%s", &gaz_sub_type);
+                        printf("\033[33m[!] Enter electricity contract kW: \033[0m\n");
+                        scanf("%d", &contract_kw);
+                        printf("\033[33m[!] Enter discount amount: \033[0m\n");
+                        scanf("%f", &discount);
+                        printf("\033[33m[!] Enter network contribution amount: \033[0m\n");
+                        scanf("%f", &contribution);
+                        printf("\033[33m[!] Enter REPE amount: \033[0m\n");
+                        scanf("%f", &REPE);
+                        printf("\033[33m[!] Enter RGPE amount: \033[0m\n");
+                        scanf("%f", &RGPE);
+                        printf("\033[33m[!] Enter other taxes and services total amount: \033[0m\n");
+                        scanf("%f", &other_taxes_services);
+						ElecGazCalc(new_index_elec, old_index_elec, new_index_gaz, old_index_gaz, elec_sub_type, gaz_sub_type, discount, other_taxes_services, REPE, RGPE, contract_kw, contribution,cl_id);
+                        break;
+					case 1:
+						printf("\033[32m[+] Water bill calculation is not yet implemented.\033[0m\n");
+						break;
+					case 2:
+						printf("\033[32m[+] Internet bill calculation is not yet implemented.\033[0m\n");
+						break;
+					default:
+						printf("\033[31m[-] Invalid subscription type. Please try again.\033[0m\n");
+					}
 					// Calculate Bills
 					break;
                 case 0:
