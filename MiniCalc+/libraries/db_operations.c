@@ -17,10 +17,10 @@ void SaveElecGazDB(ElecGazBill bill) {
     const char* insert_sql = "INSERT INTO elec_gaz_bills ("
         "client_id, facture_id, new_elec_index, old_elec_index, "
         "new_gaz_index, old_gaz_index, t1_elec, t2_elec, t3_elec, t4_elec, "
-        "t1_gaz, t2_gaz, t3_gaz, t4_gaz, fixed_ht, other, ht, "
+        "t1_gaz, t2_gaz, t3_gaz, t4_gaz, redevance_ht, other, ht, "
         "total_tva9, total_tva19, total_tva, fixed_consump, "
-        "habit_tax, contrib, repe, rgpe, ttc, delay, date"
-        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        "habit_tax, contrib, repe, rgpe, ttc, delay, date, gaz_ht, elec_ht"
+        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
      ResultCode = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
     if ( ResultCode != SQLITE_OK) {
         fprintf(stderr, "\033[31mErrorCode: %d Prepare failed: %s\033[0m\n",ResultCode, sqlite3_errmsg(db));
@@ -43,7 +43,7 @@ void SaveElecGazDB(ElecGazBill bill) {
     sqlite3_bind_double(stmt, 12, bill.t2_gaz);
     sqlite3_bind_double(stmt, 13, bill.t3_gaz);
     sqlite3_bind_double(stmt, 14, bill.t4_gaz);
-    sqlite3_bind_double(stmt, 15, bill.fixed_ht);
+    sqlite3_bind_double(stmt, 15, bill.redevance_ht);
     sqlite3_bind_double(stmt, 16, bill.other);
     sqlite3_bind_double(stmt, 17, bill.ht);
     sqlite3_bind_double(stmt, 18, bill.total_tva9);
@@ -57,6 +57,8 @@ void SaveElecGazDB(ElecGazBill bill) {
     sqlite3_bind_double(stmt, 26, bill.ttc);
     sqlite3_bind_int(stmt, 27, bill.delay);
 	sqlite3_bind_text(stmt, 28, date_str, -1, SQLITE_STATIC); // SQLITE_STATIC tells SQLite the string remains valid until the query finishes
+    sqlite3_bind_double(stmt, 29, bill.gaz_ht);
+    sqlite3_bind_double(stmt, 30, bill.elec_ht);
     ResultCode = sqlite3_step(stmt); //Here, we execute the command into the sqlite3 engine and check for errors
     if (ResultCode != SQLITE_DONE) {
         fprintf(stderr, "\033[31mErrorCode: %d ElecGaz bill info insert failed: %s\033[0m\n",ResultCode, sqlite3_errmsg(db));
@@ -67,7 +69,7 @@ void SaveElecGazDB(ElecGazBill bill) {
     //Close the connection.
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-    printf("\033[32mBill was saved successfully in the database.\033[0m\n");
+    printf("\033[32mBill was saved successfully in the database under the id: %d.\033[0m\n", bill.facture_id);
 }
 void SaveWaterDB(WaterBill bill) {
     sqlite3_stmt* stmt = NULL;
@@ -135,7 +137,7 @@ void SaveWaterDB(WaterBill bill) {
     // Clean up and return success
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-	printf("\033[32mWater bill was saved successfully in the database.\033[0m\n");
+	printf("\033[32mWater bill was saved successfully in the database under the id: %d.\033[0m\n", bill.facture_id);
 }
 // Implementation for inserting client into the database
 void InsertClient(Client cl)
