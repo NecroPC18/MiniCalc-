@@ -69,21 +69,21 @@ void SaveElecGazDB(ElecGazBill bill) {
     //Close the connection.
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-    printf("\033[32mBill was saved successfully in the database under the id: %d.\033[0m\n", bill.facture_id);
+    printf("\033[32m[+] Bill was saved successfully in the database under the id: %d.\033[0m\n", bill.facture_id);
 }
 void SaveWaterDB(WaterBill bill) {
     sqlite3_stmt* stmt = NULL;
     int ResultCode;
     ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
-    char date_str[11]; // Buffer to hold the date string in DD-MM-YYYY format
-    GetDate(date_str); // Get the current date in the required format
+    char date_str[11]; // variable to hold the date string in DD-MM-YYYY format
+    GetDate(date_str); // Get the current date DD-MM-YYYY format.
     if (ResultCode != SQLITE_OK) {
         fprintf(stderr, "\033[31m[-] ErrorCode: %d Cannot open database: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
  
     }
     const char* insert_sql = "INSERT INTO water_bills ("
-        "client_id, facture_id, counter_id, new_index, old_index, consumption, "
+        "client_id, facture_id, new_index, old_index, consumption, "
         "t1_w, t2_w, t3_w, t4_w, "
         "t1_s, t2_s, t3_s, t4_s, "
         "water_cost, sanitation_cost, ht, "
@@ -102,30 +102,29 @@ void SaveWaterDB(WaterBill bill) {
     // Bind values to placeholders
     sqlite3_bind_int(stmt, 1, bill.client_id);
     sqlite3_bind_int(stmt, 2, bill.facture_id);
-    sqlite3_bind_int(stmt, 3, bill.counter_id);
-    sqlite3_bind_int(stmt, 4, bill.new_water_index);
-    sqlite3_bind_int(stmt, 5, bill.old_water_index);
-    sqlite3_bind_int(stmt, 6, bill.consumption);
-    sqlite3_bind_double(stmt, 7, bill.t1_w);
-    sqlite3_bind_double(stmt, 8, bill.t2_w);
-    sqlite3_bind_double(stmt, 9, bill.t3_w);
-    sqlite3_bind_double(stmt, 10, bill.t4_w);
-    sqlite3_bind_double(stmt, 11, bill.t1_s);
-    sqlite3_bind_double(stmt, 12, bill.t2_s);
-    sqlite3_bind_double(stmt, 13, bill.t3_s);
-    sqlite3_bind_double(stmt, 14, bill.t4_s);
-    sqlite3_bind_double(stmt, 15, bill.water_cost);
-    sqlite3_bind_double(stmt, 16, bill.sanitation_cost);
-    sqlite3_bind_double(stmt, 17, bill.ht);
-    sqlite3_bind_double(stmt, 18, bill.management_fee);
-    sqlite3_bind_double(stmt, 19, bill.water_quality_fee);
-    sqlite3_bind_double(stmt, 20, bill.water_economy_fee);
-    sqlite3_bind_double(stmt, 21, bill.fixed_sanitation_fee);
-    sqlite3_bind_double(stmt, 22, bill.fixed_water_fee);
-    sqlite3_bind_double(stmt, 23, bill.fixed_sanitation_fee+ bill.fixed_water_fee+ bill.water_economy_fee+ bill.water_quality_fee + bill.management_fee);
-    sqlite3_bind_double(stmt, 24, bill.ttc);
-    sqlite3_bind_double(stmt, 25, bill.tva9);
-	sqlite3_bind_text(stmt, 26, date_str, -1, SQLITE_STATIC); // SQLITE_STATIC tells SQLite the string remains valid until the query finishes
+    sqlite3_bind_int(stmt, 3, bill.new_water_index);
+    sqlite3_bind_int(stmt, 4, bill.old_water_index);
+    sqlite3_bind_int(stmt, 5, bill.consumption);
+    sqlite3_bind_double(stmt, 6, bill.t1_w);
+    sqlite3_bind_double(stmt, 7, bill.t2_w);
+    sqlite3_bind_double(stmt, 8, bill.t3_w);
+    sqlite3_bind_double(stmt, 9, bill.t4_w);
+    sqlite3_bind_double(stmt, 10, bill.t1_s);
+    sqlite3_bind_double(stmt, 11, bill.t2_s);
+    sqlite3_bind_double(stmt, 12, bill.t3_s);
+    sqlite3_bind_double(stmt, 13, bill.t4_s);
+    sqlite3_bind_double(stmt, 14, bill.water_cost);
+    sqlite3_bind_double(stmt, 15, bill.sanitation_cost);
+    sqlite3_bind_double(stmt, 16, bill.ht);
+    sqlite3_bind_double(stmt, 17, bill.management_fee);
+    sqlite3_bind_double(stmt, 18, bill.water_quality_fee);
+    sqlite3_bind_double(stmt, 19, bill.water_economy_fee);
+    sqlite3_bind_double(stmt, 20, bill.fixed_sanitation_fee);
+    sqlite3_bind_double(stmt, 21, bill.fixed_water_fee);
+    sqlite3_bind_double(stmt, 22, bill.fixed_sanitation_fee+ bill.fixed_water_fee+ bill.water_economy_fee+ bill.water_quality_fee + bill.management_fee);
+    sqlite3_bind_double(stmt, 23, bill.ttc);
+    sqlite3_bind_double(stmt, 24, bill.tva9);
+	sqlite3_bind_text(stmt, 25, date_str, -1, SQLITE_STATIC); // SQLITE_STATIC tells SQLite the string remains valid until the query finishes
     // Execute statement
     ResultCode = sqlite3_step(stmt);
     if (ResultCode != SQLITE_DONE) {
@@ -137,7 +136,7 @@ void SaveWaterDB(WaterBill bill) {
     // Clean up and return success
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-	printf("\033[32mWater bill was saved successfully in the database under the id: %d.\033[0m\n", bill.facture_id);
+	printf("\033[32m[+] Water bill was saved successfully in the database under the id: %d.\033[0m\n", bill.facture_id);
 }
 // Implementation for inserting client into the database
 void InsertClient(Client cl)
@@ -180,7 +179,7 @@ void InsertClient(Client cl)
     // Clean up and return if there was a success or not.
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-    printf("\033[32mClient was saved successfully in the database under the id: %d.\033[0m\n", cl_id);
+    printf("\033[32m[+] Client was saved successfully in the database under the id: %d.\033[0m\n", cl_id);
 }
 //This is for deleting a client from the db with all associated bills.
 void DeleteClientDB(int client_id) {
@@ -214,12 +213,13 @@ void DeleteClientDB(int client_id) {
         if (i == 2 && sqlite3_changes(db) == 0) {
             //No client exists, so nothing is done.
             printf("\033[31m[-] No client found with id %d\033[0m\n", client_id);
+            return;
         }
-        sqlite3_finalize(stmt);
+        sqlite3_finalize(stmt); //free up the memory.
         stmt = NULL;
     }
     sqlite3_close(db); //Close the db connection.
-	printf("\033[32mClient with id %d and all associated bills were deleted successfully.\033[0m\n", client_id);
+	printf("\033[32m[+] Client with id %d and all associated bills were deleted successfully.\033[0m\n", client_id);
 }
 
 //Modify related client info in the db.
@@ -231,8 +231,8 @@ void UpdateClientDB(Client modified_cl) {
         sqlite3_close(db);
         return;
     }
-	const char* sql = "UPDATE clients SET " //This is the SQL query to update the client info in the db. COALESCE is used to keep the current value if the new value is NULL.
-        "name = COALESCE(?, name), "
+	const char* sql = "UPDATE clients SET " //This is the SQL query to update the client info in the db.
+        "name = COALESCE(?, name), "        //COALESCE is used to keep the current value if the new value is NULL.
         "family_name = COALESCE(?, family_name), "
         "elec_counter_id = COALESCE(?, elec_counter_id), "
         "gaz_counter_id = COALESCE(?, gaz_counter_id), "
@@ -276,14 +276,16 @@ void UpdateClientDB(Client modified_cl) {
         return;
     }
     if (sqlite3_changes(db) == 0) {
-        printf("\033[31mNo client found with id %d\033[0m\n", modified_cl.id);
+        printf("\033[31m[-] No client found with id %d\033[0m\n", modified_cl.id);
+        return;
     }
     else {
-        printf("\033[32mClient with id %d was updated successfully.\033[0m\n", modified_cl.id);
+        printf("\033[32m[+] Client with id %d was updated successfully.\033[0m\n", modified_cl.id);
     }
     sqlite3_finalize(stmt);
     sqlite3_close(db);
 }
+
 void SearchBills(int client_id, int bill_type, char* date) {
     sqlite3_open("MiniCalcDb+.db", &db);
     sqlite3_stmt* stmt = NULL;
@@ -314,20 +316,21 @@ void SearchBills(int client_id, int bill_type, char* date) {
         const unsigned char* date = sqlite3_column_text(stmt, 2);
         double ttc = sqlite3_column_double(stmt, 3);
 		printf("\033[34m[%d] Bill ID: %d | Client: %d | Date: %s | Amount: %.2f\033[0m\n", counter++, id, c_id, date, ttc);
-    }
-	if (ResultCode != SQLITE_DONE) { //Check if the SQL operation was successful or not.
-        fprintf(stderr, "\033[31mErrorCode: %d Execution failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
+    }	
+    if (ResultCode != SQLITE_DONE) { //Check if the SQL operation was successful or not.
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Execution of the sql command failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
+        return;
     }
     sqlite3_finalize(stmt); //Close up the connection to DB
-    printf("\033[32mFound bills for client %d: %d\033[0m\n",client_id,counter);
+    printf("\033[32m[+] Found bills for client %d: %d\033[0m\n",client_id,counter);
 }
 int ClientExists(int client_id) {
     sqlite3_open("MiniCalcDb+.db", &db);
     sqlite3_stmt* stmt = NULL;
     const char* sql = "SELECT 1 FROM clients WHERE id = ? LIMIT 1;";
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
-        fprintf(stderr, "\033[31mDB prepare failed: %s\033[0m\n", sqlite3_errmsg(db));
-        return -1;
+        fprintf(stderr, "\033[31m[-] DB prepare failed: %s\033[0m\n", sqlite3_errmsg(db));
+        return;
     }
     sqlite3_bind_int(stmt, 1, client_id); //replace the id using safe functions to prevent SQL Injection.
     int ResultCode = sqlite3_step(stmt);
@@ -336,7 +339,7 @@ int ClientExists(int client_id) {
         exists = 1; // A client with this id has been found.
     }
     else if (ResultCode != SQLITE_DONE) {
-        fprintf(stderr, "\033[31mChecking if the client exists failed: %s\033[0m\n", sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31m[-] Checking if the client exists failed: %s\033[0m\n", sqlite3_errmsg(db));
         exists = -1;
     }
     sqlite3_finalize(stmt);
@@ -349,7 +352,7 @@ int ClientSubscriptionExists( int client_id, int subscription_type) {
     const char* sql = "SELECT elec_counter_id, gaz_counter_id, water_counter_id, internet_subscription "
         "FROM clients WHERE id = ?;";
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
-        fprintf(stderr, "\033[31mDB prepare failed: %s\033[0m\n", sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31m[-] DB prepare failed: %s\033[0m\n", sqlite3_errmsg(db));
         return -1;
     }
     sqlite3_bind_int(stmt, 1, client_id);
@@ -371,6 +374,6 @@ int ClientSubscriptionExists( int client_id, int subscription_type) {
             }
         }
     }
-    sqlite3_finalize(stmt);
+	sqlite3_finalize(stmt); //Close the db connection.
     return exists;
 }
