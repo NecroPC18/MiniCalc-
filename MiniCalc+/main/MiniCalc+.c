@@ -78,13 +78,11 @@ int main() {
                         printf("\033[33m[!] Enter the client name: (leave blank to keep current)\033[0m\n");
                         fgets(cl.name, sizeof(cl.name), stdin);
                         cl.name[strcspn(cl.name, "\n")] = '\0';
-                        if (cl.name[0] == ' ') cl.name[0] = '\0'; // Treat spaces as empty
-                       
+                        if (cl.name[0] == ' ') cl.name[0] = '\0'; // Treat spaces as empty                      
                         printf("\033[33m[!] Enter the client family name: (leave blank to keep current)\033[0m\n");
                         fgets(cl.family_name, sizeof(cl.family_name), stdin);
                         cl.family_name[strcspn(cl.family_name, "\n")] = '\0';
-                        if (cl.family_name[0] == ' ') cl.family_name[0] = '\0'; // Treat spaces as empty
-                       
+                        if (cl.family_name[0] == ' ') cl.family_name[0] = '\0'; // Treat spaces as empty                    
                         printf("\033[33m[!] Enter the Electricity counter id: (integers only) (Enter negative number to skip)\033[0m\n");
                         scanf("%d", &cl.elec_counter_id);
                         printf("\033[33m[!] Enter the Gaz counter id: (integers only) (Enter negative number to skip)\033[0m\n");
