@@ -2,12 +2,11 @@
 #include <sqlite3.h>
 #include <BillTypes.h>
 //Welcome to db operations files, where we can insert all sort of bills, customer data and retreive them as well
-void SaveElecGazDB(ElecGazBill bill) {
-    sqlite3* db = NULL;
+sqlite3* db = NULL;
+void SaveElecGazDB(ElecGazBill bill) { 
     sqlite3_stmt* stmt = NULL;
-    int ResultCode;
+    int ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
     //This block here opens the database.
-    ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
     if (ResultCode != SQLITE_OK) {
         fprintf(stderr, "ErrorCode: %d Cannot open database: %s\n",ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
@@ -69,7 +68,6 @@ void SaveElecGazDB(ElecGazBill bill) {
     printf("Bill was saved successfully in the database.");
 }
 void SaveWaterDB(WaterBill bill) {
-    sqlite3* db = NULL;
     sqlite3_stmt* stmt = NULL;
     int ResultCode;
     ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
@@ -138,7 +136,7 @@ void SaveWaterDB(WaterBill bill) {
 // Implementation for inserting user into the database
 void InsertUser(int elec_counter_id, int gaz_counter_id, int water_counter_id, char* name, char* family_name)
 {
-    sqlite3* db = NULL;
+    sqlite3_open("MiniCalcDb+.db", &db);
     sqlite3_stmt* stmt = NULL;
     int ResultCode;
     // Open the SQLite database
@@ -176,10 +174,9 @@ void InsertUser(int elec_counter_id, int gaz_counter_id, int water_counter_id, c
 }
 //This is for deleting a user from the db with all associated bills.
 void DeleteClientDB(int client_id) {
-    sqlite3* db = NULL;
     sqlite3_stmt* stmt = NULL;
-    int ResultCode;
-    if (sqlite3_open("MiniCalcDb+.db", &db) != SQLITE_OK) {
+    int ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
+    if (ResultCode != SQLITE_OK) {
         fprintf(stderr, "ErrorCode: %d Cannot open database: %s\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
     }
@@ -214,7 +211,6 @@ void DeleteClientDB(int client_id) {
 }
 //Modify related user info in teh db.
 void UpdateClientDB(char* new_name, char* new_family_name, int new_elec_counter_id, int new_gaz_counter_id, int new_water_counter_id, int client_id) {
-    sqlite3* db = NULL;
     sqlite3_stmt* stmt = NULL;
     int ResultCode;
     ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
@@ -255,7 +251,7 @@ void UpdateClientDB(char* new_name, char* new_family_name, int new_elec_counter_
 	printf("Client with id %d was updated successfully.\n", client_id);
 }
 void SearchBills(int client_id, int bill_type, char* date) {
-    sqlite3* db = NULL;
+    sqlite3_open("MiniCalcDb+.db", &db);
     sqlite3_stmt* stmt = NULL;
     const char* sql = "SELECT id, client_id, order_date, amount "
         "FROM orders "
@@ -293,7 +289,7 @@ void SearchBills(int client_id, int bill_type, char* date) {
     sqlite3_finalize(stmt); //Close up the connection to DB
 }
 int ClientExists(int client_id) {
-    sqlite3* db = NULL;
+    sqlite3_open("MiniCalcDb+.db", &db);
     sqlite3_stmt* stmt = NULL;
     const char* sql = "SELECT 1 FROM clients WHERE id = ? LIMIT 1;";
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
@@ -309,6 +305,36 @@ int ClientExists(int client_id) {
     else if (ResultCode != SQLITE_DONE) {
         fprintf(stderr, "Checking if teh client exists was failed: %s\n", sqlite3_errmsg(db));
         exists = -1;
+    }
+    sqlite3_finalize(stmt);
+    return exists;
+}
+int ClientSubscriptionExists( int client_id, int subscription_type) {
+    sqlite3_open("MiniCalcDb+.db", &db); //Intialize db.
+    sqlite3_stmt* stmt = NULL;
+    const char* sql = "SELECT elec_counter_id, gaz_counter_id, water_counter_id, internet_subscription "
+        "FROM clients WHERE id = ?;";
+    if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
+        return -1;
+    }
+    sqlite3_bind_int(stmt, 1, client_id);
+    int exists = 0;
+    if (sqlite3_step(stmt) == SQLITE_ROW) {
+        if (subscription_type == 0) {
+            if (sqlite3_column_type(stmt, 0) != SQLITE_NULL && sqlite3_column_type(stmt, 1) != SQLITE_NULL) {    
+                exists = 1;
+            }
+        }
+        else if (subscription_type == 1) {
+            if (sqlite3_column_type(stmt, 2) != SQLITE_NULL) {
+                exists = 1;
+            }
+        }
+        else if (subscription_type == 2) {
+            if (sqlite3_column_int(stmt, 3) == 1) {
+                exists = 1;
+            }
+        }
     }
     sqlite3_finalize(stmt);
     return exists;
