@@ -212,7 +212,7 @@ void DeleteClientDB(int client_id) {
         sqlite3_finalize(stmt);
         stmt = NULL;
     }
-    sqlite3_close(db);
+    sqlite3_close(db); //Codle the db connection.
 	printf("Client with id %d and all associated bills were deleted successfully.\n", client_id);
 }
 //Modify related user info in teh db.
