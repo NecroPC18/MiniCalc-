@@ -114,7 +114,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
-      <AdditionalIncludeDirectories>$(ProjectDir)libraries\curl\include;$(ProjectDir)libraries;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)libraries\curl\include;$(ProjectDir);$(ProjectDir)libraries;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>CompileAsC</CompileAs>
     </ClCompile>
     <Link>
@@ -140,7 +140,7 @@ xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)libraries\curl\include;$(ProjectDir)libraries;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)libraries\curl\include;$(ProjectDir);$(ProjectDir)libraries;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>CompileAsC</CompileAs>
     </ClCompile>
     <Link>
@@ -158,16 +158,24 @@ xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Bills.c" />
     <ClCompile Include="email_sender.c" />
     <ClCompile Include="internetcalc.c" />
     <ClCompile Include="libraries\BillTypes.c" />
     <ClCompile Include="libraries\db_operations.c" />
     <ClCompile Include="libraries\sqlite3.c" />
-    <ClCompile Include="elec_gaz.c" />
+    <ClCompile Include="elec_gaz.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="main\MiniCalc+.c" />
-    <ClCompile Include="water_bill.c" />
+    <ClCompile Include="water_bill.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Bills.h" />
     <ClInclude Include="libraries\BillTypes.h" />
     <ClInclude Include="libraries\curl\include\brotli\decode.h" />
     <ClInclude Include="libraries\curl\include\brotli\encode.h" />

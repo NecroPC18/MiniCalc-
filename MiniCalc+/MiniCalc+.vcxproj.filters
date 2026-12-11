@@ -27,9 +27,6 @@
     <ClCompile Include="libraries\db_operations.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="water_bill.c">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="email_sender.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
@@ -40,6 +37,12 @@
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="internetcalc.c">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Bills.c">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="water_bill.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
@@ -361,6 +364,9 @@
     </ClInclude>
     <ClInclude Include="libraries\curl\include\zstd_errors.h">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Bills.h">
+      <Filter>Fichiers sources</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

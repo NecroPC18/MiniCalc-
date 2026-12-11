@@ -142,7 +142,7 @@ int main() {
                             printf("\033[31m[-] Client does not exist.\033[0m\n");
                             break;
                         }
-                       
+                     
                         printf("\033[33m[!] Enter electricity new index: \033[0m\n");
 						scanf("%d", &new_index_elec);
                         printf("\033[33m[!] Enter electricity old index: \033[0m\n");
@@ -170,7 +170,26 @@ int main() {
 						ElecGazCalc(new_index_elec, old_index_elec, new_index_gaz, old_index_gaz, elec_sub_type, gaz_sub_type, discount, other_taxes_services, REPE, RGPE, contract_kw, contribution,cl_id);
                         break;
 					case 1:
-						printf("\033[32m[+] Water bill calculation is not yet implemented.\033[0m\n");
+                        printf("\033[33m[!] Enter client id: \033[0m\n");
+                        scanf("%d", &cl_id);
+                        if (ClientExists(cl_id)) {
+                            if (ClientSubscriptionExists(cl_id, 1) == 0) {
+                                printf("\033[31m[-] The client exists, but doesn't have a water subscription.\033[0m\n");
+                                break;
+                            }
+                        }
+                        else {
+                            printf("\033[31m[-] Client does not exist.\033[0m\n");
+                            break;
+                        }
+						int new_index_water, old_index_water, consumer_type;
+                        printf("\033[33m[!] Enter water new index: \033[0m\n");
+                        scanf("%d", &new_index_water);
+                        printf("\033[33m[!] Enter water old index: \033[0m\n");
+                        scanf("%d", &old_index_water);
+                        printf("\033[33m[!] Enter consumer type (1 for domestic, 2 for commercial, 3 for industrial, 4 for institutional): \033[0m\n");
+                        do {} while (scanf("%d", &consumer_type)==0 || consumer_type < 1 || consumer_type > 4);
+                        WaterBillCalc(new_index_water, old_index_water, consumer_type, cl_id);
 						break;
 					case 2:
 						printf("\033[32m[+] Internet bill calculation is not yet implemented.\033[0m\n");
