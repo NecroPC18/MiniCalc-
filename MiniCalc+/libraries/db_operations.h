@@ -4,7 +4,7 @@
 #include <BillTypes.h>
 void SaveElecGazDB(ElecGazBill bill); //Save Electricity and Gaz bill to db.
 void SaveWaterDB(WaterBill bill); //Save Water bill to db.
-void SaveInternetDB(InternetBill bill); //Save Water bill to db.
+void SaveInternetDB(InternetBill bill); //Save Internet bill to db.
 void InsertUser(int id, int elec_counter_id, int gaz_counter_id, int water_counter_id, char* name, char* family_name); //Add new client to db.
 void UpdateClientDB(char* new_name, char* new_family_name, int new_elec_counter_id, int new_gaz_counter_id, int new_water_counter_id, int client_id); //Modify a client information in db.
 void DeleteClientDB(int client_id); //Delete a client and all the associated bills from db.
