@@ -19,14 +19,16 @@ int SaveElecGazDB(ElecGazBill bill) {
         "new_gaz_index, old_gaz_index, t1_elec, t2_elec, t3_elec, t4_elec, "
         "t1_gaz, t2_gaz, t3_gaz, t4_gaz, fixed_ht, other, ht, "
         "total_tva9, total_tva19, total_tva, fixed_consump, "
-        "habit_tax, contrib, repe, rgpe, ttc, delay"
-        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        "habit_tax, contrib, repe, rgpe, ttc, delay, date"
+        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
     rc = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
     if (rc != SQLITE_OK) {
         fprintf(stderr, "Prepare failed: %s\n", sqlite3_errmsg(db));
         sqlite3_close(db);
         return rc;
     }
+	char date_str[11]; // Buffer to hold the date string in DD-MM-YYYY format
+    GetDate(date_str); // Get the current date in the required format
     //This block here replaces the placeholders in the SQL query with the actual values passed to the function.
     sqlite3_bind_int(stmt, 1, bill.client_id);
     sqlite3_bind_int(stmt, 2, bill.facture_id);
@@ -55,8 +57,9 @@ int SaveElecGazDB(ElecGazBill bill) {
     sqlite3_bind_double(stmt, 25, bill.rgpe);
     sqlite3_bind_double(stmt, 26, bill.ttc);
     sqlite3_bind_int(stmt, 27, bill.delay);
-    //Here, we execute the command into the sqlite3 engine and check for errors
-    rc = sqlite3_step(stmt);
+	sqlite3_bind_text(stmt, 28, date_str, -1, SQLITE_STATIC); // SQLITE_STATIC tells SQLite the string remains valid until the query finishes
+ 
+    rc = sqlite3_step(stmt); //Here, we execute the command into the sqlite3 engine and check for errors
     if (rc != SQLITE_DONE) {
         fprintf(stderr, "ElecGaz bill info insert failed: %s\n", sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
@@ -73,6 +76,8 @@ int SaveWaterDB(WaterBill bill) {
     sqlite3_stmt* stmt = NULL;
     int rc;
     rc = sqlite3_open("MiniCalcDb+.db", &db);
+    char date_str[11]; // Buffer to hold the date string in DD-MM-YYYY format
+    GetDate(date_str); // Get the current date in the required format
     if (rc != SQLITE_OK) {
         fprintf(stderr, "Cannot open database: %s\n", sqlite3_errmsg(db));
         sqlite3_close(db);
@@ -85,8 +90,8 @@ int SaveWaterDB(WaterBill bill) {
         "water_cost, sanitation_cost, ht, "
         "management_fee, quality_fee, economy_fee, "
         "fixed_sanitation_fee, fixed_water_fee, "
-        "total_taxes, ttc, tva"
-        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        "total_taxes, ttc, tva, date"
+        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
 
     rc = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
     if (rc != SQLITE_OK) {
@@ -121,7 +126,7 @@ int SaveWaterDB(WaterBill bill) {
     sqlite3_bind_double(stmt, 23, bill.fixed_sanitation_fee+ bill.fixed_water_fee+ bill.water_economy_fee+ bill.water_quality_fee + bill.management_fee);
     sqlite3_bind_double(stmt, 24, bill.ttc);
     sqlite3_bind_double(stmt, 25, bill.tva9);
-
+	sqlite3_bind_text(stmt, 26, date_str, -1, SQLITE_STATIC); // SQLITE_STATIC tells SQLite the string remains valid until the query finishes
     // Execute statement
     rc = sqlite3_step(stmt);
     if (rc != SQLITE_DONE) {
@@ -217,7 +222,6 @@ int DeleteClientDB(int client_id) {
         sqlite3_finalize(stmt);
         stmt = NULL;
     }
-
     sqlite3_close(db);
     return 0;
 }
