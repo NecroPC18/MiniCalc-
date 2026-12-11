@@ -287,13 +287,13 @@ void SearchBills(int client_id, int bill_type, char* date) {
     sqlite3_stmt* stmt = NULL;
     const char* sql;
 	switch (bill_type) { //Modify the Query based on the bill type, 0 for ElecGazBill, 1 for WaterBill, 2 for InternetBill
-    case 0: // ElecGazBill
+    case 0: //ElecGazBill
         sql = "SELECT facture_id, client_id, date, ttc FROM elec_gaz_bills WHERE client_id = ? AND date = ?;";
         break;
-    case 1: // WaterBill
+    case 1: //WaterBill
         sql = "SELECT facture_id, client_id, date, ttc FROM water_bills WHERE client_id = ? AND date = ?;";
         break;
-    case 2: // InternetBill
+    case 2: //InternetBill
         sql = "SELECT facture_id, client_id, date, ttc FROM internet_bills WHERE client_id = ? AND date = ?;";
         break;   
     }
