@@ -285,7 +285,7 @@ void UpdateClientDB(Client modified_cl) {
 void SearchBills(int client_id, int bill_type, char* date) {
     sqlite3_open("MiniCalcDb+.db", &db);
     sqlite3_stmt* stmt = NULL;
-    const char* sql;
+    const char* sql = "";
 	switch (bill_type) { //Modify the Query based on the bill type, 0 for ElecGazBill, 1 for WaterBill, 2 for InternetBill
     case 0: //ElecGazBill
         sql = "SELECT facture_id, client_id, date, ttc FROM elec_gaz_bills WHERE client_id = ? AND date = ?;";
@@ -299,24 +299,25 @@ void SearchBills(int client_id, int bill_type, char* date) {
     }
    int ResultCode = sqlite3_prepare_v2(db, sql, -1, &stmt, NULL); //Build the SQLQuery (The SQL job)
     if (ResultCode != SQLITE_OK) {
-        fprintf(stderr, "ErrorCode: %d Failed to prepare data: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31mErrorCode: %d Failed to prepare data: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         return;
     }
     sqlite3_bind_int(stmt, 1, client_id); //Replace placeholders with real parameters(index starts from 1).
     // SQLITE_STATIC tells Sqlite the string remains valid until the query finishes
     sqlite3_bind_text(stmt, 2, date, -1, SQLITE_STATIC);
-	while ((ResultCode = sqlite3_step(stmt)) == SQLITE_ROW) { //Loop throgh the results and print them in a user friendly way.
+    int counter = 0;
+    while ((ResultCode = sqlite3_step(stmt)) == SQLITE_ROW) { //Loop throgh the results and print them in a user friendly way.
         int id = sqlite3_column_int(stmt, 0);
         int c_id = sqlite3_column_int(stmt, 1);
         const unsigned char* date = sqlite3_column_text(stmt, 2);
         double ttc = sqlite3_column_double(stmt, 3);
-		printf("BILL ID: %d | Client: %d | Date: %s | Amount: %.2f\n", //Print the results in a user friendly way.
-            id, c_id, date ? (const char*)date : "NULL", ttc);
+		printf("\033[34m[%d] Bill ID: %d | Client: %d | Date: %s | Amount: %.2f\033[0m\n", counter++, id, c_id, date, ttc);
     }
 	if (ResultCode != SQLITE_DONE) { //Check if the SQL operation was successful or not.
-        fprintf(stderr, "ErrorCode: %d Execution failed: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31mErrorCode: %d Execution failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
     }
     sqlite3_finalize(stmt); //Close up the connection to DB
+    printf("\033[32mFound bills for client %d: %d\033[0m\n",client_id,counter);
 }
 int ClientExists(int client_id) {
     sqlite3_open("MiniCalcDb+.db", &db);
