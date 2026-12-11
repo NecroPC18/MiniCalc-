@@ -136,7 +136,7 @@ void SaveWaterDB(WaterBill bill) {
 	printf("Water bill was saved successfully in the database.");
 }
 // Implementation for inserting user into the database
-void InsertUser(int id, int elec_counter_id, int gaz_counter_id, int water_counter_id, char* name, char* family_name)
+void InsertUser(int elec_counter_id, int gaz_counter_id, int water_counter_id, char* name, char* family_name)
 {
     sqlite3* db = NULL;
     sqlite3_stmt* stmt = NULL;
@@ -158,7 +158,7 @@ void InsertUser(int id, int elec_counter_id, int gaz_counter_id, int water_count
     }
     sqlite3_bind_text(stmt, 1, name, -1, SQLITE_STATIC);
     sqlite3_bind_text(stmt, 2, family_name, -1, SQLITE_STATIC);
-    sqlite3_bind_int(stmt, 3, id);
+    sqlite3_bind_int(stmt, 3, GenerateId());
     sqlite3_bind_int(stmt, 4, elec_counter_id);
     sqlite3_bind_int(stmt, 5, gaz_counter_id);
     sqlite3_bind_int(stmt, 6, water_counter_id );
@@ -179,13 +179,10 @@ void DeleteClientDB(int client_id) {
     sqlite3* db = NULL;
     sqlite3_stmt* stmt = NULL;
     int ResultCode;
-
     if (sqlite3_open("MiniCalcDb+.db", &db) != SQLITE_OK) {
         fprintf(stderr, "ErrorCode: %d Cannot open database: %s\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
-
     }
-
     const char* queries[3] = {
         "DELETE FROM water_bills WHERE client_id = ?;",
         "DELETE FROM elec_gaz_bills WHERE client_id = ?;",
@@ -212,7 +209,7 @@ void DeleteClientDB(int client_id) {
         sqlite3_finalize(stmt);
         stmt = NULL;
     }
-    sqlite3_close(db); //Codle the db connection.
+    sqlite3_close(db); //Close the db connection.
 	printf("Client with id %d and all associated bills were deleted successfully.\n", client_id);
 }
 //Modify related user info in teh db.
@@ -294,4 +291,25 @@ void SearchBills(int client_id, int bill_type, char* date) {
         fprintf(stderr, "ErrorCode: %d Execution failed: %s\n", ResultCode, sqlite3_errmsg(db));
     }
     sqlite3_finalize(stmt); //Close up the connection to DB
+}
+int ClientExists(int client_id) {
+    sqlite3* db = NULL;
+    sqlite3_stmt* stmt = NULL;
+    const char* sql = "SELECT 1 FROM clients WHERE id = ? LIMIT 1;";
+    if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
+        fprintf(stderr, "Prepare failed: %s\n", sqlite3_errmsg(db));
+        return -1;
+    }
+    sqlite3_bind_int(stmt, 1, client_id); //replace the id using safe functions to prevent SQL Injection.
+    int ResultCode = sqlite3_step(stmt);
+    int exists = 0;
+    if (ResultCode == SQLITE_ROW) {
+        exists = 1; // A client with this id has been found.
+    }
+    else if (ResultCode != SQLITE_DONE) {
+        fprintf(stderr, "Checking if teh client exists was failed: %s\n", sqlite3_errmsg(db));
+        exists = -1;
+    }
+    sqlite3_finalize(stmt);
+    return exists;
 }

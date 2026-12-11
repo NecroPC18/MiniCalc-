@@ -77,5 +77,5 @@ printf("Enter a vaild telephone usage minutes :");
 scanf("%d" , &telephone_min);
 }
 telephone_price =(250 * months) + ( 8 * telephone_min);    // 250 monthly pay and 8da per min for the month.
-	totalprice = internet_price + telephone_price + 16;  //16 حق الطباعة
+totalprice = internet_price + telephone_price + 16;  //16 حق الطباعة
 }

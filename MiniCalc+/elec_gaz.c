@@ -165,6 +165,7 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
 	bill.ttc = final_value;
 	bill.repe = REPE;
 	bill.rgpe = RGPE;
+    bill.facture_id = GenerateId();
     SaveElecGazDB(bill); // Save the bill structure to the database
 	
     //Here, we can send the email to the client by calling the email_function and passing the bill structure to it.

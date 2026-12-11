@@ -98,7 +98,7 @@ void WaterBillCalc(int water_new_index, int water_old_index, float* tva9,const c
 	ht = water_cost + sanitation_cost+ fixed_water_fee + fixed_sanitation_fee; //Total before taxes	
 	*tva9 += ht * 0.09;
 	TTC = ht + *tva9 + management_fee+ water_quality_fee + water_economy_fee;
-	// Fill the WaterBill structure with calculated values
+	//Fill the WaterBill structure with calculated values
 	//DON'T FORGET THE COUNTER_ID
 	bill.old_water_index = water_old_index;
 	bill.new_water_index = water_new_index;
@@ -120,5 +120,6 @@ void WaterBillCalc(int water_new_index, int water_old_index, float* tva9,const c
 	bill.t2_w = water_tranche2_cost;
 	bill.t3_w = water_tranche3_cost;
 	bill.t4_w = water_tranche4_cost;
+	bill.facture_id = GenerateId();
 	SaveWaterDB(bill); //Save the bill to the database
 }
