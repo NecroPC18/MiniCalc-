@@ -1,14 +1,16 @@
+//Welcome to db operations files, where we can insert all sort of bills, customer data and retreive them as well
+
 #include <stdio.h>
 #include <sqlite3.h>
 #include <BillTypes.h>
-//Welcome to db operations files, where we can insert all sort of bills, customer data and retreive them as well
-sqlite3* db = NULL;
+
+sqlite3* db = NULL; //The main MiniCalc+ db pointer.
 void SaveElecGazDB(ElecGazBill bill) { 
     sqlite3_stmt* stmt = NULL;
     int ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
     //This block here opens the database.
     if (ResultCode != SQLITE_OK) {
-        fprintf(stderr, "ErrorCode: %d Cannot open database: %s\n",ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31mErrorCode: %d Cannot open database: %s\033[0m\n",ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
     }
     //This block here prepares the SQL query to insert the data into the elec_gaz_biils table
@@ -21,7 +23,7 @@ void SaveElecGazDB(ElecGazBill bill) {
         ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
      ResultCode = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
     if ( ResultCode != SQLITE_OK) {
-        fprintf(stderr, "ErrorCode: %d Prepare failed: %s\n",ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31mErrorCode: %d Prepare failed: %s\033[0m\n",ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
     }
 	char date_str[11]; // Buffer to hold the date string in DD-MM-YYYY format
@@ -57,7 +59,7 @@ void SaveElecGazDB(ElecGazBill bill) {
 	sqlite3_bind_text(stmt, 28, date_str, -1, SQLITE_STATIC); // SQLITE_STATIC tells SQLite the string remains valid until the query finishes
     ResultCode = sqlite3_step(stmt); //Here, we execute the command into the sqlite3 engine and check for errors
     if (ResultCode != SQLITE_DONE) {
-        fprintf(stderr, "ErrorCode: %d ElecGaz bill info insert failed: %s\n",ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31mErrorCode: %d ElecGaz bill info insert failed: %s\033[0m\n",ResultCode, sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         sqlite3_close(db);
         return ResultCode;
@@ -65,7 +67,7 @@ void SaveElecGazDB(ElecGazBill bill) {
     //Close the connection.
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-    printf("Bill was saved successfully in the database.");
+    printf("\033[32mBill was saved successfully in the database.\033[0m\n");
 }
 void SaveWaterDB(WaterBill bill) {
     sqlite3_stmt* stmt = NULL;
@@ -74,7 +76,7 @@ void SaveWaterDB(WaterBill bill) {
     char date_str[11]; // Buffer to hold the date string in DD-MM-YYYY format
     GetDate(date_str); // Get the current date in the required format
     if (ResultCode != SQLITE_OK) {
-        fprintf(stderr, "ErrorCode: %d Cannot open database: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Cannot open database: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
  
     }
@@ -90,9 +92,10 @@ void SaveWaterDB(WaterBill bill) {
 
     ResultCode = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
     if (ResultCode != SQLITE_OK) {
-        fprintf(stderr, "ErrorCode: %d Prepare failed: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         sqlite3_close(db);
+        return;
     }
     // Bind values to placeholders
     sqlite3_bind_int(stmt, 1, bill.client_id);
@@ -124,61 +127,66 @@ void SaveWaterDB(WaterBill bill) {
     // Execute statement
     ResultCode = sqlite3_step(stmt);
     if (ResultCode != SQLITE_DONE) {
-        fprintf(stderr, "ErrorCode: %d Water bill info insert failed: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Water bill info insert failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         sqlite3_close(db);
+        return;
     }
     // Clean up and return success
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-	printf("Water bill was saved successfully in the database.");
+	printf("\033[32mWater bill was saved successfully in the database.\033[0m\n");
 }
-// Implementation for inserting user into the database
-void InsertUser(int elec_counter_id, int gaz_counter_id, int water_counter_id, char* name, char* family_name)
+// Implementation for inserting client into the database
+void InsertClient(Client cl)
 {
-    sqlite3_open("MiniCalcDb+.db", &db);
     sqlite3_stmt* stmt = NULL;
     int ResultCode;
     // Open the SQLite database
     ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
     if (ResultCode != SQLITE_OK) {
-        fprintf(stderr, "ErrorCode: %d Cannot open database: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Cannot open database: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
+        return;
     }
     const char* insert_sql = "INSERT INTO clients ("
-        "name, family_name, id, elec_counter_id, gaz_counter_id, water_counter_id"
-        ") VALUES (?, ?, ?, ?, ?, ?);";
+        "name, family_name, id, elec_counter_id, gaz_counter_id, water_counter_id, internet_subscription"
+        ") VALUES (?, ?, ?, ?, ?, ?, ?);";
     ResultCode = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
     if (ResultCode != SQLITE_OK) {
-        fprintf(stderr, "ErrorCode: %d Prepare failed: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         sqlite3_close(db);
+        return;
     }
-    sqlite3_bind_text(stmt, 1, name, -1, SQLITE_STATIC);
-    sqlite3_bind_text(stmt, 2, family_name, -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 1, cl.name, -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 2, cl.family_name, -1, SQLITE_STATIC);
     sqlite3_bind_int(stmt, 3, GenerateId());
-    sqlite3_bind_int(stmt, 4, elec_counter_id);
-    sqlite3_bind_int(stmt, 5, gaz_counter_id);
-    sqlite3_bind_int(stmt, 6, water_counter_id );
+    sqlite3_bind_int(stmt, 4, cl.elec_counter_id);
+    sqlite3_bind_int(stmt, 5, cl.gaz_counter_id);
+    sqlite3_bind_int(stmt, 6, cl.water_counter_id );
+    sqlite3_bind_int(stmt, 7, cl.internet_subscription);
     // Execute query
     ResultCode = sqlite3_step(stmt);
     if (ResultCode != SQLITE_DONE) {
-        fprintf(stderr, "ErrorCode: %d User info insert failed: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Client info insert failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         sqlite3_close(db);
+        return;
     }
     // Clean up and return if there was a success or not.
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-    printf("User was saved successfully in the database.");
+    printf("\033[32mClient was saved successfully in the database.\033[0m\n");
 }
-//This is for deleting a user from the db with all associated bills.
+//This is for deleting a client from the db with all associated bills.
 void DeleteClientDB(int client_id) {
     sqlite3_stmt* stmt = NULL;
     int ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
     if (ResultCode != SQLITE_OK) {
-        fprintf(stderr, "ErrorCode: %d Cannot open database: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Cannot open database: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
+        return;
     }
     const char* queries[3] = {
         "DELETE FROM water_bills WHERE client_id = ?;",
@@ -188,35 +196,38 @@ void DeleteClientDB(int client_id) {
 
     for (int i = 0; i < 3; i++) {
         if (sqlite3_prepare_v2(db, queries[i], -1, &stmt, NULL) != SQLITE_OK) {
-            fprintf(stderr, "Prepare failed: %s\n", sqlite3_errmsg(db));
+            fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
             sqlite3_finalize(stmt);
             sqlite3_close(db);
+            return;
         }
 
         sqlite3_bind_int(stmt, 1, client_id);
         if (sqlite3_step(stmt) != SQLITE_DONE) {
-            fprintf(stderr, "Delete failed: %s\n", sqlite3_errmsg(db));
+            fprintf(stderr, "\033[31m[-] ErrorCode: %d Delete failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
             sqlite3_finalize(stmt);
             sqlite3_close(db);
+            return;
         }
         if (i == 2 && sqlite3_changes(db) == 0) {
             //No client exists, so nothing is done.
-            printf("No client found with id %d\n", client_id);
+            printf("\033[31m[-] No client found with id %d\033[0m\n", client_id);
         }
         sqlite3_finalize(stmt);
         stmt = NULL;
     }
     sqlite3_close(db); //Close the db connection.
-	printf("Client with id %d and all associated bills were deleted successfully.\n", client_id);
+	printf("\033[32mClient with id %d and all associated bills were deleted successfully.\033[0m\n", client_id);
 }
-//Modify related user info in teh db.
+//Modify related client info in the db.
 void UpdateClientDB(char* new_name, char* new_family_name, int new_elec_counter_id, int new_gaz_counter_id, int new_water_counter_id, int client_id) {
     sqlite3_stmt* stmt = NULL;
     int ResultCode;
     ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
     if (ResultCode != SQLITE_OK) {
-        fprintf(stderr, "ErrorCode: %d Cannot open database: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Cannot open database: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
+        return;
     }
 
     const char* sql = "UPDATE clients SET "
@@ -226,7 +237,7 @@ void UpdateClientDB(char* new_name, char* new_family_name, int new_elec_counter_
 
     ResultCode = sqlite3_prepare_v2(db, sql, -1, &stmt, NULL);
     if (ResultCode != SQLITE_OK) {
-        fprintf(stderr, "ErrorCode: %d Prepare failed: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         sqlite3_close(db);
     
@@ -239,16 +250,16 @@ void UpdateClientDB(char* new_name, char* new_family_name, int new_elec_counter_
     sqlite3_bind_int(stmt, 6, client_id);
     ResultCode = sqlite3_step(stmt);
     if (ResultCode != SQLITE_DONE) {
-        fprintf(stderr, "ErrorCode: %d Update failed: %s\n", ResultCode, sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31mErrorCode: %d Update failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         sqlite3_close(db);
     }
     if (sqlite3_changes(db) == 0) {
-        printf("No client found with id %d\n", client_id);
+        printf("\033[31mNo client found with id %d\033[0m\n", client_id);
     }
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-	printf("Client with id %d was updated successfully.\n", client_id);
+	printf("\033[32mClient with id %d was updated successfully.\033[0m\n", client_id);
 }
 void SearchBills(int client_id, int bill_type, char* date) {
     sqlite3_open("MiniCalcDb+.db", &db);
@@ -293,7 +304,7 @@ int ClientExists(int client_id) {
     sqlite3_stmt* stmt = NULL;
     const char* sql = "SELECT 1 FROM clients WHERE id = ? LIMIT 1;";
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
-        fprintf(stderr, "Prepare failed: %s\n", sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31mPrepare failed: %s\033[0m\n", sqlite3_errmsg(db));
         return -1;
     }
     sqlite3_bind_int(stmt, 1, client_id); //replace the id using safe functions to prevent SQL Injection.
@@ -303,7 +314,7 @@ int ClientExists(int client_id) {
         exists = 1; // A client with this id has been found.
     }
     else if (ResultCode != SQLITE_DONE) {
-        fprintf(stderr, "Checking if teh client exists was failed: %s\n", sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31mChecking if the client exists failed: %s\033[0m\n", sqlite3_errmsg(db));
         exists = -1;
     }
     sqlite3_finalize(stmt);
@@ -315,6 +326,7 @@ int ClientSubscriptionExists( int client_id, int subscription_type) {
     const char* sql = "SELECT elec_counter_id, gaz_counter_id, water_counter_id, internet_subscription "
         "FROM clients WHERE id = ?;";
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
+        fprintf(stderr, "\033[31mPrepare failed: %s\033[0m\n", sqlite3_errmsg(db));
         return -1;
     }
     sqlite3_bind_int(stmt, 1, client_id);

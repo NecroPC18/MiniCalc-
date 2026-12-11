@@ -380,5 +380,6 @@
     <None Include="libraries\curl\bin\wcurl.bat">
       <Filter>Fichiers sources</Filter>
     </None>
+    <None Include="MiniCalcDb+.db" />
   </ItemGroup>
 </Project>

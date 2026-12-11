@@ -5,7 +5,7 @@
 void SaveElecGazDB(ElecGazBill bill); //Save Electricity and Gaz bill to db.
 void SaveWaterDB(WaterBill bill); //Save Water bill to db.
 void SaveInternetDB(InternetBill bill); //Save Internet bill to db.
-void InsertUser(int id, int elec_counter_id, int gaz_counter_id, int water_counter_id, int internet_subscription, char* name, char* family_name); //Add new client to db.
+void InsertClient(Client cl); //Add new client to db.
 int  ClientExists(int client_id); //check if the client exists or not.
 void UpdateClientDB(char* new_name, char* new_family_name, int new_elec_counter_id, int new_gaz_counter_id, int new_water_counter_id, int client_id); //Modify a client information in db.
 void DeleteClientDB(int client_id); //Delete a client and all the associated bills from db.
