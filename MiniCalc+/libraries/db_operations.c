@@ -285,19 +285,17 @@ void UpdateClientDB(Client modified_cl) {
 void SearchBills(int client_id, int bill_type, char* date) {
     sqlite3_open("MiniCalcDb+.db", &db);
     sqlite3_stmt* stmt = NULL;
-    const char* sql = "SELECT id, client_id, order_date, amount "
-        "FROM orders "
-        "WHERE client_id = ? AND order_date = ?;";
+    const char* sql;
 	switch (bill_type) { //Modify the Query based on the bill type, 0 for ElecGazBill, 1 for WaterBill, 2 for InternetBill
     case 0: // ElecGazBill
-        sql = "SELECT facture_id, client_id, date, amount FROM elec_gaz_bills WHERE client_id = ? AND date = ?;";
+        sql = "SELECT facture_id, client_id, date, ttc FROM elec_gaz_bills WHERE client_id = ? AND date = ?;";
         break;
     case 1: // WaterBill
-        sql = "SELECT facture_id, client_id, date, amount FROM water_bills WHERE client_id = ? AND date = ?;";
+        sql = "SELECT facture_id, client_id, date, ttc FROM water_bills WHERE client_id = ? AND date = ?;";
         break;
     case 2: // InternetBill
-        sql = "SELECT facture_id, client_id, date FROM internet_bills WHERE client_id = ? AND date = ?;";
-        break;
+        sql = "SELECT facture_id, client_id, date, ttc FROM internet_bills WHERE client_id = ? AND date = ?;";
+        break;   
     }
    int ResultCode = sqlite3_prepare_v2(db, sql, -1, &stmt, NULL); //Build the SQLQuery (The SQL job)
     if (ResultCode != SQLITE_OK) {
@@ -307,13 +305,13 @@ void SearchBills(int client_id, int bill_type, char* date) {
     sqlite3_bind_int(stmt, 1, client_id); //Replace placeholders with real parameters(index starts from 1).
     // SQLITE_STATIC tells Sqlite the string remains valid until the query finishes
     sqlite3_bind_text(stmt, 2, date, -1, SQLITE_STATIC);
-    while ((ResultCode = sqlite3_step(stmt)) == SQLITE_ROW) { //Save the results in 
+	while ((ResultCode = sqlite3_step(stmt)) == SQLITE_ROW) { //Loop throgh the results and print them in a user friendly way.
         int id = sqlite3_column_int(stmt, 0);
         int c_id = sqlite3_column_int(stmt, 1);
         const unsigned char* date = sqlite3_column_text(stmt, 2);
-        double amount = sqlite3_column_double(stmt, 3);
+        double ttc = sqlite3_column_double(stmt, 3);
 		printf("BILL ID: %d | Client: %d | Date: %s | Amount: %.2f\n", //Print the results in a user friendly way.
-            id, c_id, date ? (const char*)date : "NULL", amount);
+            id, c_id, date ? (const char*)date : "NULL", ttc);
     }
 	if (ResultCode != SQLITE_DONE) { //Check if the SQL operation was successful or not.
         fprintf(stderr, "ErrorCode: %d Execution failed: %s\n", ResultCode, sqlite3_errmsg(db));
@@ -325,7 +323,7 @@ int ClientExists(int client_id) {
     sqlite3_stmt* stmt = NULL;
     const char* sql = "SELECT 1 FROM clients WHERE id = ? LIMIT 1;";
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
-        fprintf(stderr, "\033[31mPrepare failed: %s\033[0m\n", sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31mDB prepare failed: %s\033[0m\n", sqlite3_errmsg(db));
         return -1;
     }
     sqlite3_bind_int(stmt, 1, client_id); //replace the id using safe functions to prevent SQL Injection.
@@ -341,13 +339,14 @@ int ClientExists(int client_id) {
     sqlite3_finalize(stmt);
     return exists;
 }
+//Check if a client has a specific subscription type. 0 for electricity and gaz, 1 for water, 2 for internet.
 int ClientSubscriptionExists( int client_id, int subscription_type) {
     sqlite3_open("MiniCalcDb+.db", &db); //Intialize db.
     sqlite3_stmt* stmt = NULL;
     const char* sql = "SELECT elec_counter_id, gaz_counter_id, water_counter_id, internet_subscription "
         "FROM clients WHERE id = ?;";
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
-        fprintf(stderr, "\033[31mPrepare failed: %s\033[0m\n", sqlite3_errmsg(db));
+        fprintf(stderr, "\033[31mDB prepare failed: %s\033[0m\n", sqlite3_errmsg(db));
         return -1;
     }
     sqlite3_bind_int(stmt, 1, client_id);
