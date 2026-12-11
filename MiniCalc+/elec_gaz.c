@@ -6,11 +6,6 @@
 #include <BillTypes.h> // This header file is used to define the bill structure
 ElecGazBill bill = { 0 }; // This is our custom type that will hold all the information about a bill.
 // This varibale should be globale to be used in all the functions and it will be filled with the calculated values of the bill in each stage
-int main() {
-
-    return 0;
-}
-
 void to_lowercase(char* str) { // To convert any sentence to lower case.
     for (int i = 0; str[i] != '\0'; i++) {
         str[i] = tolower((unsigned char)str[i]);
@@ -80,7 +75,7 @@ float GazCalc(int new_index, int old_index, char* sub_type, float* tva9, float* 
         return HT;
     }
 }
-void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz_old_index, char* sub_type, float discount, float other_taxes_services, float REPE, float RGPE, float contract_kw, float contribution) {
+void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz_old_index, char* sub_type, float discount, float other_taxes_services, float REPE, float RGPE, float contract_kw, float contribution) {
     float final_value = 0; // The final bill lamount including all tarifs
     float consumption = 0; // Consumption in Kwh
     float raw_price = 0; // Price without any tarifs
@@ -170,10 +165,11 @@ void ElecCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz
 	bill.ttc = final_value;
 	bill.repe = REPE;
 	bill.rgpe = RGPE;
-	int flag = SaveElecGazDB(bill); // Save the bill structure to the database
-	//Here, we can send the email to the client by calling the email_function and passing the bill structure to it.
+    SaveElecGazDB(bill); // Save the bill structure to the database
+	
+    //Here, we can send the email to the client by calling the email_function and passing the bill structure to it.
     // i am not understanding strongly how to create this function and if there is not anyone who knows and strongly understand how to do it say in discord and do it 
-    //Also, call teh bill_print void to print the bill from an html template.
+    //Also, call the bill_print void to print the bill from an html template.
     //We can make it return the bill structure to the main program, or directly print teh bills details using printf.
 	// i dont inderstund these 2 last point from rami
 }

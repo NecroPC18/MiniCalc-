@@ -43,4 +43,5 @@ typedef struct { //Waiting for Anes to explain the calculation process of the in
 	int InternetSpeed; // in Mbps
 } InternetBill;
 void GetDate(char* date_str); //Returns the date in DD-MM-YYYY format, and saves it in the pointer passed to the function.
+int GenerateId(); //Generate a random 7-digits id.
 #endif // !BILL_TYPES_H

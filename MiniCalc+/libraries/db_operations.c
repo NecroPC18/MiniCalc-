@@ -2,7 +2,7 @@
 #include <sqlite3.h>
 #include <BillTypes.h>
 //Welcome to db operations files, where we can insert all sort of bills, customer data and retreive them as well
-int SaveElecGazDB(ElecGazBill bill) {
+void SaveElecGazDB(ElecGazBill bill) {
     sqlite3* db = NULL;
     sqlite3_stmt* stmt = NULL;
     int rc;
@@ -69,7 +69,7 @@ int SaveElecGazDB(ElecGazBill bill) {
     //Close the connection and return the status code "SQLITE_OK"
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-    return SQLITE_OK;
+    printf("Bill was saved successfully in the database.");
 }
 int SaveWaterDB(WaterBill bill) {
     sqlite3* db = NULL;
