@@ -33,13 +33,10 @@
     <ClCompile Include="main\MiniCalc+.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="internetcalc.c">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="Bills.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="libraries\curl\MailSender.c">
+    <ClCompile Include="MailMaster.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
@@ -365,7 +362,7 @@
     <ClInclude Include="Bills.h">
       <Filter>Fichiers sources</Filter>
     </ClInclude>
-    <ClInclude Include="libraries\curl\MailSender.h">
+    <ClInclude Include="MailMaster.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
