@@ -51,19 +51,19 @@ int internetbillcalc( int choose_type , int months ,int connection_speed , int t
 	else if (choose_type == 2) { 
 		switch (connection_speed) {                      
 		case 10: (connection_speed == 10);
-			internet_price = 1600 ;
+			internet_price = 1600 + 10 ;
 			break;
 		case 15: (connection_speed == 15);
-			internet_price = 2000 ;
+			internet_price = 2000 + 10 ;
 			break;
 		case 20: (connection_speed == 20);
-			internet_price = 2150 ;
+			internet_price = 2150 + 10 ;
 			break;
 		case 50: (connection_speed == 50);
-			internet_price = 2350 ;
+			internet_price = 2350 + 10 ;
 			break;
 		case 100: (connection_speed == 100);
-			internet_price = 2550 ;
+			internet_price = 2550 + 10 ;
 			break;	
 		}
 	}
