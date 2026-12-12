@@ -51,6 +51,7 @@ typedef struct {
     int gaz_counter_id;
     int water_counter_id;
     int internet_subscription;
+	char email[100];
 } Client;
 void GetDate(char* date_str); //Returns the date in DD-MM-YYYY format, and saves it in the pointer passed to the function.
 int GenerateId(); //Generate a random 7-digits id.
