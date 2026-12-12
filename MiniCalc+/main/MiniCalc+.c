@@ -50,10 +50,14 @@ int main() {
 					scanf("%s", cl.family_name);			
                     printf("\033[33m[!] Enter the Electricity counter id: (integers only)\033[0m\n");
                     scanf("%d", &cl.elec_counter_id);
-                    printf("\033[33m[!] Enter the Gaz counter id: (integers only)\033[0m\n");
-                    scanf("%d", &cl.gaz_counter_id);
-                    printf("\033[33m[!] Enter the Water counter id: (integers only)\033[0m\n");
-                    scanf("%d", &cl.water_counter_id);
+                    printf("\033[33m[!] Enter the Gaz counter id: (positive integers only)\033[0m\n");
+                    do {
+                   }while(scanf("%d", &cl.gaz_counter_id)!=1 || cl.gaz_counter_id <= 0);        
+                    printf("\033[33m[!] Enter the Water counter id: (positive integers only)\033[0m\n");
+                    do {
+                    } while (scanf("%d", &cl.water_counter_id) != 1 || cl.water_counter_id <= 0);
+                    printf("\033[33m[!] Enter the client email: (integers only)\033[0m\n");
+                    scanf("%s", cl.email);
                     printf("\033[33m[!] Does the client have an internet subscription? (1 for yes, 0 for no):\033[0m\n");
                     do {
                     //Force the user to enter 0 or 1 only.
@@ -103,7 +107,8 @@ int main() {
                     printf("\033[33m[!] Enter the subscription type: (0 for electricity and gaz, 1 for water, 2 for internet)\033[0m\n");
                     scanf("%d", &subscription_type);
                     printf("\033[33m[!] Enter the client id: (integers only)\033[0m\n");
-                    scanf("%d", &cl_id);
+                    do {
+					} while (scanf("%d", &cl_id) != 1 || cl_id <= 0);    //force the user to enter positive integers.             
                     // Check Client Subscriptions
 			     	if(ClientSubscriptionExists(cl_id, subscription_type)==1){
                         printf("\033[32m[+] Client has the specified subscription.\033[0m\n");
@@ -141,8 +146,7 @@ int main() {
                         } else {
                             printf("\033[31m[-] Client does not exist.\033[0m\n");
                             break;
-                        }
-                     
+                        }    
                         printf("\033[33m[!] Enter electricity new index: \033[0m\n");
 						scanf("%d", &new_index_elec);
                         printf("\033[33m[!] Enter electricity old index: \033[0m\n");
