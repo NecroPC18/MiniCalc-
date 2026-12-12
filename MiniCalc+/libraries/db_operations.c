@@ -64,7 +64,7 @@ void SaveElecGazDB(ElecGazBill bill) {
         fprintf(stderr, "\033[31mErrorCode: %d ElecGaz bill info insert failed: %s\033[0m\n",ResultCode, sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         sqlite3_close(db);
-        return ResultCode;
+        return;
     }
     //Close the connection.
     sqlite3_finalize(stmt);
@@ -90,7 +90,7 @@ void SaveWaterDB(WaterBill bill) {
         "management_fee, quality_fee, economy_fee, "
         "fixed_sanitation_fee, fixed_water_fee, "
         "total_taxes, ttc, tva, date"
-        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
 
     ResultCode = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
     if (ResultCode != SQLITE_OK) {
