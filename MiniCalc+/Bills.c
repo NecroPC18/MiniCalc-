@@ -93,7 +93,6 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
     // float special_discounts; // Unused variable removed
     float HT;
     float TTC; // Fixed typo from TCC to TTC
-    if (elec_new_index == 0 || elec_old_index == 0) return -1;
     if (elec_new_index < elec_old_index) {
         printf("\033[31m[-] New electricity index is less than old electricity index\033[0m\n");
         return -1;
@@ -198,6 +197,7 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
     printf("\033[34m[?]Do you want to save the bill as an html file? (y/n):\033[0m");
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
+	//	savehtml(elec_gaz_bill); // Call the function to save the bill as an HTML file
         // Call the email function to send the bill to the client
     }
     //Here, we can send the email to the client by calling the email_function and passing the bill structure to it.
