@@ -98,7 +98,7 @@ int internetbillcalc(char type[10], int months, int connection_speed, int same_t
     return totalprice;
 }
 
-int main() {
+void calc() {
     int months;
     int connection_speed;
 
