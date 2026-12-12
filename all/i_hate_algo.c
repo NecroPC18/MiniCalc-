@@ -106,19 +106,19 @@ int internetbillcalc(char type[10], int months, int connection_speed, int same_t
             internet_price =mon_int* 2400 + 10;
             break;
         case 240:
-            internet_price = mon_int* + 10;
+            internet_price = mon_int*2600 + 10;
             break;
         case 480:
-            internet_price = mon_int* + 10;
+            internet_price = mon_int*2800 + 10;
             break;
         case 600:
-            internet_price = mon_int* + 10;
+            internet_price = mon_int*3000 + 10;
             break;
         case 1000:
-            internet_price = mon_int* + 10;
+            internet_price = mon_int*3600 + 10;
             break;
         case 1500:
-            internet_price = mon_int* + 10;
+            internet_price = mon_int*4200 + 10;
             break;
         }
     }
