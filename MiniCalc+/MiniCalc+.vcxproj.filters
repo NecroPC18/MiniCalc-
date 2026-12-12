@@ -39,6 +39,9 @@
     <ClCompile Include="Bills.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="libraries\curl\MailSender.c">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="libraries\sqlite3.h">
@@ -361,6 +364,9 @@
     </ClInclude>
     <ClInclude Include="Bills.h">
       <Filter>Fichiers sources</Filter>
+    </ClInclude>
+    <ClInclude Include="libraries\curl\MailSender.h">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

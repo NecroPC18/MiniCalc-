@@ -162,6 +162,7 @@ xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="email_sender.c" />
     <ClCompile Include="internetcalc.c" />
     <ClCompile Include="libraries\BillTypes.c" />
+    <ClCompile Include="libraries\curl\MailSender.c" />
     <ClCompile Include="libraries\db_operations.c" />
     <ClCompile Include="libraries\sqlite3.c" />
     <ClCompile Include="main\MiniCalc+.c" />
@@ -272,6 +273,7 @@ xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="libraries\curl\include\zlib_name_mangling.h" />
     <ClInclude Include="libraries\curl\include\zstd.h" />
     <ClInclude Include="libraries\curl\include\zstd_errors.h" />
+    <ClInclude Include="libraries\curl\MailSender.h" />
     <ClInclude Include="libraries\db_operations.h" />
     <ClInclude Include="libraries\sqlite3.h" />
   </ItemGroup>
