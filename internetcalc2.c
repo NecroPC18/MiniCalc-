@@ -1,12 +1,17 @@
-//Anes is required to explain what he did, and state the layout required by rami to design the html bill template
+
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
-#include <string.h>
 // internet bill calculator
-void internet_bill_header(int* choose_type , int* months , int* connection_speed , int* telephone_min) {
+void internet_bill_header(int* choose_type , char* subtype[10] , int* months , int* connection_speed , int* telephone_min) {
 	printf("please enter the following information:\n");
 	printf("1. Choose internet type (1 for fiber , 2 for adsl): \n");
 	do { scanf("%d", choose_type); } while (*choose_type != 1 && *choose_type != 2);
+	if (*choose_type == 1) {
+		subtype[0] = "fiber";;
+	}
+	else if (*choose_type == 2) {
+		subtype[0] = "adsl";;
+	}
 	printf("2. Enter the number of months: (it has to be more that 1 )\n");
 	 do {scanf("%d", months);} while (*months < 1);
 	printf("3. Enter the connection speed: \n fiber (60, 120, 240, 480, 600, 1000, 1500) \n adsl (10, 15, 20, 50, 100)\n");
@@ -46,19 +51,19 @@ int internetbillcalc( int choose_type , int months ,int connection_speed , int t
 	else if (choose_type == 2) { 
 		switch (connection_speed) {                      
 		case 10: (connection_speed == 10);
-			internet_price = 1600 ;
+			internet_price = 1600 + 10 ;
 			break;
 		case 15: (connection_speed == 15);
-			internet_price = 2000 ;
+			internet_price = 2000 + 10 ;
 			break;
 		case 20: (connection_speed == 20);
-			internet_price = 2150 ;
+			internet_price = 2150 + 10 ;
 			break;
 		case 50: (connection_speed == 50);
-			internet_price = 2350 ;
+			internet_price = 2350 + 10 ;
 			break;
 		case 100: (connection_speed == 100);
-			internet_price = 2550 ;
+			internet_price = 2550 + 10 ;
 			break;	
 		}
 	}
@@ -72,9 +77,11 @@ int main() {
 	int months;
 	int connection_speed;
 	int telephone_min;
-	internet_bill_header(&choose_type, &months, &connection_speed, &telephone_min);
+	char* subtype[10];
+	internet_bill_header(&choose_type, subtype, &months, &connection_speed, &telephone_min);
 	int totalprice = internetbillcalc(choose_type, months, connection_speed, telephone_min);
 	printf("the total price is: %d\n", totalprice);
+	printf("the internet type is: %s\n", subtype[0]);
 	return 0;
 }
 

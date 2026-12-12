@@ -1,5 +1,5 @@
-#ifndef PAY_H
-#define PAY_H
+#ifndef BANK_H
+#define BANK_H
 
 void pay(int pay_amount);
 
