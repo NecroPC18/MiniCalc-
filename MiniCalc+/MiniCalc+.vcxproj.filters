@@ -24,9 +24,6 @@
     <ClCompile Include="libraries\db_operations.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="email_sender.c">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="libraries\BillTypes.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
