@@ -1,10 +1,13 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
 #include <ctype.h>
 #include <string.h> // Required for strcmp
+#include <curl/curl.h>
 #include <db_operations.h> //This header file is used to manipulate db operations
 #include <BillTypes.h> // This header file is used to define the bill structure
+#include <MailMaster.h> // This header file is used to send emails using libcurl
 ElecGazBill elec_gaz_bill = { 0 }; // This is our custom type that will hold all the information about a bill.
 WaterBill water_bill = {0};
 // This varibale should be globale to be used in all the functions and it will be filled with the calculated values of the bill in each stage
@@ -173,6 +176,7 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
     TTC = HT + total_tva + fixed_tax + habitation_tax + contribution + REPE + RGPE;
     final_value = TTC + 36; //36 represents the 'tembre' value.
     //Complete all the bill structure with the calculated values. 
+	int fact_id = GenerateId();
     elec_gaz_bill.habit_tax = habitation_tax;
     elec_gaz_bill.redevance_ht = RedevanceHT;
     elec_gaz_bill.ht = HT;
@@ -185,26 +189,35 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
     elec_gaz_bill.ttc = final_value;
     elec_gaz_bill.repe = REPE;
     elec_gaz_bill.rgpe = RGPE;
-    elec_gaz_bill.facture_id = GenerateId();
+    elec_gaz_bill.facture_id = fact_id;
     elec_gaz_bill.client_id = ClientId;
     char choice;
     SaveElecGazDB(elec_gaz_bill); // Save the bill structure to the database 
     printf("\033[34m[?]Do you want to send the bill over mail? (y/n):\033[0m");
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
-        // Call the email function to send the bill to the client
+	char* html_content = build_elec_gaz_bill_html(&elec_gaz_bill); //Build the html content for the bill.
+    char email[100] = "";   
+    GetMailById(ClientId, email); //Get the uuser email address   
+	   MailMessage msg = { 0 };
+       msg.from = "minicalcservices@pcserver.ddns.net";
+       msg.username = "minicalcservices@pcserver.ddns.net";
+       msg.to = email;
+       msg.smtp_url = "smtp://pcserver.ddns.net:587";
+	   msg.password = "onlytest";
+       msg.html_body = html_content;
+       msg.subject = "Electricity and Gaz Bill";
+       if (MailSend(&msg) != -1) {
+        printf("\033[32m[+] Bill was sent through mail to %s\033[0m\n", email);
+       }
+       free(html_content); //To free up memory.
     }
     printf("\033[34m[?]Do you want to save the bill as an html file? (y/n):\033[0m");
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
-	//	savehtml(elec_gaz_bill); // Call the function to save the bill as an HTML file
-        // Call the email function to send the bill to the client
+        //	savehtml(elec_gaz_bill); // Call the function to save the bill as an HTML file
+            // Call the email function to send the bill to the client
     }
-    //Here, we can send the email to the client by calling the email_function and passing the bill structure to it.
-    // i am not understanding strongly how to create this function and if there is not anyone who knows and strongly understand how to do it say in discord and do it 
-    //Also, call the bill_print void to print the bill from an html template.
-    //We can make it return the bill structure to the main program, or directly print teh bills details using printf.
-    // i dont inderstund these 2 last point from rami
 }
 
 
@@ -339,11 +352,26 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
     printf("\033[34m[?]Do you want to send the bill over mail? (y/n):\033[0m");  
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
-        // Call the email function to send the bill to the client
+        char* html_content = build_water_bill_html(&water_bill); //Build the html content for the bill.
+        char email[100] = "";
+        GetMailById(ClientId, email); //Get the uuser email address   
+        MailMessage msg = { 0 };
+        msg.from = "minicalcservices@pcserver.ddns.net";
+        msg.username = "minicalcservices@pcserver.ddns.net";
+        msg.to = email;
+        msg.smtp_url = "smtp://pcserver.ddns.net:587";
+        msg.password = "onlytest";
+        msg.html_body = html_content;
+        msg.subject = "Water Bill";
+        if (MailSend(&msg) != -1) {
+            printf("\033[32m[+] Bill was sent through mail to %s\033[0m\n", email);
+        }
+        free(html_content); //To free up memory.  
     }
     printf("\033[34m[?]Do you want to save the bill as an html file? (y/n):\033[0m");
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
+
         // Call the email function to send the bill to the client
     }
 }
