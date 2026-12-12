@@ -412,8 +412,8 @@ int internetbillcalc( int choose_type , int months ,int connection_speed , int t
 			break;	
 		}
 	}
-    internet_price = internet_price*months;
- telephone_price =(250 * months) + ( 8 * telephone_min);    // 250 monthly pay and 8da per min for the month.
+internet_price = internet_price*months;
+telephone_price =(250 * months) + ( 8 * telephone_min);    // 250 monthly pay and 8da per min for the month.
 totalprice = internet_price + telephone_price + 16;  //16 حق الطباعة
 return totalprice;
 }
