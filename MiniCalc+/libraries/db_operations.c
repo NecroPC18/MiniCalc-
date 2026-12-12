@@ -1,9 +1,9 @@
 //Welcome to db operations files, where we can insert all sort of bills, customer data and retreive them as well
-
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <sqlite3.h>
 #include <BillTypes.h>
-
+#include <string.h>
 sqlite3* db = NULL; //The main MiniCalc+ db pointer.
 void SaveElecGazDB(ElecGazBill bill) { 
     sqlite3_stmt* stmt = NULL;
@@ -151,8 +151,8 @@ void InsertClient(Client cl)
         return;
     }
     const char* insert_sql = "INSERT INTO clients ("
-        "name, family_name, id, elec_counter_id, gaz_counter_id, water_counter_id, internet_subscription"
-        ") VALUES (?, ?, ?, ?, ?, ?, ?);";
+        "name, family_name, id, elec_counter_id, gaz_counter_id, water_counter_id, internet_subscription, email"
+        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?);";
     ResultCode = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
     if (ResultCode != SQLITE_OK) {
         fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
@@ -168,6 +168,7 @@ void InsertClient(Client cl)
     sqlite3_bind_int(stmt, 5, cl.gaz_counter_id);
     sqlite3_bind_int(stmt, 6, cl.water_counter_id );
     sqlite3_bind_int(stmt, 7, cl.internet_subscription);
+    sqlite3_bind_text(stmt, 8, cl.email, -1, SQLITE_STATIC);
     // Execute query
     ResultCode = sqlite3_step(stmt);
     if (ResultCode != SQLITE_DONE) {
@@ -376,4 +377,18 @@ int ClientSubscriptionExists( int client_id, int subscription_type) {
     }
 	sqlite3_finalize(stmt); //Close the db connection.
     return exists;
+}
+void GetMailById(int client_id, char* email) {
+    sqlite3_open("MiniCalcDb+.db", &db);
+    sqlite3_stmt* stmt = NULL;
+    const char* sql = "SELECT email FROM clients WHERE id = ?;";
+    if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
+        fprintf(stderr, "\033[31m[-] DB prepare failed: %s\033[0m\n", sqlite3_errmsg(db));
+        return;
+    }
+    sqlite3_bind_int(stmt, 1, client_id);
+    if (sqlite3_step(stmt) == SQLITE_ROW) {
+        strcpy(email, sqlite3_column_text(stmt, 0));
+    }
+    sqlite3_finalize(stmt);
 }
