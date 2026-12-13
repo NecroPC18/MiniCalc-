@@ -32,17 +32,26 @@ typedef struct {
     float water_cost, sanitation_cost;
     int delay;
 } WaterBill;
-typedef struct { //Waiting for Anes to explain the calculation process of the internet bill.
-    //This is my interpretation.
-    int client_id;
-    int facture_id;
-	int SubscribtionType; // 1 for fiber, 2 for adsl
-    float SubscribtionDurationMonths;
-    float TelephoneMinutes;
-    float TelephonePrice;
-    float TotalPrice;
-	int InternetSpeed; // in Mbps
-} InternetBill;
+
+typedef struct {
+	int client_id;
+	int facture_id;
+    char internet_type[50];
+    int connection_speed;
+    int internet_months;
+    char phone_type[50];
+    int phone_months;
+    int local_minutes;
+    int international_minutes;
+    int favorite_minutes;
+    int same_type_minutes;
+    int internet_price;
+    int phone_price;
+    int internet_tva;
+    int phone_tva;
+    int total_price;
+    int total_price_tva;
+} InternetPhoneBill;
 typedef struct {
     char name[100];
     char family_name[100];
@@ -50,7 +59,10 @@ typedef struct {
     int elec_counter_id;
     int gaz_counter_id;
     int water_counter_id;
-    int internet_subscription;
+    char fix_sub_type[7];
+    int fix_number;
+    int internet_speed;
+    char internet_type[6];
 	char email[100];
 } Client;
 void GetDate(char* date_str); //Returns the date in DD-MM-YYYY format, and saves it in the pointer passed to the function.
