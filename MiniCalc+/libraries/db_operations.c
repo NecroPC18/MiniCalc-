@@ -195,7 +195,7 @@ void SaveIntPhoneDB(InternetPhoneBill bill) {
 
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-    printf("\033[32m[+] Internet & phone bill was saved successfully in the database under the id: %d.\033[0m\n", facture_id);
+    printf("\033[32m[+] Internet/phone bill was saved successfully in the database under the id: %d.\033[0m\n", bill_id);
 }
 
 // Implementation for inserting client into the database
@@ -475,4 +475,64 @@ void GetMailById(int client_id, char* email) {
         strcpy(email, sqlite3_column_text(stmt, 0));
     }
     sqlite3_finalize(stmt);
+}
+void GetClientColumnDB(int client_id,  char* column, char* out_txt, int* out_int) {
+    sqlite3_stmt* stmt = NULL;
+    char sql[256];
+
+    if (out_txt != NULL) {
+        out_txt[0] = '\0';
+    }
+    if (out_int != NULL) {
+        *out_int = 0;
+    }
+
+    int ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
+    if (ResultCode != SQLITE_OK) {
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Cannot open database: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
+        if (db != NULL) {
+            sqlite3_close(db);
+        }
+        return;
+    }
+
+    snprintf(sql, sizeof(sql), "SELECT %s FROM clients WHERE id = ?;", column);
+
+    ResultCode = sqlite3_prepare_v2(db, sql, -1, &stmt, NULL);
+    if (ResultCode != SQLITE_OK) {
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
+        sqlite3_close(db);
+        return;
+    }
+
+    sqlite3_bind_int(stmt, 1, client_id);
+
+    ResultCode = sqlite3_step(stmt);
+    if (ResultCode == SQLITE_ROW) {
+        int col_type = sqlite3_column_type(stmt, 0);
+        if (col_type == SQLITE_INTEGER) {
+            if (out_int != NULL) {
+                *out_int = sqlite3_column_int(stmt, 0);
+            }
+        }
+        else if (col_type == SQLITE_TEXT) {
+            const unsigned char* txt = sqlite3_column_text(stmt, 0);
+            if (out_txt != NULL && txt != NULL) {
+                strcpy(out_txt, (const char*)txt);
+            }
+        }
+        else if (col_type == SQLITE_NULL) {
+            if (out_int != NULL) {
+                *out_int = -1;
+            }
+        }
+    }
+    else if (ResultCode != SQLITE_DONE) {
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Query failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
+    }
+    else {
+        printf("\033[31m[-] No client found with id %d\033[0m\n", client_id);
+    }
+    sqlite3_finalize(stmt);
+    sqlite3_close(db);
 }

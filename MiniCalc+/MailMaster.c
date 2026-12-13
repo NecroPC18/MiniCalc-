@@ -499,3 +499,127 @@ char* build_water_bill_html(WaterBill* water_bill) {
 
     return html;
 }
+char* build_int_phone_bill_html(InternetPhoneBill bill) {
+    int needed = snprintf(
+        NULL, 0,
+        "<!DOCTYPE html>"
+        "<html><body style=\"font-family:Arial,Helvetica,sans-serif;color:#222;background:#f5f7fa;padding:20px;\">"
+        "<div style=\"max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #dde3ea;border-radius:6px;padding:24px;\">"
+        "<h2 style=\"margin:0 0 8px 0;color:#0b5ed7;\">Facture Internet &amp; T&eacute;l&eacute;phone Fixe</h2>"
+        "<p style=\"margin:0 0 18px 0;color:#555;font-size:14px;\">"
+        "<strong>Client ID:</strong> %d &nbsp;|&nbsp; "
+        "<strong>Facture ID:</strong> #%d"
+        "</p>"
+
+        "<h3 style=\"margin:16px 0 8px 0;border-bottom:1px solid #e5e9ef;padding-bottom:4px;\">Abonnement Internet</h3>"
+        "<table width=\"100%%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:13px;\">"
+        "<tr style=\"background:#f0f4f8;text-align:left;\"><th>Type</th><th>D&eacute;bit</th><th>Mois</th></tr>"
+        "<tr><td>%s</td><td>%d Mbps</td><td>%d</td></tr>"
+        "</table>"
+
+        "<h3 style=\"margin:18px 0 8px 0;border-bottom:1px solid #e5e9ef;padding-bottom:4px;\">T&eacute;l&eacute;phone Fixe &amp; Minutes</h3>"
+        "<table width=\"100%%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:13px;\">"
+        "<tr style=\"background:#f0f4f8;text-align:left;\"><th>Offre</th><th>Mois</th><th>Local</th><th>International</th><th>Favori</th><th>M&ecirc;me Type</th></tr>"
+        "<tr><td>%s</td><td>%d</td><td>%d min</td><td>%d min</td><td>%d min</td><td>%d min</td></tr>"
+        "</table>"
+
+        "<h3 style=\"margin:18px 0 8px 0;border-bottom:1px solid #e5e9ef;padding-bottom:4px;\">Co&ucirc;ts, TVA &amp; Total</h3>"
+        "<table width=\"100%%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:13px;\">"
+        "<tr><td>Montant Internet</td><td align=\"right\">%d</td></tr>"
+        "<tr><td>TVA Internet (19%%)</td><td align=\"right\">%d</td></tr>"
+        "<tr><td>Montant T&eacute;l&eacute;phone</td><td align=\"right\">%d</td></tr>"
+        "<tr><td>TVA T&eacute;l&eacute;phone (19%%)</td><td align=\"right\">%d</td></tr>"
+        "<tr style=\"background:#fafbfc;\"><td><strong>Total Hors TVA</strong></td><td align=\"right\"><strong>%d</strong></td></tr>"
+        "<tr style=\"background:#e8f1ff;font-size:15px;\">"
+        "<td><strong>Total TTC</strong></td>"
+        "<td align=\"right\"><strong>%d</strong></td>"
+        "</tr>"
+        "</table>"
+        "</div></body></html>",
+        bill.client_id,
+        bill.facture_id,
+        bill.internet_type,
+        bill.connection_speed,
+        bill.internet_months,
+        bill.phone_type,
+        bill.phone_months,
+        bill.local_minutes,
+        bill.international_minutes,
+        bill.favorite_minutes,
+        bill.same_type_minutes,
+        bill.internet_price,
+        bill.internet_tva,
+        bill.phone_price,
+        bill.phone_tva,
+        bill.total_price,
+        bill.total_price_tva
+    );
+
+    if (needed < 0) {
+        fprintf(stderr, "\033[31m[-] Failed to measure internet/phone bill HTML size\033[0m\n");
+        return NULL;
+    }
+
+    char* html = (char*)malloc((size_t)needed + 1);
+    if (!html) {
+        fprintf(stderr, "\033[31m[-] Failed to allocate internet/phone bill HTML memory\033[0m\n");
+        return NULL;
+    }
+
+    snprintf(
+        html, (size_t)needed + 1,
+        "<!DOCTYPE html>"
+        "<html><body style=\"font-family:Arial,Helvetica,sans-serif;color:#222;background:#f5f7fa;padding:20px;\">"
+        "<div style=\"max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #dde3ea;border-radius:6px;padding:24px;\">"
+        "<h2 style=\"margin:0 0 8px 0;color:#0b5ed7;\">Facture Internet &amp; T&eacute;l&eacute;phone Fixe</h2>"
+        "<p style=\"margin:0 0 18px 0;color:#555;font-size:14px;\">"
+        "<strong>Client ID:</strong> %d &nbsp;|&nbsp; "
+        "<strong>Facture ID:</strong> #%d"
+        "</p>"
+
+        "<h3 style=\"margin:16px 0 8px 0;border-bottom:1px solid #e5e9ef;padding-bottom:4px;\">Abonnement Internet</h3>"
+        "<table width=\"100%%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:13px;\">"
+        "<tr style=\"background:#f0f4f8;text-align:left;\"><th>Type</th><th>D&eacute;bit</th><th>Mois</th></tr>"
+        "<tr><td>%s</td><td>%d Mbps</td><td>%d</td></tr>"
+        "</table>"
+
+        "<h3 style=\"margin:18px 0 8px 0;border-bottom:1px solid #e5e9ef;padding-bottom:4px;\">T&eacute;l&eacute;phone Fixe &amp; Minutes</h3>"
+        "<table width=\"100%%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:13px;\">"
+        "<tr style=\"background:#f0f4f8;text-align:left;\"><th>Offre</th><th>Mois</th><th>Local</th><th>International</th><th>Favori</th><th>M&ecirc;me Type</th></tr>"
+        "<tr><td>%s</td><td>%d</td><td>%d min</td><td>%d min</td><td>%d min</td><td>%d min</td></tr>"
+        "</table>"
+
+        "<h3 style=\"margin:18px 0 8px 0;border-bottom:1px solid #e5e9ef;padding-bottom:4px;\">Co&ucirc;ts, TVA &amp; Total</h3>"
+        "<table width=\"100%%\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:13px;\">"
+        "<tr><td>Montant Internet</td><td align=\"right\">%d</td></tr>"
+        "<tr><td>TVA Internet (19%%)</td><td align=\"right\">%d</td></tr>"
+        "<tr><td>Montant T&eacute;l&eacute;phone</td><td align=\"right\">%d</td></tr>"
+        "<tr><td>TVA T&eacute;l&eacute;phone (19%%)</td><td align=\"right\">%d</td></tr>"
+        "<tr style=\"background:#fafbfc;\"><td><strong>Total Hors TVA</strong></td><td align=\"right\"><strong>%d</strong></td></tr>"
+        "<tr style=\"background:#e8f1ff;font-size:15px;\">"
+        "<td><strong>Total TTC</strong></td>"
+        "<td align=\"right\"><strong>%d</strong></td>"
+        "</tr>"
+        "</table>"
+        "</div></body></html>",
+        bill.client_id,
+        bill.facture_id,
+        bill.internet_type,
+        bill.connection_speed,
+        bill.internet_months,
+        bill.phone_type,
+        bill.phone_months,
+        bill.local_minutes,
+        bill.international_minutes,
+        bill.favorite_minutes,
+        bill.same_type_minutes,
+        bill.internet_price,
+        bill.internet_tva,
+        bill.phone_price,
+        bill.phone_tva,
+        bill.total_price,
+        bill.total_price_tva
+    );
+
+    return html;
+}

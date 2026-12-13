@@ -228,12 +228,7 @@ int main() {
                         }
 						char internet_type[20], phone_type[20];
 						int connection_speed, internet_months, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes;
-						printf("\033[33m[!] Enter internet type (fiber, adsl): \033[0m\n");
-                        scanf("%19s", internet_type);
-						printf("\033[33m[!] Enter connection speed (in Mbps): \033[0m\n");
-                        scanf("%d", &connection_speed);
-                        printf("\033[33m[!] Enter phone subscription type (fix250, fix500,fix750): \033[0m\n");
-                        scanf("%19s", phone_type);
+						
 						printf("\033[33m[!] Enter internet months: \033[0m\n");
                         scanf("%d", &internet_months);
 						printf("\033[33m[!] Enter phone months amount (at least 1 month): \033[0m\n");
@@ -251,6 +246,9 @@ int main() {
 						printf("\033[33m[!] Enter same type numbers minutes: \033[0m\n");
                         do {
                         } while (scanf("%d", &same_type_minutes) == 0 || same_type_minutes < 0);
+						GetClientColumnDB(cl_id, "internet_type", internet_type, NULL);
+						GetClientColumnDB(cl_id, "fix_sub_type", phone_type,NULL);
+                        GetClientColumnDB(cl_id, "internet_speed", NULL, &connection_speed);
                         IntPhoneCalc(cl_id, internet_type, connection_speed, internet_months, phone_type, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes);
 						break;
 					default:

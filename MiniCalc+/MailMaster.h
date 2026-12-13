@@ -21,4 +21,5 @@ typedef struct {
 int MailSend(const MailMessage* msg);
 char* build_elec_gaz_bill_html(ElecGazBill* elec_gaz_bill);
 char* build_water_bill_html(WaterBill* water_bill);
+char* build_int_phone_bill_html(InternetPhoneBill* int_phone_bill);
 #endif /* MAIL_SENDER_H */

@@ -10,7 +10,9 @@
 #include <MailMaster.h> // This header file is used to send emails using libcurl
 ElecGazBill elec_gaz_bill = { 0 }; // This is our custom type that will hold all the information about a bill.
 WaterBill water_bill = {0};
-// This varibale should be globale to be used in all the functions and it will be filled with the calculated values of the bill in each stage
+InternetPhoneBill g_bill = { 0 };
+char choice;
+// This varibale should be global to be used in all the functions and it will be filled with the calculated values of the bill in each stage
 void to_lowercase(char* str) { // To convert any sentence to lower case.
     for (int i = 0; str[i] != '\0'; i++) {
         str[i] = tolower((unsigned char)str[i]);
@@ -348,7 +350,6 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
     water_bill.facture_id = GenerateId();
     water_bill.client_id = ClientId;
     SaveWaterDB(water_bill); //Save the bill to the database
-    char choice;
     printf("\033[34m[?]Do you want to send the bill over mail? (y/n):\033[0m");  
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
@@ -375,8 +376,6 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
         // Call the email function to send the bill to the client
     }
 }
-
-InternetPhoneBill g_bill;
 
 void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int internet_months, const char phone_type[], int phone_months, int local_minutes, int international_minutes, int favorite_minutes, int same_type_minutes) {
     int net_rate = 0;
@@ -452,5 +451,30 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
     g_bill.total_price = g_bill.internet_price + g_bill.phone_price;
     g_bill.total_price_tva = g_bill.total_price + g_bill.internet_tva + g_bill.phone_tva;
 	g_bill.facture_id = GenerateId();
+	SaveIntPhoneDB(g_bill);
+    printf("\033[34m[?]Do you want to send the bill over mail? (y/n):\033[0m");
+    scanf(" %c", &choice);
+    if (choice == 'y' || choice == 'Y') {
+        char* html_content = build_int_phone_bill_html(&g_bill); //Build the html content for the bill.
+        char email[100] = "";
+        GetMailById(client_id, email); //Get the uuser email address   
+        MailMessage msg = { 0 };
+        msg.from = "minicalcservices@pcserver.ddns.net";
+        msg.username = "minicalcservices@pcserver.ddns.net";
+        msg.to = email;
+        msg.smtp_url = "smtp://pcserver.ddns.net:587";
+        msg.password = "onlytest";
+        msg.html_body = html_content;
+        msg.subject = "Internet and Phone bill";
+        if (MailSend(&msg) != -1) {
+            printf("\033[32m[+] Bill was sent through mail to %s\033[0m\n", email);
+        }
+        free(html_content); //To free up memory.  
+    }
+    printf("\033[34m[?]Do you want to save the bill as an html file? (y/n):\033[0m");
+    scanf(" %c", &choice);
+    if (choice == 'y' || choice == 'Y') {
 
+        // Call the email function to send the bill to the client
+    }
 }
