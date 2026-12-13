@@ -7,7 +7,7 @@
 int show_menu(void) {
     int choice = 0;
     printf("\033[36m+--------------------------------------+\033[0m\n");
-    printf("\033[36m|\033[0m        \033[1;33mMINICALC+ MAIN MENU\033[0m          \033[36m|\033[0m\n");
+    printf("\033[36m|\033[0m        \033[1;33mMINICALC+ MAIN MENU\033[0m           \033[36m|\033[0m\n");
     printf("\033[36m+--------------------------------------+\033[0m\n");
     printf("\033[36m|\033[0m  [\033[32m1\033[0m] Add New Client                  \033[36m|\033[0m\n");
     printf("\033[36m|\033[0m  [\033[32m2\033[0m] Delete Client                   \033[36m|\033[0m\n");

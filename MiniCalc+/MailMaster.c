@@ -281,11 +281,9 @@ int MailSend(const MailMessage* msg) {
     struct curl_slist* headers = NULL;
     curl_mime* mime = NULL;
     int status = -1;
-
     curl_easy_setopt(curl, CURLOPT_ERRORBUFFER, curl_err);
     curl_easy_setopt(curl, CURLOPT_URL, m.smtp_url);
     curl_easy_setopt(curl, CURLOPT_MAIL_FROM, m.from);
-
     if (m.username && m.username[0] != '\0') {
         curl_easy_setopt(curl, CURLOPT_USERNAME, m.username);
     }

@@ -332,9 +332,10 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
     TTC = ht + tva9 + management_fee + water_quality_fee + water_economy_fee;
     //Fill the WaterBill structure with calculated values
     //DON'T FORGET THE COUNTER_ID
+    GetClientColumnDB(ClientId, "water_counter_id",NULL, &water_bill.counter_id); //Get the counter id from the database
     water_bill.old_water_index = water_old_index;
     water_bill.new_water_index = water_new_index;
-    water_bill.water_cost = water_cost;
+    water_bill.water_cost = water_cost;	
     water_bill.sanitation_cost = sanitation_cost;
     water_bill.consumption = consumption_amount;
     water_bill.fixed_sanitation_fee = fixed_sanitation_fee;
@@ -378,7 +379,17 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
     printf("\033[34m[?]Do you want to save the bill as an html file? (y/n):\033[0m");
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
+        if (choice == 'y' || choice == 'Y') {
+            printf("\033[34m[?] Choose 'e' for English, 'a' for Arabic::\033[0m");
+            scanf(" %c", &choice);
+            if (choice == 'e') {
+                print_water_en(water_bill); // Call the function to save the bill as an HTML file
+            }
+            else {
+                print_water_ar(water_bill); // Call the function to save the bill as an HTML file
+            }
 
+        }
         // Call the email function to send the bill to the client
     }
 }
@@ -480,7 +491,16 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
     printf("\033[34m[?]Do you want to save the bill as an html file? (y/n):\033[0m");
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
-
+        if (choice == 'y' || choice == 'Y') {
+            printf("\033[34m[?] Choose 'e' for English, 'a' for Arabic::\033[0m");
+            scanf(" %c", &choice);
+            if (choice == 'e') {
+                print_internet_phone_en(g_bill); // Call the function to save the bill as an HTML file
+            }
+            else {
+                print_internet_phone_ar(g_bill); // Call the function to save the bill as an HTML file
+            }
+        }
         // Call the email function to send the bill to the client
     }
 }
