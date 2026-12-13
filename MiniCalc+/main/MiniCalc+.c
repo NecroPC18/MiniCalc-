@@ -58,10 +58,20 @@ int main() {
                     } while (scanf("%d", &cl.water_counter_id) != 1 || cl.water_counter_id <= 0);
                     printf("\033[33m[!] Enter the client email: (integers only)\033[0m\n");
                     scanf("%s", cl.email);
-                    printf("\033[33m[!] Does the client have an internet subscription? (1 for yes, 0 for no):\033[0m\n");
-                    do {
-                    //Force the user to enter 0 or 1 only.
-					} while (scanf("%d", &cl.internet_subscription) != 1 || (cl.internet_subscription != 0 && cl.internet_subscription != 1));
+                    printf("\033[33m[!] Enter the client landline number:\033[0m\n");            
+                    scanf("%d", &cl.fix_number);
+					if (cl.fix_number <= 0) {						
+						break;
+                    }
+                    else {
+                        printf("\033[33m[!] Enter the client landline subscription type:\033[0m\n");
+                        scanf("%s", cl.fix_sub_type);
+                        printf("\033[33m[!] Enter the client internet type:\033[0m\n");
+                        do {
+                        } while (scanf("%s", cl.internet_type) == 0 && (strcmp(cl.internet_type, "adsl") != 0 || strcmp(cl.internet_type, "fiber") != 0));
+                        printf("\033[33m[!] Enter the client internet speed: \033[0m\n");
+                        scanf("%d", &cl.internet_speed);
+                    }			
                     InsertClient(cl);
                     break;
                 case 2:                 
@@ -94,11 +104,18 @@ int main() {
                         scanf("%d", &cl.gaz_counter_id);
                         printf("\033[33m[!] Enter the Water counter id: (integers only) (Enter negative number to skip)\033[0m\n");
                         scanf("%d", &cl.water_counter_id);
-                        printf("\033[33m[!] Does the client have an internet subscription? (1 for yes, 0 for no, -1 no changes):\033[0m\n");
-                        while (scanf("%d", &cl.internet_subscription) != 1 ||
-                            (cl.internet_subscription != 0 && cl.internet_subscription != 1 && cl.internet_subscription != -1)) {
-                            while (getchar() != '\n'); // Clear bad input (like letters) to prevent infinite loop
-                        }
+                        printf("\033[33m[!] Enter the client email: (integers only)\033[0m\n");
+                        scanf("%s", cl.email);
+                        printf("\033[33m[!] Enter the client landline number:\033[0m\n");
+                        scanf("%d", &cl.fix_number);             
+                        printf("\033[33m[!] Enter the client landline subscription type: (leave it empty to skip)\033[0m\n");
+                        fgets(cl.fix_sub_type, sizeof(cl.fix_sub_type), stdin);
+                        cl.fix_sub_type[strcspn(cl.fix_sub_type, "\n")] = '\0';
+                        printf("\033[33m[!] Enter the client internet type: (type nothing to skip)\033[0m\n");
+                        fgets(cl.internet_type, sizeof(cl.internet_type), stdin);
+                        cl.internet_type[strcspn(cl.internet_type, "\n")] = '\0'; 
+                        printf("\033[33m[!] Enter the client internet speed (negative number to skip): \033[0m\n");
+                        scanf("%d", &cl.internet_speed);                       
                         UpdateClientDB(cl);
                     }
                     break;
@@ -196,7 +213,45 @@ int main() {
                         WaterBillCalc(new_index_water, old_index_water, consumer_type, cl_id);
 						break;
 					case 2:
-						printf("\033[32m[+] Internet bill calculation is not yet implemented.\033[0m\n");
+                   
+                        printf("\033[33m[!] Enter client id: \033[0m\n");
+                        scanf("%d", &cl_id);
+                        if (ClientExists(cl_id)) {
+                            if (ClientSubscriptionExists(cl_id, 2) == 0) {
+                                printf("\033[31m[-] The client exists, but doesn't have an internet/phone subscription.\033[0m\n");
+                                break;
+                            }
+                        }
+                        else {
+                            printf("\033[31m[-] Client does not exist.\033[0m\n");
+                            break;
+                        }
+						char internet_type[20], phone_type[20];
+						int connection_speed, internet_months, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes;
+						printf("\033[33m[!] Enter internet type (fiber, adsl): \033[0m\n");
+                        scanf("%19s", internet_type);
+						printf("\033[33m[!] Enter connection speed (in Mbps): \033[0m\n");
+                        scanf("%d", &connection_speed);
+                        printf("\033[33m[!] Enter phone subscription type (fix250, fix500,fix750): \033[0m\n");
+                        scanf("%19s", phone_type);
+						printf("\033[33m[!] Enter internet months: \033[0m\n");
+                        scanf("%d", &internet_months);
+						printf("\033[33m[!] Enter phone months amount (at least 1 month): \033[0m\n");
+                        do{
+                       }while(scanf("%d", &phone_months)==0 || phone_months < 1);
+						printf("\033[33m[!] Enter local numbers minutes: \033[0m\n");
+                        do {
+                        } while (scanf("%d", &local_minutes) == 0 || local_minutes < 0);
+						printf("\033[33m[!] Enter international numbers minutes: \033[0m\n");
+                        do {
+                        } while (scanf("%d", &international_minutes) == 0 || international_minutes < 0);
+						printf("\033[33m[!] Enter favorite numbers total minutes : \033[0m\n");
+                        do {
+                        } while (scanf("%d", &favorite_minutes) == 0 || favorite_minutes < 0);
+						printf("\033[33m[!] Enter same type numbers minutes: \033[0m\n");
+                        do {
+                        } while (scanf("%d", &same_type_minutes) == 0 || same_type_minutes < 0);
+                        IntPhoneCalc(cl_id, internet_type, connection_speed, internet_months, phone_type, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes);
 						break;
 					default:
 						printf("\033[31m[-] Invalid subscription type. Please try again.\033[0m\n");
@@ -209,7 +264,8 @@ int main() {
                 default:
                 printf("\033[31m[-] Invalid option. Please try again.\033[0m\n");
             }
+         
         }
-        return 0;
-    }
+       return 0;
+   }
 
