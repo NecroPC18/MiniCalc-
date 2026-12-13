@@ -375,73 +375,82 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
         // Call the email function to send the bill to the client
     }
 }
-void internet_bill_header(int* choose_type , char* subtype[10] , int* months , int* connection_speed , int* telephone_min) {
-	printf("please enter the following information:\n");
-	printf("1. Choose internet type (1 for fiber , 2 for adsl): \n");
-	do { scanf("%d", choose_type); } while (*choose_type != 1 && *choose_type != 2);
-	if (*choose_type == 1) {
-		subtype[0] = "fiber";;
-	}
-	else if (*choose_type == 2) {
-		subtype[0] = "adsl";;
-	}
-	printf("2. Enter the number of months: (it has to be more that 1 )\n");
-	 do {scanf("%d", months);} while (*months < 1);
-	printf("3. Enter the connection speed: \n fiber (60, 120, 240, 480, 600, 1000, 1500) \n adsl (10, 15, 20, 50, 100)\n");
-    scanf("%d", connection_speed);
-printf("4. Enter the number of telephone minutes: \n");
-	do { scanf("%d", telephone_min); } while (*telephone_min < 0);
-}
-int internetbillcalc( int choose_type , int months ,int connection_speed , int telephone_min) {
-	int internet_price = 0; 
-	int telephone_price = 0;  
-    int totalprice = 0; 
-	if (choose_type == 1) { 
-		switch (connection_speed) {    
-		case 60: (connection_speed == 60);
-			internet_price = 2200 + 10;
-			break;
-		case 120: (connection_speed == 120);
-			internet_price = 2400 + 10;              
-			break;
-		case 240: (connection_speed == 240);
-			internet_price = 2600 + 10;
-			break;
-		case 480: (connection_speed == 480);
-			internet_price = 2800 + 10;
-			break;
-		case 600: (connection_speed == 600);
-			internet_price = 3000 + 10;
-			break;
-		case 1000: (connection_speed == 1000);
-			internet_price = 3600 + 10;
-			break;
-		case 1500: (connection_speed == 1500);
-			internet_price = 4200 + 10;
-			break;
-		}
-	}
-	else if (choose_type == 2) { 
-		switch (connection_speed) {                      
-		case 10: (connection_speed == 10);
-			internet_price = 1600 ;
-			break;
-		case 15: (connection_speed == 15);
-			internet_price = 2000 ;
-			break;
-		case 20: (connection_speed == 20);
-			internet_price = 2150 ;
-			break;
-		case 50: (connection_speed == 50);
-			internet_price = 2350 ;
-			break;
-		case 100: (connection_speed == 100);
-			internet_price = 2550 ;
-			break;	
-		}
-	}
-internet_price = internet_price*months;
-telephone_price =(250 * months) + ( 8 * telephone_min);    // 250 monthly pay and 8da per min for the month.
-totalprice = internet_price + telephone_price + 16;  //16 حق الطباعة
-return totalprice;
+
+InternetPhoneBill g_bill;
+
+void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int internet_months, const char phone_type[], int phone_months, int local_minutes, int international_minutes, int favorite_minutes, int same_type_minutes) {
+    int net_rate = 0;
+    double phone_raw = 0.0;
+    g_bill.client_id = client_id;
+    strcpy(g_bill.internet_type, internet_type);
+    g_bill.connection_speed = connection_speed;
+    g_bill.internet_months = internet_months;
+    strcpy(g_bill.phone_type, phone_type);
+    g_bill.phone_months = phone_months;
+    g_bill.local_minutes = local_minutes;
+    g_bill.international_minutes = international_minutes;
+    g_bill.favorite_minutes = favorite_minutes;
+    g_bill.same_type_minutes = same_type_minutes;
+    if (strcmp(internet_type, "fiber") == 0) {
+        switch (connection_speed) {
+        case 60:
+            net_rate = 2200;
+            break;
+        case 120:
+            net_rate = 2400;
+            break;
+        case 240:
+            net_rate = 2600;
+            break;
+        case 480:
+            net_rate = 2800;
+            break;
+        case 600:
+            net_rate = 3000;
+            break;
+        case 1000:
+            net_rate = 3600;
+            break;
+        case 1500:
+            net_rate = 4200;
+            break;
+        default:
+            net_rate = 0;
+            break;
+        }
+    }
+    else if (strcmp(internet_type, "adsl") == 0) {
+        switch (connection_speed) {
+        case 10:  net_rate = 1600; break;
+        case 15:  net_rate = 2000; break;
+        case 20:  net_rate = 2150; break;
+        case 50:  net_rate = 2350; break;
+        case 100: net_rate = 2550; break;
+        default:  net_rate = 0;    break;
+        }
+    }
+
+    if (strcmp(phone_type, "fix250") == 0) {
+        phone_raw = phone_months * 250.0 + same_type_minutes * 3.0 +
+            favorite_minutes * 4.0 + local_minutes * 8.0 +
+            international_minutes * 8.0 * 3.15;
+    }
+    else if (strcmp(phone_type, "fix500") == 0) {
+        phone_raw = phone_months * 500.0 + favorite_minutes * 3.0 +
+            local_minutes * 5.0 +
+            international_minutes * 5.0 * 0.8 * 3.15;
+    }
+    else if (strcmp(phone_type, "fix750") == 0) {
+        phone_raw = phone_months * 750.0 + favorite_minutes * 2.0 +
+            local_minutes * 3.0 +
+            international_minutes * 3.0 * 0.7 * 3.15;
+    }
+    g_bill.internet_price = internet_months * net_rate + 10;
+    g_bill.phone_price = (int)phone_raw;
+    g_bill.internet_tva = (int)(0.19 * g_bill.internet_price);
+    g_bill.phone_tva = (int)(0.19 * g_bill.phone_price);
+    g_bill.total_price = g_bill.internet_price + g_bill.phone_price;
+    g_bill.total_price_tva = g_bill.total_price + g_bill.internet_tva + g_bill.phone_tva;
+	g_bill.facture_id = GenerateId();
+
 }
