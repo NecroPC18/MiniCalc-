@@ -258,7 +258,14 @@ char* build_elec_gaz_bill_html(const ElecGazBill* elec_gaz_bill) {
 }
 
 int MailSend(const MailMessage* msg) {
-    if (!msg || !msg->smtp_url || !msg->from || !msg->to || msg->to[0] == '\0') {
+    if (!msg) {
+        fprintf(stderr, "\033[31m[-] Missing required fields (smtp_url, from, or to)\033[0m\n");
+        return -1;
+    }
+
+    MailMessage m = *msg;
+
+    if (!m.smtp_url || !m.from || !m.to || m.to[0] == '\0') {
         fprintf(stderr, "\033[31m[-] Missing required fields (smtp_url, from, or to)\033[0m\n");
         return -1;
     }
@@ -276,39 +283,47 @@ int MailSend(const MailMessage* msg) {
     int status = -1;
 
     curl_easy_setopt(curl, CURLOPT_ERRORBUFFER, curl_err);
-    curl_easy_setopt(curl, CURLOPT_URL, msg->smtp_url);
-    curl_easy_setopt(curl, CURLOPT_MAIL_FROM, msg->from);
+    curl_easy_setopt(curl, CURLOPT_URL, m.smtp_url);
+    curl_easy_setopt(curl, CURLOPT_MAIL_FROM, m.from);
 
-    if (msg->username && msg->username[0] != '\0') {
-        curl_easy_setopt(curl, CURLOPT_USERNAME, msg->username);
+    if (m.username && m.username[0] != '\0') {
+        curl_easy_setopt(curl, CURLOPT_USERNAME, m.username);
     }
-    if (msg->password && msg->password[0] != '\0') {
-        curl_easy_setopt(curl, CURLOPT_PASSWORD, msg->password);
+    if (m.password && m.password[0] != '\0') {
+        curl_easy_setopt(curl, CURLOPT_PASSWORD, m.password);
     }
-    if (msg->use_ssl) {
+    if (m.use_ssl) {
         curl_easy_setopt(curl, CURLOPT_USE_SSL, (long)CURLUSESSL_ALL);
     }
-    if (msg->timeout_seconds > 0) {
-        curl_easy_setopt(curl, CURLOPT_TIMEOUT, msg->timeout_seconds);
+    if (m.timeout_seconds > 0) {
+        curl_easy_setopt(curl, CURLOPT_TIMEOUT, m.timeout_seconds);
     }
 
-    recipients = curl_slist_append(recipients, msg->to);
+    recipients = curl_slist_append(recipients, m.to);
     if (!recipients) {
         fprintf(stderr, "\033[31m[-] Failed to set recipient\033[0m\n");
         goto cleanup;
     }
     curl_easy_setopt(curl, CURLOPT_MAIL_RCPT, recipients);
 
-    if (msg->subject && msg->subject[0] != '\0') {
-        char subject_header[1024];
-        snprintf(subject_header, sizeof(subject_header), "Subject: %s", msg->subject);
-        headers = curl_slist_append(headers, subject_header);
-        if (!headers) {
-            fprintf(stderr, "\033[31m[-] Failed to set Subject header\033[0m\n");
-            goto cleanup;
-        }
-        curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
+    char header_buf[1024];
+
+    snprintf(header_buf, sizeof(header_buf), "From: %s", m.from);
+    headers = curl_slist_append(headers, header_buf);
+
+    snprintf(header_buf, sizeof(header_buf), "To: %s", m.to);
+    headers = curl_slist_append(headers, header_buf);
+
+    if (m.subject && m.subject[0] != '\0') {
+        snprintf(header_buf, sizeof(header_buf), "Subject: %s", m.subject);
+        headers = curl_slist_append(headers, header_buf);
     }
+
+    if (!headers) {
+        fprintf(stderr, "\033[31m[-] Failed to set email headers\033[0m\n");
+        goto cleanup;
+    }
+    curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
 
     mime = curl_mime_init(curl);
     if (!mime) {
