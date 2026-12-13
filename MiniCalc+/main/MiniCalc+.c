@@ -7,7 +7,7 @@
 int show_menu(void) {
     int choice = 0;
     printf("\033[36m+--------------------------------------+\033[0m\n");
-    printf("\033[36m|\033[0m        \033[1;33mMINICALC+ MAIN MENUE\033[0m          \033[36m|\033[0m\n");
+    printf("\033[36m|\033[0m        \033[1;33mMINICALC+ MAIN MENU\033[0m          \033[36m|\033[0m\n");
     printf("\033[36m+--------------------------------------+\033[0m\n");
     printf("\033[36m|\033[0m  [\033[32m1\033[0m] Add New Client                  \033[36m|\033[0m\n");
     printf("\033[36m|\033[0m  [\033[32m2\033[0m] Delete Client                   \033[36m|\033[0m\n");
@@ -105,14 +105,18 @@ int main() {
                         scanf("%d", &cl.gaz_counter_id);
                         printf("\033[33m[!] Enter the Water counter id: (integers only) (Enter negative number to skip)\033[0m\n");
                         scanf("%d", &cl.water_counter_id);
-                        printf("\033[33m[!] Enter the client email: (integers only)\033[0m\n");
-                        scanf("%s", cl.email);
-                        printf("\033[33m[!] Enter the client landline number:\033[0m\n");
+                        printf("\033[33m[!] Enter the client email: (leave it blank to skip)\033[0m\n");
+                        fgets(cl.email, sizeof(cl.email), stdin);
+                        cl.name[strcspn(cl.name, "\n")] = '\0';
+                        printf("\033[33m[!] Enter the client email: (leave it blank to skip)\033[0m\n");
+                        fgets(cl.email, sizeof(cl.email), stdin);
+                        cl.email[strcspn(cl.email, "\n")] = '\0';
+                        printf("\033[33m[!] Enter the client landline number: (negative number to skip)\033[0m\n");
                         scanf("%d", &cl.fix_number);             
                         printf("\033[33m[!] Enter the client landline subscription type: (leave it empty to skip)\033[0m\n");
                         fgets(cl.fix_sub_type, sizeof(cl.fix_sub_type), stdin);
                         cl.fix_sub_type[strcspn(cl.fix_sub_type, "\n")] = '\0';
-                        printf("\033[33m[!] Enter the client internet type: (type nothing to skip)\033[0m\n");
+                        printf("\033[33m[!] Enter the client internet type: (leave it blank to skip)\033[0m\n");
                         fgets(cl.internet_type, sizeof(cl.internet_type), stdin);
                         cl.internet_type[strcspn(cl.internet_type, "\n")] = '\0'; 
                         printf("\033[33m[!] Enter the client internet speed (negative number to skip): \033[0m\n");
@@ -263,7 +267,6 @@ int main() {
                 default:
                 printf("\033[31m[-] Invalid option. Please try again.\033[0m\n");
             }
-         
         }
        return 0;
    }
