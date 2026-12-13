@@ -181,6 +181,7 @@ xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="Bills.c" />
     <ClCompile Include="libraries\BillTypes.c" />
     <ClCompile Include="libraries\db_operations.c" />
+    <ClCompile Include="libraries\HtmlHandler.c" />
     <ClCompile Include="libraries\sqlite3.c" />
     <ClCompile Include="MailMaster.c" />
     <ClCompile Include="main\MiniCalc+.c" />
@@ -292,6 +293,7 @@ xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="libraries\curl\include\zstd.h" />
     <ClInclude Include="libraries\curl\include\zstd_errors.h" />
     <ClInclude Include="libraries\db_operations.h" />
+    <ClInclude Include="libraries\HtmlHandler.h" />
     <ClInclude Include="libraries\sqlite3.h" />
     <ClInclude Include="MailMaster.h" />
   </ItemGroup>

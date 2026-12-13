@@ -36,6 +36,9 @@
     <ClCompile Include="MailMaster.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="libraries\HtmlHandler.c">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="libraries\sqlite3.h">
@@ -360,6 +363,9 @@
       <Filter>Fichiers sources</Filter>
     </ClInclude>
     <ClInclude Include="MailMaster.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="libraries\HtmlHandler.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>

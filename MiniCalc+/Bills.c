@@ -1,10 +1,10 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
-#include <string.h>
+#include <string.h> // Required for strcmp
 #include <stdlib.h>
 #include <ctype.h>
-#include <string.h> // Required for strcmp
-#include <curl/curl.h>
+#include <HtmlHandler.h> // This header file is used to generate HTML invoices for the bills
+#include <curl/curl.h> // This header file is used to send emails using libcurl and NightmareEclipsee wrapper.
 #include <db_operations.h> //This header file is used to manipulate db operations
 #include <BillTypes.h> // This header file is used to define the bill structure
 #include <MailMaster.h> // This header file is used to send emails using libcurl
@@ -217,8 +217,14 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
     printf("\033[34m[?]Do you want to save the bill as an html file? (y/n):\033[0m");
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
-        //	savehtml(elec_gaz_bill); // Call the function to save the bill as an HTML file
-            // Call the email function to send the bill to the client
+        printf("\033[34m[?] Choose 'e' for English, 'a' for Arabic::\033[0m");
+        scanf(" %c", &choice);
+		if (choice == 'e') { 
+			print_elec_gaz_en(elec_gaz_bill); // Call the function to save the bill as an HTML file
+		} else {
+			print_elec_gaz_ar(elec_gaz_bill); // Call the function to save the bill as an HTML file
+		}
+            
     }
 }
 
