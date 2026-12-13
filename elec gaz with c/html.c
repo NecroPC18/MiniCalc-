@@ -201,6 +201,7 @@ void print_elec_gaz_en(ElecGazBill bill)
     if (fclose(fp) == EOF) {
         printf("Error closing English invoice\n");
     }
+    system("start bbboy.html");
 }
 
 void print_elec_gaz_ar(ElecGazBill bill)
@@ -401,8 +402,10 @@ void print_elec_gaz_ar(ElecGazBill bill)
     if (ferror(ft)) {
         printf("Error writing Arabic invoice\n");
     }
+    
 
     if (fclose(ft) == EOF) {
         printf("Error closing Arabic invoice\n");
     }
+    system("start vive.html");
 }
