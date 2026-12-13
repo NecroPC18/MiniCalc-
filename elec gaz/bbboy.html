@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonalgaz factory</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef2f7;
+    color: #263449;
+    padding: 35px 15px;
+}
+
+.invoice {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(25, 45, 75, 0.09);
+}
+
+.header {
+    background: #172d4d;
+    color: white;
+    padding: 30px 35px;
+    position: relative;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin-bottom: 9px;
+    letter-spacing: 0.3px;
+}
+
+.header p {
+    color: #c4d1e3;
+    font-size: 13px;
+}
+
+.header .tag {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 7px 13px;
+    background: #294b70;
+    color: #dceaff;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.content {
+    padding: 30px 35px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #203b60;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e8edf3;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.info-card {
+    background: #f5f8fc;
+    border: 1px solid #e9eef5;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.info-card span {
+    display: block;
+    font-size: 11px;
+    color: #7b899b;
+    margin-bottom: 7px;
+}
+
+.info-card strong {
+    font-size: 14px;
+    color: #243d60;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+thead {
+    background: #edf2f8;
+    color: #304968;
+}
+
+th {
+    padding: 13px 12px;
+    text-align: left;
+    font-weight: bold;
+}
+
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.number {
+    font-weight: 600;
+    color: #344b68;
+}
+
+.consumption {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: #e6f5ed;
+    color: #218454;
+    font-weight: bold;
+}
+
+.amounts {
+    background: #f8fafd;
+    border: 1px solid #e9eef5;
+    border-radius: 9px;
+    padding: 18px 20px;
+}
+
+.amount-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0f4;
+    gap: 15px;
+}
+
+.amount-row:last-child {
+    border-bottom: none;
+}
+
+.amount-row span:first-child {
+    color: #617087;
+}
+
+.amount-row strong {
+    color: #293f5c;
+    white-space: nowrap;
+}
+
+.amount-row.subtotal {
+    background: #eaf0f7;
+    margin: 8px -10px;
+    padding: 12px 10px;
+    border-radius: 5px;
+}
+
+.amount-row.subtotal span,
+.amount-row.subtotal strong {
+    color: #1d3b60;
+    font-weight: bold;
+}
+
+.total-box {
+    margin-top: 22px;
+    padding: 22px;
+    border-radius: 10px;
+    background: #172d4d;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.total-box span {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.total-box strong {
+    font-size: 27px;
+    color: #7fe0b0;
+}
+
+.footer {
+    padding: 18px 35px;
+    background: #f5f7fa;
+    color: #8793a3;
+    font-size: 11px;
+    text-align: center;
+    border-top: 1px solid #edf0f4;
+}
+
+.actions {
+    max-width: 850px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.print-btn {
+    border: none;
+    background: #2477ce;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.print-btn:hover {
+    background: #185da6;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    .header {
+        padding: 24px 20px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .content {
+        padding: 22px 16px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    table {
+        font-size: 11px;
+    }
+
+    th, td {
+        padding: 11px 7px;
+    }
+
+    .amounts {
+        padding: 12px;
+    }
+
+    .amount-row {
+        font-size: 12px;
+    }
+
+    .total-box {
+        padding: 18px 14px;
+    }
+
+    .total-box span {
+        font-size: 13px;
+    }
+
+    .total-box strong {
+        font-size: 22px;
+    }
+
+    .footer {
+        padding: 17px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .invoice {
+        box-shadow: none;
+        max-width: 100%;
+    }
+
+    .actions {
+        display: none;
+    }
+
+    .header, .total-box {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .section {
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="invoice">
+
+    <div class="header">
+        <h1>Sonalgaz Bill</h1>
+        <p>Utility Consumption Statement</p>
+        <div class="tag">BILLING STATEMENT</div>
+    </div>
+
+    <div class="content">
+
+        <div class="info-grid">
+
+            <div class="info-card">
+                <span>CLIENT ID</span>
+                <strong>5610125</strong>
+            </div>
+
+            <div class="info-card">
+                <span>INVOICE ID</span>
+                <strong>#5031200</strong>
+            </div>
+
+            <div class="info-card">
+                <span>PAYMENT DEADLINE</span>
+                <strong>0 Days</strong>
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2 class="section-title">01. Meter Readings</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Energy</th>
+                        <th>Previous Index</th>
+                        <th>Current Index</th>
+                        <th>Consumption</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Electricity</td>
+                        <td class="number">22</td>
+                        <td class="number">66</td>
+                        <td>
+                            <span class="consumption">44</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Gas</td>
+                        <td class="number">300</td>
+                        <td class="number">330</td>
+                        <td>
+                            <span class="consumption">30</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="section">
+
+            <h2 class="section-title">02. Consumption Breakdown</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tariff Bracket</th>
+                        <th>Electricity</th>
+                        <th>Gas</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Bracket 1 (T1)</td>
+                        <td class="number">78.25</td>
+                        <td class="number">47.25</td>
+                    </tr>
+
+                    <tr>
+                        <td>Bracket 2 (T2)</td>
+                        <td class="number">0.00</td>
+                        <td class="number">0.00</td>
+                    </tr>
+
+                    <tr>
+                        <td>Bracket 3 (T3)</td>
+                        <td class="number">0.00</td>
+                        <td class="number">0.00</td>
+                    </tr>
+
+                    <tr>
+                        <td>Bracket 4 (T4)</td>
+                        <td class="number">0.00</td>
+                        <td class="number">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="section">
+
+            <h2 class="section-title">03. Amounts, Taxes & Total</h2>
+
+            <div class="amounts">
+
+                <div class="amount-row">
+                    <span>Electricity (Excl. Tax)</span>
+                    <strong>78.25</strong>
+                </div>
+
+                <div class="amount-row">
+                    <span>Gas (Excl. Tax)</span>
+                    <strong>0.00</strong>
+                </div>
+
+                <div class="amount-row">
+                    <span>Service Fee (Excl. Tax)</span>
+                    <strong>107.16</strong>
+                </div>
+
+                <div class="amount-row">
+                    <span>Other Charges (Excl. Tax)</span>
+                    <strong>0.00</strong>
+                </div>
+
+                <div class="amount-row subtotal">
+                    <span>Total Excl. Tax (HT)</span>
+                    <strong>78.28</strong>
+                </div>
+
+                <div class="amount-row">
+                    <span>VAT 9%</span>
+                    <strong>20.94</strong>
+                </div>
+
+                <div class="amount-row">
+                    <span>VAT 19%</span>
+                    <strong>0.00</strong>
+                </div>
+
+                <div class="amount-row">
+                    <span>Total VAT</span>
+                    <strong>20.94</strong>
+                </div>
+
+                <div class="amount-row">
+                    <span>Fixed Consumption Fee</span>
+                    <strong>0.00</strong>
+                </div>
+
+                <div class="amount-row">
+                    <span>Housing Tax</span>
+                    <strong>150.00</strong>
+                </div>
+
+                <div class="amount-row">
+                    <span>Contribution</span>
+                    <strong>0.00</strong>
+                </div>
+
+                <div class="amount-row">
+                    <span>REPE</span>
+                    <strong>0.00</strong>
+                </div>
+
+                <div class="amount-row">
+                    <span>RCFE</span>
+                    <strong>0.00</strong>
+                </div>
+
+            </div>
+
+            <div class="total-box">
+                <span>TOTAL AMOUNT DUE</span>
+                <strong>285.20 DA</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Electricity & Gas Billing Statement
+        <br><br>
+        Thank you for using our services.
+    </div>
+
+</div>
+
+<div class="actions">
+    <button class="print-btn" onclick="window.print()">
+        Print / Save as PDF
+    </button>
+</div>
+
+</body>
+</html>
