@@ -138,6 +138,66 @@ void SaveWaterDB(WaterBill bill) {
     sqlite3_close(db);
 	printf("\033[32m[+] Water bill was saved successfully in the database under the id: %d.\033[0m\n", bill.facture_id);
 }
+//Save internet bill to the database
+void SaveIntPhoneDB(InternetPhoneBill bill) {
+	int bill_id = GenerateId(); // Generate a random 7-digit id for the bill
+    sqlite3_stmt* stmt = NULL;
+    int ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
+    if (ResultCode != SQLITE_OK) {
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Cannot open database: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
+        if (db != NULL) {
+            sqlite3_close(db);
+        }
+        return;
+    }
+
+    const char* insert_sql = "INSERT INTO int_phone_bills ("
+        "internet_type, connection_speed, internet_months, "
+        "phone_type, phone_months, local_minutes, international_minutes, "
+        "favorite_minutes, same_type_minutes, internet_price, phone_price, "
+        "internet_tva, phone_tva, total_price, total_price_tva, "
+        "facture_id, client_id"
+        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+
+    ResultCode = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
+    if (ResultCode != SQLITE_OK) {
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
+        sqlite3_finalize(stmt);
+        sqlite3_close(db);
+        return;
+    }
+
+    sqlite3_bind_text(stmt, 1, bill.internet_type, -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int(stmt, 2, bill.connection_speed);
+    sqlite3_bind_int(stmt, 3, bill.internet_months);
+    sqlite3_bind_text(stmt, 4, bill.phone_type, -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int(stmt, 5, bill.phone_months);
+    sqlite3_bind_int(stmt, 6, bill.local_minutes);
+    sqlite3_bind_int(stmt, 7, bill.international_minutes);
+    sqlite3_bind_int(stmt, 8, bill.favorite_minutes);
+    sqlite3_bind_int(stmt, 9, bill.same_type_minutes);
+    sqlite3_bind_int(stmt, 10, bill.internet_price);
+    sqlite3_bind_int(stmt, 11, bill.phone_price);
+    sqlite3_bind_int(stmt, 12, bill.internet_tva);
+    sqlite3_bind_int(stmt, 13, bill.phone_tva);
+    sqlite3_bind_int(stmt, 14, bill.total_price);
+    sqlite3_bind_int(stmt, 15, bill.total_price_tva);
+    sqlite3_bind_int(stmt, 16, bill.facture_id);
+    sqlite3_bind_int(stmt, 17, bill.client_id);
+
+    ResultCode = sqlite3_step(stmt);
+    if (ResultCode != SQLITE_DONE) {
+        fprintf(stderr, "\033[31m[-] ErrorCode: %d Internet/phone bill info insert failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
+        sqlite3_finalize(stmt);
+        sqlite3_close(db);
+        return;
+    }
+
+    sqlite3_finalize(stmt);
+    sqlite3_close(db);
+    printf("\033[32m[+] Internet & phone bill was saved successfully in the database under the id: %d.\033[0m\n", facture_id);
+}
+
 // Implementation for inserting client into the database
 void InsertClient(Client cl)
 {
@@ -151,8 +211,8 @@ void InsertClient(Client cl)
         return;
     }
     const char* insert_sql = "INSERT INTO clients ("
-        "name, family_name, id, elec_counter_id, gaz_counter_id, water_counter_id, internet_subscription, email"
-        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?);";
+        "name, family_name, id, elec_counter_id, gaz_counter_id, water_counter_id, fix_number, email,fix_sub_type,internet_speed,internet_type"
+        ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
     ResultCode = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, NULL);
     if (ResultCode != SQLITE_OK) {
         fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
@@ -167,8 +227,11 @@ void InsertClient(Client cl)
     sqlite3_bind_int(stmt, 4, cl.elec_counter_id);
     sqlite3_bind_int(stmt, 5, cl.gaz_counter_id);
     sqlite3_bind_int(stmt, 6, cl.water_counter_id );
-    sqlite3_bind_int(stmt, 7, cl.internet_subscription);
+    sqlite3_bind_int(stmt, 7, cl.fix_number);
     sqlite3_bind_text(stmt, 8, cl.email, -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 9, cl.fix_sub_type, -1, SQLITE_STATIC);
+    sqlite3_bind_int(stmt, 10, cl.internet_speed);
+    sqlite3_bind_text(stmt, 11, cl.internet_type, -1, SQLITE_STATIC);
     // Execute query
     ResultCode = sqlite3_step(stmt);
     if (ResultCode != SQLITE_DONE) {
@@ -232,20 +295,25 @@ void UpdateClientDB(Client modified_cl) {
         sqlite3_close(db);
         return;
     }
-	const char* sql = "UPDATE clients SET " //This is the SQL query to update the client info in the db.
-        "name = COALESCE(?, name), "        //COALESCE is used to keep the current value if the new value is NULL.
+    const char* sql = "UPDATE clients SET "
+        "name = COALESCE(?, name), "
         "family_name = COALESCE(?, family_name), "
         "elec_counter_id = COALESCE(?, elec_counter_id), "
         "gaz_counter_id = COALESCE(?, gaz_counter_id), "
-        "water_counter_id = COALESCE(?, water_counter_id) "
+        "water_counter_id = COALESCE(?, water_counter_id), "
+        "email = COALESCE(?, email), "
+        "fix_number = COALESCE(?, fix_number), "
+        "fix_sub_type = COALESCE(?, fix_sub_type), "
+        "internet_type = COALESCE(?, internet_type), "
+        "internet_speed = COALESCE(?, internet_speed) "
         "WHERE id = ?;";
     ResultCode = sqlite3_prepare_v2(db, sql, -1, &stmt, NULL);
     if (ResultCode != SQLITE_OK) {
         fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
         return;
-    } 
-    if (modified_cl.name != NULL && modified_cl.name[0] != '\0') // Put NULL if empty "" or NULL pointer
+    }
+    if (modified_cl.name != NULL && modified_cl.name[0] != '\0')
         sqlite3_bind_text(stmt, 1, modified_cl.name, -1, SQLITE_TRANSIENT);
     else
         sqlite3_bind_null(stmt, 1);
@@ -253,24 +321,41 @@ void UpdateClientDB(Client modified_cl) {
         sqlite3_bind_text(stmt, 2, modified_cl.family_name, -1, SQLITE_TRANSIENT);
     else
         sqlite3_bind_null(stmt, 2);
-    // put NULL if <= 0 ( -1 means blank)
     if (modified_cl.elec_counter_id > 0)
         sqlite3_bind_int(stmt, 3, modified_cl.elec_counter_id);
     else
         sqlite3_bind_null(stmt, 3);
-
     if (modified_cl.gaz_counter_id > 0)
         sqlite3_bind_int(stmt, 4, modified_cl.gaz_counter_id);
     else
         sqlite3_bind_null(stmt, 4);
-
     if (modified_cl.water_counter_id > 0)
         sqlite3_bind_int(stmt, 5, modified_cl.water_counter_id);
     else
         sqlite3_bind_null(stmt, 5);
-    sqlite3_bind_int(stmt, 6, modified_cl.id);
+    if (modified_cl.email != NULL && modified_cl.email[0] != '\0')
+        sqlite3_bind_text(stmt, 6, modified_cl.email, -1, SQLITE_TRANSIENT);
+    else
+        sqlite3_bind_null(stmt, 6);
+    if (modified_cl.fix_number > 0)
+        sqlite3_bind_int(stmt, 7, modified_cl.fix_number);
+    else
+        sqlite3_bind_null(stmt, 7);
+    if (modified_cl.fix_sub_type != NULL && modified_cl.fix_sub_type[0] != '\0')
+        sqlite3_bind_text(stmt, 8, modified_cl.fix_sub_type, -1, SQLITE_TRANSIENT);
+    else
+        sqlite3_bind_null(stmt, 8);
+    if (modified_cl.internet_type != NULL && modified_cl.internet_type[0] != '\0')
+        sqlite3_bind_text(stmt, 9, modified_cl.internet_type, -1, SQLITE_TRANSIENT);
+    else
+        sqlite3_bind_null(stmt, 9);
+    if (modified_cl.internet_speed > 0)
+        sqlite3_bind_int(stmt, 10, modified_cl.internet_speed);
+    else
+        sqlite3_bind_null(stmt, 10);
+    sqlite3_bind_int(stmt, 11, modified_cl.id);
     ResultCode = sqlite3_step(stmt);
-	if (ResultCode != SQLITE_DONE) { //Check if the SQL operation was successful or not.
+    if (ResultCode != SQLITE_DONE) {
         fprintf(stderr, "\033[31mErrorCode: %d Update failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
         sqlite3_finalize(stmt);
         sqlite3_close(db);
@@ -278,7 +363,6 @@ void UpdateClientDB(Client modified_cl) {
     }
     if (sqlite3_changes(db) == 0) {
         printf("\033[31m[-] No client found with id %d\033[0m\n", modified_cl.id);
-        return;
     }
     else {
         printf("\033[32m[+] Client with id %d was updated successfully.\033[0m\n", modified_cl.id);
@@ -350,7 +434,7 @@ int ClientExists(int client_id) {
 int ClientSubscriptionExists( int client_id, int subscription_type) {
     sqlite3_open("MiniCalcDb+.db", &db); //Intialize db.
     sqlite3_stmt* stmt = NULL;
-    const char* sql = "SELECT elec_counter_id, gaz_counter_id, water_counter_id, internet_subscription "
+    const char* sql = "SELECT elec_counter_id, gaz_counter_id, water_counter_id, fix_number "
         "FROM clients WHERE id = ?;";
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
         fprintf(stderr, "\033[31m[-] DB prepare failed: %s\033[0m\n", sqlite3_errmsg(db));
@@ -370,7 +454,7 @@ int ClientSubscriptionExists( int client_id, int subscription_type) {
             }
         }
         else if (subscription_type == 2) {
-            if (sqlite3_column_int(stmt, 3) == 1) {
+            if (sqlite3_column_int(stmt, 3) > 0) {
                 exists = 1;
             }
         }
