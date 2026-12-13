@@ -48,20 +48,21 @@ int main() {
                     scanf("%s", cl.name);
 					printf("\033[33m[!] Enter the client family name:\033[0m\n");
 					scanf("%s", cl.family_name);			
-                    printf("\033[33m[!] Enter the Electricity counter id: (integers only)\033[0m\n");
-                    scanf("%d", &cl.elec_counter_id);
+                    printf("\033[33m[!] Enter the Electricity counter id: (positive integers only)\033[0m\n");
+                    do {
+                    } while (scanf("%d", &cl.elec_counter_id) != 1 || cl.elec_counter_id <= 0);
                     printf("\033[33m[!] Enter the Gaz counter id: (positive integers only)\033[0m\n");
                     do {
                    }while(scanf("%d", &cl.gaz_counter_id)!=1 || cl.gaz_counter_id <= 0);        
                     printf("\033[33m[!] Enter the Water counter id: (positive integers only)\033[0m\n");
                     do {
                     } while (scanf("%d", &cl.water_counter_id) != 1 || cl.water_counter_id <= 0);
-                    printf("\033[33m[!] Enter the client email: (integers only)\033[0m\n");
+                    printf("\033[33m[!] Enter the client email:\033[0m\n");
                     scanf("%s", cl.email);
-                    printf("\033[33m[!] Enter the client landline number:\033[0m\n");            
+                    printf("\033[33m[!] Enter the client landline number: (negative number to skip)\033[0m\n");            
                     scanf("%d", &cl.fix_number);
 					if (cl.fix_number <= 0) {						
-						break;
+				
                     }
                     else {
                         printf("\033[33m[!] Enter the client landline subscription type:\033[0m\n");
@@ -237,13 +238,13 @@ int main() {
 						printf("\033[33m[!] Enter local numbers minutes: \033[0m\n");
                         do {
                         } while (scanf("%d", &local_minutes) == 0 || local_minutes < 0);
-						printf("\033[33m[!] Enter international numbers minutes: \033[0m\n");
+						printf("\033[33m[!] Enter international numbers' minutes: \033[0m\n");
                         do {
                         } while (scanf("%d", &international_minutes) == 0 || international_minutes < 0);
-						printf("\033[33m[!] Enter favorite numbers total minutes : \033[0m\n");
+						printf("\033[33m[!] Enter favorite numbers' total minutes : \033[0m\n");
                         do {
                         } while (scanf("%d", &favorite_minutes) == 0 || favorite_minutes < 0);
-						printf("\033[33m[!] Enter same type numbers minutes: \033[0m\n");
+						printf("\033[33m[!] Enter same type numbers' minutes: \033[0m\n");
                         do {
                         } while (scanf("%d", &same_type_minutes) == 0 || same_type_minutes < 0);
 						GetClientColumnDB(cl_id, "internet_type", internet_type, NULL);
