@@ -387,7 +387,6 @@ void print_elec_gaz_ar(ElecGazBill bill)
         bill.t2_elec, bill.t2_gaz,
         bill.t3_elec, bill.t3_gaz,
         bill.t4_elec, bill.t4_gaz,
-
         bill.elec_ht,
         bill.gaz_ht,
         bill.redevance_ht,
@@ -663,7 +662,6 @@ void print_internet_phone_ar(InternetPhoneBill bill)
         "</div>\n"
         "<div class=\"actions\"><button class=\"print-btn\" onclick=\"window.print()\">طباعة الفاتورة / حفظ PDF</button></div>\n"
         "</body></html>\n",
-
         bill.phone_months,
         bill.phone_type,
         bill.phone_price,

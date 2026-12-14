@@ -4,7 +4,12 @@
 #include <BillTypes.h>
 #include <db_operations.h>
 #include <Bills.h>
-int show_menu(void) {
+int count = 0;
+int* TotalReport = &count;
+//int* TotalReport; // This variable is used to keep track of the total number of bills generated during the program's execution. It is initialized to zero at the start of the program and incremented each time a new bill is created. This allows for easy tracking and reporting of the total number of bills generated, which can be useful for auditing and analysis purposes.
+//*TotalReport = 0; // Initialize the total report counter to zero at the start of the program
+int* elec_id,water_id,intphone_id; 
+int show_menu() {
     int choice = 0;
     printf("\033[36m+--------------------------------------+\033[0m\n");
     printf("\033[36m|\033[0m        \033[1;33mMINICALC+ MAIN MENU\033[0m           \033[36m|\033[0m\n");
@@ -193,7 +198,8 @@ int main() {
                         scanf("%f", &RGPE);
                         printf("\033[33m[!] Enter other taxes and services total amount: \033[0m\n");
                         scanf("%f", &other_taxes_services);
-						ElecGazCalc(new_index_elec, old_index_elec, new_index_gaz, old_index_gaz, elec_sub_type, gaz_sub_type, discount, other_taxes_services, REPE, RGPE, contract_kw, contribution,cl_id);
+						ElecGazCalc(new_index_elec, old_index_elec, new_index_gaz, old_index_gaz, elec_sub_type, gaz_sub_type, discount, other_taxes_services, REPE, RGPE, contract_kw, contribution, cl_id, TotalReport, &elec_id);
+                        PrintTotalReport(TotalReport, elec_id, water_id, intphone_id, cl_id);
                         break;
 					case 1:
                         printf("\033[33m[!] Enter client id: \033[0m\n");
@@ -215,8 +221,9 @@ int main() {
                         scanf("%d", &old_index_water);
                         printf("\033[33m[!] Enter consumer type (1 for domestic, 2 for commercial, 3 for industrial, 4 for institutional): \033[0m\n");
                         do {} while (scanf("%d", &consumer_type)==0 || consumer_type < 1 || consumer_type > 4);
-                        WaterBillCalc(new_index_water, old_index_water, consumer_type, cl_id);
-						break;
+                        WaterBillCalc(new_index_water, old_index_water, consumer_type, cl_id, TotalReport, &water_id);
+                        PrintTotalReport(TotalReport, elec_id, water_id, intphone_id, cl_id);
+                        break;
 					case 2:
                    
                         printf("\033[33m[!] Enter client id: \033[0m\n");
@@ -252,11 +259,12 @@ int main() {
 						printf("\033[33m[!] Enter same type numbers' minutes: \033[0m\n");
                         do {
                         } while (scanf("%d", &same_type_minutes) == 0 || same_type_minutes < 0);
-						GetClientColumnDB(cl_id, "internet_type", internet_type, NULL);
-						GetClientColumnDB(cl_id, "fix_sub_type", phone_type,NULL);
-                        GetClientColumnDB(cl_id, "internet_speed", NULL, &connection_speed);
-                        IntPhoneCalc(cl_id, internet_type, connection_speed, internet_months, phone_type, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes);     
-						break;
+						GetClientColumnDB(cl_id, "internet_type", internet_type, NULL,"clients",1);
+						GetClientColumnDB(cl_id, "fix_sub_type", phone_type,NULL,"clients",1);
+                        GetClientColumnDB(cl_id, "internet_speed", NULL, &connection_speed,"clients",1);
+                        IntPhoneCalc(cl_id, internet_type, connection_speed, internet_months, phone_type, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes, TotalReport, &intphone_id);     
+						PrintTotalReport(TotalReport, elec_id, water_id, intphone_id, cl_id);
+                        break;
 					default:
 						printf("\033[31m[-] Invalid subscription type. Please try again.\033[0m\n");
 					}

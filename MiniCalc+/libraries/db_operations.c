@@ -5,7 +5,7 @@
 #include <BillTypes.h>
 #include <string.h>
 sqlite3* db = NULL; //The main MiniCalc+ db pointer.
-void SaveElecGazDB(ElecGazBill bill) { 
+void SaveElecGazDB(ElecGazBill bill, int* TotalReport) { 
     sqlite3_stmt* stmt = NULL;
     int ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
     //This block here opens the database.
@@ -69,9 +69,10 @@ void SaveElecGazDB(ElecGazBill bill) {
     //Close the connection.
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-    printf("\033[32m[+] Bill was saved successfully in the database under the id: %d.\033[0m\n", bill.facture_id);
+    printf("\033[32m[+]Electricity and Gas Bill was saved successfully in the database under the id: %d.\033[0m\n", bill.facture_id);
+    (*TotalReport) += 1; // Increment the total report counter for each successful electricity and gas bill insertion
 }
-void SaveWaterDB(WaterBill bill) {
+void SaveWaterDB(WaterBill bill, int* TotalReport) {
     sqlite3_stmt* stmt = NULL;
     int ResultCode;
     ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
@@ -137,9 +138,10 @@ void SaveWaterDB(WaterBill bill) {
     sqlite3_finalize(stmt);
     sqlite3_close(db);
 	printf("\033[32m[+] Water bill was saved successfully in the database under the id: %d.\033[0m\n", bill.facture_id);
+    (*TotalReport) += 1; // Increment the total report counter for each successful water bill insertion
 }
 //Save internet bill to the database
-void SaveIntPhoneDB(InternetPhoneBill bill) {
+void SaveIntPhoneDB(InternetPhoneBill bill, int* TotalReport) {
 	int bill_id = GenerateId(); // Generate a random 7-digit id for the bill
     sqlite3_stmt* stmt = NULL;
     int ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
@@ -192,10 +194,11 @@ void SaveIntPhoneDB(InternetPhoneBill bill) {
         sqlite3_close(db);
         return;
     }
-
+    
     sqlite3_finalize(stmt);
     sqlite3_close(db);
     printf("\033[32m[+] Internet/phone bill was saved successfully in the database under the id: %d.\033[0m\n", bill_id);
+    (*TotalReport) += 1;
 }
 
 // Implementation for inserting client into the database
@@ -476,15 +479,15 @@ void GetMailById(int client_id, char* email) {
     }
     sqlite3_finalize(stmt);
 }
-void GetClientColumnDB(int client_id,  char* column, char* out_txt, int* out_int) {
+void GetClientColumnDB(int specific_id, const char* column, char* out_txt, float* out_float, const char* table_name, int UseClientId) {
     sqlite3_stmt* stmt = NULL;
     char sql[256];
 
     if (out_txt != NULL) {
         out_txt[0] = '\0';
     }
-    if (out_int != NULL) {
-        *out_int = 0;
+    if (out_float != NULL) {
+        *out_float = 0.0f;
     }
 
     int ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
@@ -496,23 +499,34 @@ void GetClientColumnDB(int client_id,  char* column, char* out_txt, int* out_int
         return;
     }
 
-    snprintf(sql, sizeof(sql), "SELECT %s FROM clients WHERE id = ?;", column);
+    if (UseClientId) {
+        snprintf(sql, sizeof(sql), "SELECT %s FROM clients WHERE id = ?;", column);
+    }
+    else {
+        snprintf(sql, sizeof(sql), "SELECT %s FROM %s WHERE facture_id = ?;", column, table_name);
+    }
 
     ResultCode = sqlite3_prepare_v2(db, sql, -1, &stmt, NULL);
     if (ResultCode != SQLITE_OK) {
         fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
+        sqlite3_finalize(stmt);
         sqlite3_close(db);
         return;
     }
 
-    sqlite3_bind_int(stmt, 1, client_id);
+    sqlite3_bind_int(stmt, 1, specific_id);
 
     ResultCode = sqlite3_step(stmt);
     if (ResultCode == SQLITE_ROW) {
         int col_type = sqlite3_column_type(stmt, 0);
         if (col_type == SQLITE_INTEGER) {
-            if (out_int != NULL) {
-                *out_int = sqlite3_column_int(stmt, 0);
+            if (out_float != NULL) {
+                *out_float = (float)sqlite3_column_int(stmt, 0);
+            }
+        }
+        else if (col_type == SQLITE_FLOAT) {
+            if (out_float != NULL) {
+                *out_float = (float)sqlite3_column_double(stmt, 0);
             }
         }
         else if (col_type == SQLITE_TEXT) {
@@ -522,8 +536,8 @@ void GetClientColumnDB(int client_id,  char* column, char* out_txt, int* out_int
             }
         }
         else if (col_type == SQLITE_NULL) {
-            if (out_int != NULL) {
-                *out_int = -1;
+            if (out_float != NULL) {
+                *out_float = -1.0f;
             }
         }
     }
@@ -531,8 +545,9 @@ void GetClientColumnDB(int client_id,  char* column, char* out_txt, int* out_int
         fprintf(stderr, "\033[31m[-] ErrorCode: %d Query failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
     }
     else {
-        printf("\033[31m[-] No client found with id %d\033[0m\n", client_id);
+        printf("\033[31m[-] No data found with id %d\033[0m\n", specific_id);
     }
+
     sqlite3_finalize(stmt);
     sqlite3_close(db);
 }

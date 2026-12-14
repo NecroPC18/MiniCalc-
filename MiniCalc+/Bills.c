@@ -52,7 +52,7 @@ void GazCalc(int new_index, int old_index, char* sub_type, float* gaz_ht9, float
                 gaz_tva19 += t_price * 0.19;
             }
         }
-        else if (strcmp(*sub_type, "23nm") == 0) {// batata didnt work i put 40 kw
+        else if (strcmp(sub_type, "23nm") == 0) {// batata didnt work i put 40 kw
             if (consumption <= 2500) {
                 t_price = consumption * 0.3245;
                 elec_gaz_bill.t1_gaz = t_price;
@@ -81,7 +81,7 @@ void GazCalc(int new_index, int old_index, char* sub_type, float* gaz_ht9, float
         return;
     }
 }
-void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz_old_index, char* elec_sub_type, char* gaz_sub_type, float discount, float other_taxes_services, float REPE, float RGPE, int contract_kw, float contribution, int ClientId) {
+void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int gaz_old_index, char* elec_sub_type, char* gaz_sub_type, float discount, float other_taxes_services, float REPE, float RGPE, int contract_kw, float contribution, int ClientId, int* TotalReport, int* elec_id) {
     float final_value = 0; // The final bill amount including all tarifs
     float consumption = 0; // Consumption in Kwh
     float ht_elec_price = 0; // Price without any tarifs
@@ -194,8 +194,9 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
     elec_gaz_bill.rgpe = RGPE;
     elec_gaz_bill.facture_id = fact_id;
     elec_gaz_bill.client_id = ClientId;
+	*elec_id = fact_id;
     char choice;
-    SaveElecGazDB(elec_gaz_bill); // Save the bill structure to the database 
+    SaveElecGazDB(elec_gaz_bill, TotalReport); // Save the bill structure to the database 
     printf("\033[34m[?]Do you want to send the bill over mail? (y/n):\033[0m");
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
@@ -230,7 +231,7 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
 }
 
 
-void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, int ClientId)
+void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, int ClientId, int* TotalReport, int* water_id)
 {//consumtion cant be caluclated for 54321 and 1234
     float tva9=0;
     float ht = 0; // amount befor taxes
@@ -333,7 +334,7 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
     TTC = ht + tva9 + management_fee + water_quality_fee + water_economy_fee;
     //Fill the WaterBill structure with calculated values
     //DON'T FORGET THE COUNTER_ID
-    GetClientColumnDB(ClientId, "water_counter_id",NULL, &water_bill.counter_id); //Get the counter id from the database
+    GetClientColumnDB(ClientId, "water_counter_id",NULL, &water_bill.counter_id,"clients",1); //Get the counter id from the database
     water_bill.old_water_index = water_old_index;
     water_bill.new_water_index = water_new_index;
     water_bill.water_cost = water_cost;	
@@ -356,8 +357,9 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
     water_bill.t4_w = water_tranche4_cost;
     water_bill.tva9 = tva9;
     water_bill.facture_id = GenerateId();
+    *water_id = water_bill.facture_id;
     water_bill.client_id = ClientId;
-    SaveWaterDB(water_bill); //Save the bill to the database
+    SaveWaterDB(water_bill, TotalReport); //Save the bill to the database
     printf("\033[34m[?]Do you want to send the bill over mail? (y/n):\033[0m");  
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
@@ -395,7 +397,7 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
     }
 }
 
-void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int internet_months, const char phone_type[], int phone_months, int local_minutes, int international_minutes, int favorite_minutes, int same_type_minutes) {
+void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int internet_months, const char phone_type[], int phone_months, int local_minutes, int international_minutes, int favorite_minutes, int same_type_minutes, int* TotalReport, int* intphone_id) {
     int net_rate = 0;
     double phone_raw = 0.0;
     g_bill.client_id = client_id;
@@ -469,7 +471,8 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
     g_bill.total_price = g_bill.internet_price + g_bill.phone_price;
     g_bill.total_price_tva = g_bill.total_price + g_bill.internet_tva + g_bill.phone_tva;
     g_bill.facture_id = GenerateId();
-    SaveIntPhoneDB(g_bill);
+	*intphone_id = g_bill.facture_id;
+    SaveIntPhoneDB(g_bill, TotalReport);
     printf("\033[34m[?]Do you want to send the bill over mail? (y/n):\033[0m");
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
@@ -504,4 +507,54 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
         }
         // Call the email function to send the bill to the client
     }
+}
+void PrintTotalReport(int* TotalReport, int elec_id, int water_id, int intphone_id, int client_id) {
+	if (*TotalReport == 3) {
+		printf("\033[31m[*] Do you want to print the total report? (y/n):\033[0m");
+		char choice;
+		scanf(" %c", &choice);
+		if (choice == 'y' || choice == 'Y') {
+            // Initialize variables to 0.0f so missing bills don't cause garbage values
+            float elecgaz_ht = 0.0f, water_ht = 0.0f, intphone_ht = 0.0f;
+            float elecgaz_ttc = 0.0f, water_ttc = 0.0f, intphone_ttc = 0.0f;
+            float elec_gaz_tva = 0.0f, water_tva = 0.0f, phone_tva = 0.0f, int_tva = 0.0f;
+
+            // Get HT (Before VAT) of each bill
+            GetClientColumnDB(elec_id, "ht", NULL, &elecgaz_ht, "elec_gaz_bills",0);
+            GetClientColumnDB(water_id, "ht", NULL, &water_ht, "water_bills",0);
+            GetClientColumnDB(intphone_id, "total_price", NULL, &intphone_ht, "int_phone_bills",0);
+
+            // Get TTC (After VAT) of each bill
+            GetClientColumnDB(elec_id, "ttc", NULL, &elecgaz_ttc, "elec_gaz_bills",0);
+            GetClientColumnDB(water_id, "ttc", NULL, &water_ttc, "water_bills",0);
+            GetClientColumnDB(intphone_id, "total_price_tva", NULL, &intphone_ttc, "int_phone_bills",0);
+
+            // Get TVA of each bill
+            GetClientColumnDB(elec_id, "total_tva", NULL, &elec_gaz_tva, "elec_gaz_bills",0);
+            GetClientColumnDB(water_id, "tva", NULL, &water_tva, "water_bills",0);
+            GetClientColumnDB(intphone_id, "phone_tva", NULL, &phone_tva, "int_phone_bills",0);
+            GetClientColumnDB(intphone_id, "internet_tva", NULL, &int_tva, "int_phone_bills",0);
+            float intphone_tva = phone_tva + int_tva;
+            float before_vat_total = elecgaz_ht + water_ht + intphone_ht;
+            float total_tva = elec_gaz_tva + water_tva + intphone_tva;
+            float after_vat_total = elecgaz_ttc + water_ttc + intphone_ttc;
+
+			int index = 0; // Assuming index is 1 for this example, you can modify it as needed
+            // Print Header & Formatted Table
+            printf("\033[34m[%d] Client ID: %d | Date: %s\033[0m\n", index++, client_id, "date_str");
+            printf("+--------------------+------------+---------------+---------------+---------------+\n");
+            printf("| Service            | Bill ID    | Before VAT    | VAT (TVA)     | After VAT     |\n");
+            printf("+--------------------+------------+---------------+---------------+---------------+\n");
+            printf("| Electricity & Gas  | %-10d | %13.2f | %13.2f | %13.2f |\n", elec_id, elecgaz_ht, elec_gaz_tva, elecgaz_ttc);
+            printf("| Water              | %-10d | %13.2f | %13.2f | %13.2f |\n", water_id, water_ht, water_tva, water_ttc);
+            printf("| Internet & Phone   | %-10d | %13.2f | %13.2f | %13.2f |\n", intphone_id, intphone_ht, intphone_tva, intphone_ttc);
+            printf("+--------------------+------------+---------------+---------------+---------------+\n");
+            printf("| TOTAL              | -          | %13.2f | %13.2f | %13.2f |\n", before_vat_total, total_tva, after_vat_total);
+            printf("+--------------------+------------+---------------+---------------+---------------+\n");
+       
+			*(TotalReport) = 0; // Reset the TotalReport flag after printing
+		}
+		return;
+	}
+
 }
