@@ -36,24 +36,25 @@ typedef struct {
 typedef struct {
 	int client_id;
 	int facture_id;
-    char phone_type[50];
     char internet_type[50];
-    int local_minites;
-    int global_minites;
-    int favotite_minites;
-    int same_type_minites;
-    int phone_month;
-    int internet_month_stealing;
-    int internet_month_added;
     int connection_speed;
-    int old_month;
-    int old_year;
-    int phone_price;
+    int internet_months;
+    char phone_type[50];
+    int phone_months;
+    int local_minutes;
+    int international_minutes;
+    int favorite_minutes;
+    int same_type_minutes;
     int internet_price;
-    int phone_tva;
+    int phone_price;
     int internet_tva;
+    int phone_tva;
     int total_price;
     int total_price_tva;
+	int internet_month_stealing;
+	int old_month;
+    int old_year;
+	
 } InternetPhoneBill;
 typedef struct {
     char name[100];
