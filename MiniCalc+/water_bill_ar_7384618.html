@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فاتورة المياه والتطهير #7384618</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:#eef5f9;color:#0f2942;padding:36px 16px;line-height:1.6;direction:rtl}
+.sheet{max-width:880px;margin:0 auto;background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(11,37,69,.10);border:1px solid #dce9f2}
+.hero{background:linear-gradient(135deg,#082032 0%,#0b4f6c 58%,#0ea5e9 100%);color:#ffffff;padding:36px 40px 32px;position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand-wrap{display:flex;align-items:center;gap:12px}
+.drop-icon{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.22)}
+.brand-name{font-size:15px;font-weight:800;color:#bae6fd}
+.brand-sub{font-size:12px;color:rgba(255,255,255,.76)}
+.inv-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);padding:7px 16px;border-radius:999px;font-size:13px;font-weight:700}
+.hero-main{margin-top:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hero h1{font-size:30px;font-weight:800}
+.hero p{margin-top:4px;font-size:14px;color:#d6eefb}
+.meta-chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(8,32,50,.35);border:1px solid rgba(255,255,255,.18);padding:7px 14px;border-radius:10px;font-size:13px;color:#e0f2fe}
+.chip strong{color:#ffffff;font-weight:700;margin-right:5px}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:24px 40px;background:#f4fafe;border-bottom:1px solid #e1eff7}
+.kpi{background:#ffffff;border:1px solid #dcebf5;border-radius:14px;padding:16px 18px;box-shadow:0 4px 12px rgba(14,165,233,.04)}
+.kpi-label{font-size:12px;font-weight:700;color:#64829c}
+.kpi-val{font-size:22px;font-weight:800;color:#0b3954;margin-top:4px;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.kpi-sub{font-size:12px;color:#7a95ad;margin-top:2px}
+.body{padding:34px 40px}
+.sec{margin-bottom:30px}
+.sec:last-child{margin-bottom:0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec-dot{width:8px;height:8px;border-radius:50%;background:#0ea5e9;box-shadow:0 0 0 4px rgba(14,165,233,.16)}
+.sec-head h2{font-size:17px;font-weight:800;color:#0b3954}
+.cards-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.svc-card{border-radius:14px;padding:20px 22px;border:1px solid #e2edf5;background:linear-gradient(180deg,#ffffff 0%,#f9fcff 100%)}
+.svc-card.water{border-top:4px solid #0ea5e9}
+.svc-card.sanit{border-top:4px solid #0d9488}
+.svc-tag{font-size:12px;font-weight:700;color:#64829c}
+.svc-card h3{font-size:18px;font-weight:800;color:#0f2942;margin:4px 0 10px}
+.svc-amt{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.svc-card.water .svc-amt{color:#0284c7}
+.svc-card.sanit .svc-amt{color:#0f766e}
+.svc-card small{display:block;margin-top:4px;font-size:12px;color:#7b93a8}
+.table-wrap{border:1px solid #e2edf5;border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead{background:#f2f8fc}
+th{padding:13px 16px;text-align:right;font-size:13px;font-weight:800;color:#52718c;border-bottom:1px solid #e2edf5}
+td{padding:13px 16px;border-bottom:1px solid #edf4f9;color:#1e3a56}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdff}
+.num{text-align:left;font-variant-numeric:tabular-nums;font-weight:700;direction:ltr}
+.tier-badge{display:inline-block;padding:2px 9px;border-radius:6px;background:#e0f2fe;color:#0369a1;font-size:12px;font-weight:800;margin-left:8px}
+.bill-box{border:1px solid #e2edf5;border-radius:16px;padding:22px 24px;background:#fbfdff}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px dashed #e2edf5;font-size:14px}
+.row:last-child{border-bottom:none}
+.row span{color:#5a748c;font-weight:600}
+.row strong{color:#0f2942;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.row.sub{background:#eef7fc;margin:10px -12px;padding:13px 12px;border-radius:10px;border-bottom:none}
+.row.sub span,.row.sub strong{color:#0b3954;font-weight:800}
+.total-bar{margin-top:18px;background:linear-gradient(135deg,#082032 0%,#0b4f6c 100%);color:#ffffff;padding:24px 26px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.total-bar .lbl{font-size:15px;font-weight:800;color:#bae6fd}
+.total-bar .sublbl{font-size:12px;color:rgba(255,255,255,.72);margin-top:2px}
+.total-bar .grand{font-size:30px;font-weight:800;color:#38bdf8;font-variant-numeric:tabular-nums;direction:ltr}
+.foot{background:#f4f9fc;border-top:1px solid #e2edf5;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#6c869e}
+.actions{max-width:880px;margin:20px auto 0;display:flex;justify-content:flex-start}
+.btn{background:linear-gradient(135deg,#0284c7 0%,#0ea5e9 100%);color:#ffffff;border:none;border-radius:10px;padding:12px 24px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(14,165,233,.28)}
+@media(max-width:640px){body{padding:12px 8px}.hero,.body,.kpi-strip,.foot{padding-left:20px;padding-right:20px}.kpi-strip,.cards-2{grid-template-columns:1fr}.hero h1{font-size:24px}.total-bar .grand{font-size:24px}}
+@media print{body{padding:0;background:#ffffff}.sheet{box-shadow:none;border:none;border-radius:0;max-width:100%}.actions{display:none}.hero,.kpi-strip,.svc-card,.total-bar,.tier-badge,.row.sub{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="hero">
+<div class="hero-top">
+<div class="brand-wrap">
+<div class="drop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+<div><div class="brand-name">خدمات المياه والتطهير</div><div class="brand-sub">المؤسسة العمومية لتوزيع المياه</div></div>
+</div>
+<div class="inv-pill">فاتورة رقم #7384618</div>
+</div>
+<div class="hero-main">
+<div><h1>فاتورة المياه والتطهير</h1><p>كشف حساب الاستهلاك والخدمات</p></div>
+<div class="meta-chips">
+<div class="chip">رقم الزبون<strong>#6235095</strong></div>
+<div class="chip">رقم العداد<strong>#345234</strong></div>
+</div>
+</div>
+</header>
+<section class="kpi-strip">
+<div class="kpi"><div class="kpi-label">إجمالي الاستهلاك</div><div class="kpi-val">53087.00 m&sup3;</div><div class="kpi-sub">الحجم المفوتر بالمتر المكعب</div></div>
+<div class="kpi"><div class="kpi-label">قراءة العداد</div><div class="kpi-val">1234 &rarr; 54321</div><div class="kpi-sub">من المؤشر القديم إلى الجديد</div></div>
+<div class="kpi"><div class="kpi-label">التأخير في الدفع</div><div class="kpi-val">0 يوم</div><div class="kpi-sub">مدة التأخير المسجلة</div></div>
+</section>
+<main class="body">
+<section class="sec">
+<div class="sec-head"><span class="sec-dot"></span><h2>ملخص الخدمات</h2></div>
+<div class="cards-2">
+<div class="svc-card water"><div class="svc-tag">المياه الصالحة للشرب</div><h3>استهلاك المياه</h3><div class="svc-amt">0.00 دج</div><small>تكلفة الاستهلاك قبل الرسوم الثابتة</small></div>
+<div class="svc-card sanit"><div class="svc-tag">التطهير</div><h3>خدمة الصرف الصحي</h3><div class="svc-amt">0.00 دج</div><small>تكلفة التطهير قبل الرسوم الثابتة</small></div>
+</div>
+</section>
+<section class="sec">
+<div class="sec-head"><span class="sec-dot"></span><h2>تفاصيل الاستهلاك حسب الأشطر</h2></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>الشطر</th><th class="num">المياه (دج)</th><th class="num">التطهير (دج)</th></tr></thead>
+<tbody>
+<tr><td><span class="tier-badge">T1</span>الشطر الأول</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+<tr><td><span class="tier-badge">T2</span>الشطر الثاني</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+<tr><td><span class="tier-badge">T3</span>الشطر الثالث</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+<tr><td><span class="tier-badge">T4</span>الشطر الرابع</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="sec">
+<div class="sec-head"><span class="sec-dot"></span><h2>الرسوم والملخص المالي</h2></div>
+<div class="bill-box">
+<div class="row"><span>تكلفة استهلاك المياه</span><strong>0.00 دج</strong></div>
+<div class="row"><span>تكلفة خدمة التطهير</span><strong>0.00 دج</strong></div>
+<div class="row"><span>الاشتراك الثابت للمياه</span><strong>450.00 دج</strong></div>
+<div class="row"><span>الاشتراك الثابت للتطهير</span><strong>4500.00 دج</strong></div>
+<div class="row"><span>رسوم التسيير</span><strong>159261.00 دج</strong></div>
+<div class="row"><span>رسم جودة المياه</span><strong>0.00 دج</strong></div>
+<div class="row"><span>رسم اقتصاد المياه</span><strong>0.00 دج</strong></div>
+<div class="row sub"><span>المجموع قبل الرسوم (HT)</span><strong>4950.00 دج</strong></div>
+<div class="row"><span>الرسم على القيمة المضافة (9%)</span><strong>445.50 دج</strong></div>
+</div>
+<div class="total-bar">
+<div><div class="lbl">المبلغ الإجمالي الواجب دفعه (TTC)</div><div class="sublbl">شامل جميع الضرائب والرسوم القانونية</div></div>
+<div class="grand">164656.50 دج</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<span>خدمات المياه والتطهير &middot; كشف الحساب</span>
+<span>كل قطرة ماء ثمينة &mdash; شكراً لمساهمتكم في الحفاظ عليها.</span>
+</footer>
+</div>
+<div class="actions"><button class="btn" onclick="window.print()">طباعة الفاتورة / حفظ PDF</button></div>
+</body>
+</html>

@@ -235,22 +235,22 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
     float ht = 0; // amount befor taxes
     float consumption_amount = 0; // consumption in m3
     float sanitation_fee = 0;
-    int fixed_water_fee; // 
-    int fixed_sanitation_fee; // 
-    float water_tariff;//
-    float sanitation_tariff;//
-    float water_cost; // progressive price of water
-    float sanitation_cost; // progressive price of sanitation
+    int fixed_water_fee = 0; // 
+    int fixed_sanitation_fee = 0; // 
+    float water_tariff = 0;//
+    float sanitation_tariff = 0;//
+    float water_cost = 0; // progressive price of water
+    float sanitation_cost = 0; // progressive price of sanitation
     //int consumertype;//
     float tranche1 = 0, tranche2 = 0, tranche3 = 0, tranche4 = 0;//
-    float water_tranche1_cost, water_tranche2_cost;//
-    float water_tranche3_cost, water_tranche4_cost;//
-    float management_fee;
-    float water_quality_fee;
-    float water_economy_fee;
-    float TTC;
-    float sanitation_tranche1_cost, sanitation_tranche2_cost;
-    float sanitation_tranche3_cost, sanitation_tranche4_cost;
+    float water_tranche1_cost =0 , water_tranche2_cost = 0;//
+    float water_tranche3_cost = 0, water_tranche4_cost = 0;//
+    float management_fee = 0;
+    float water_quality_fee = 0;
+    float water_economy_fee = 0;
+    float TTC = 0;
+    float sanitation_tranche1_cost = 0, sanitation_tranche2_cost = 0;
+    float sanitation_tranche3_cost = 0, sanitation_tranche4_cost = 0;
     /*
     printf("Choose consumer type:\n");
         printf("type 1 for: domestic consumer\n");
