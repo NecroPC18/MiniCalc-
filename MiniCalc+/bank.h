@@ -1,6 +1,6 @@
 #ifndef BANK_H
 #define BANK_H
 
-void pay(pay pay_amount);
+void pay(float pay_amount);
 
 #endif
