@@ -89,46 +89,66 @@ int main() {
                     break;
                 case 3:          
                     // Update Client Information
-                    printf("\033[33m[!] Enter the client id: (integers only)\033[0m\n");
-                    scanf("%d", &cl_id);             
-                    if (ClientExists(cl_id) != 1){  //Check if the client exists or not.
-                        fprintf(stderr, "\033[31m[-] Cannot find the requested client %d\033[0m\n", cl_id);
-                    }
-                    else{
-                        cl.id = cl_id;
-                        while (getchar() != '\n'); // Clear leftover newline from previous scanf (e.g., when reading cl_id)
-                        printf("\033[33m[!] Enter the client name: (leave blank to keep current)\033[0m\n");
-                        fgets(cl.name, sizeof(cl.name), stdin);
-                        cl.name[strcspn(cl.name, "\n")] = '\0';
-                        if (cl.name[0] == ' ') cl.name[0] = '\0'; // Treat spaces as empty                      
-                        printf("\033[33m[!] Enter the client family name: (leave blank to keep current)\033[0m\n");
-                        fgets(cl.family_name, sizeof(cl.family_name), stdin);
-                        cl.family_name[strcspn(cl.family_name, "\n")] = '\0';
-                        if (cl.family_name[0] == ' ') cl.family_name[0] = '\0'; // Treat spaces as empty                    
-                        printf("\033[33m[!] Enter the Electricity counter id: (integers only) (Enter negative number to skip)\033[0m\n");
-                        scanf("%d", &cl.elec_counter_id);
-                        printf("\033[33m[!] Enter the Gaz counter id: (integers only) (Enter negative number to skip)\033[0m\n");
-                        scanf("%d", &cl.gaz_counter_id);
-                        printf("\033[33m[!] Enter the Water counter id: (integers only) (Enter negative number to skip)\033[0m\n");
-                        scanf("%d", &cl.water_counter_id);
-                        printf("\033[33m[!] Enter the client email: (leave it blank to skip)\033[0m\n");
-                        fgets(cl.email, sizeof(cl.email), stdin);
-                        cl.name[strcspn(cl.name, "\n")] = '\0';
-                        printf("\033[33m[!] Enter the client email: (leave it blank to skip)\033[0m\n");
-                        fgets(cl.email, sizeof(cl.email), stdin);
-                        cl.email[strcspn(cl.email, "\n")] = '\0';
-                        printf("\033[33m[!] Enter the client landline number: (negative number to skip)\033[0m\n");
-                        scanf("%d", &cl.fix_number);             
-                        printf("\033[33m[!] Enter the client landline subscription type: (leave it empty to skip)\033[0m\n");
-                        fgets(cl.fix_sub_type, sizeof(cl.fix_sub_type), stdin);
-                        cl.fix_sub_type[strcspn(cl.fix_sub_type, "\n")] = '\0';
-                        printf("\033[33m[!] Enter the client internet type: (leave it blank to skip)\033[0m\n");
-                        fgets(cl.internet_type, sizeof(cl.internet_type), stdin);
-                        cl.internet_type[strcspn(cl.internet_type, "\n")] = '\0'; 
-                        printf("\033[33m[!] Enter the client internet speed (negative number to skip): \033[0m\n");
-                        scanf("%d", &cl.internet_speed);                       
-                        UpdateClientDB(cl);
-                    }
+                   
+                    
+                        // Update Client Information
+                        printf("\033[33m[!] Enter the client id: (integers only)\033[0m\n");
+                        scanf("%d", &cl_id);
+                        while (getchar() != '\n'); // Clear buffer after scanf
+
+                        if (ClientExists(cl_id) != 1) {
+                            fprintf(stderr, "\033[31m[-] Cannot find the requested client %d\033[0m\n", cl_id);
+                        }
+                        else {
+                            Client cl = { 0 }; // Zero-initialize all fields
+                            cl.id = cl_id;
+
+                            printf("\033[33m[!] Enter the client name: (leave blank to keep current)\033[0m\n");
+                            fgets(cl.name, sizeof(cl.name), stdin);
+                            cl.name[strcspn(cl.name, "\n")] = '\0';
+                            if (cl.name[0] == ' ') cl.name[0] = '\0';
+
+                            printf("\033[33m[!] Enter the client family name: (leave blank to keep current)\033[0m\n");
+                            fgets(cl.family_name, sizeof(cl.family_name), stdin);
+                            cl.family_name[strcspn(cl.family_name, "\n")] = '\0';
+                            if (cl.family_name[0] == ' ') cl.family_name[0] = '\0';
+
+                            printf("\033[33m[!] Enter the Electricity counter id: (integers only) (Enter negative number to skip)\033[0m\n");
+                            scanf("%d", &cl.elec_counter_id);
+
+                            printf("\033[33m[!] Enter the Gaz counter id: (integers only) (Enter negative number to skip)\033[0m\n");
+                            scanf("%d", &cl.gaz_counter_id);
+
+                            printf("\033[33m[!] Enter the Water counter id: (integers only) (Enter negative number to skip)\033[0m\n");
+                            scanf("%d", &cl.water_counter_id);
+                            while (getchar() != '\n'); // Clear newline before fgets!
+
+                            printf("\033[33m[!] Enter the client email: (leave it blank to skip)\033[0m\n");
+                            fgets(cl.email, sizeof(cl.email), stdin);
+                            cl.email[strcspn(cl.email, "\n")] = '\0';
+                            if (cl.email[0] == ' ') cl.email[0] = '\0';
+
+                            printf("\033[33m[!] Enter the client landline number: (negative number to skip)\033[0m\n");
+                            scanf("%d", &cl.fix_number);
+                            while (getchar() != '\n'); // Clear newline before fgets!
+
+                            printf("\033[33m[!] Enter the client landline subscription type: (leave it empty to skip)\033[0m\n");
+                            fgets(cl.fix_sub_type, sizeof(cl.fix_sub_type), stdin);
+                            cl.fix_sub_type[strcspn(cl.fix_sub_type, "\n")] = '\0';
+                            if (cl.fix_sub_type[0] == ' ') cl.fix_sub_type[0] = '\0';
+
+                            printf("\033[33m[!] Enter the client internet type: (leave it blank to skip)\033[0m\n");
+                            fgets(cl.internet_type, sizeof(cl.internet_type), stdin);
+                            cl.internet_type[strcspn(cl.internet_type, "\n")] = '\0';
+                            if (cl.internet_type[0] == ' ') cl.internet_type[0] = '\0';
+
+                            printf("\033[33m[!] Enter the client internet speed (negative number to skip): \033[0m\n");
+                            scanf("%d", &cl.internet_speed);
+                            while (getchar() != '\n'); // Clear newline for next menu loop
+
+                            UpdateClientDB(cl);
+                        }
+                    
                     break;
                 case 4:
 					int subscription_type;             
@@ -200,8 +220,7 @@ int main() {
                         printf("\033[33m[!] Enter other taxes and services total amount: \033[0m\n");
                         scanf("%f", &other_taxes_services);
 						ElecGazCalc(new_index_elec, old_index_elec, new_index_gaz, old_index_gaz, elec_sub_type, gaz_sub_type, discount, other_taxes_services, REPE, RGPE, contract_kw, contribution, cl_id, TotalReport, &elec_id);
-                        PrintTotalReport(TotalReport, elec_id, water_id, intphone_id, cl_id);
-                        break;
+                        PrintTotalReport(TotalReport, &elec_id, &water_id, &intphone_id, cl_id);                        break;
 					case 1:
                         printf("\033[33m[!] Enter client id: \033[0m\n");
                         scanf("%d", &cl_id);
@@ -223,8 +242,7 @@ int main() {
                         printf("\033[33m[!] Enter consumer type (1 for domestic, 2 for commercial, 3 for industrial, 4 for institutional): \033[0m\n");
                         do {} while (scanf("%d", &consumer_type)==0 || consumer_type < 1 || consumer_type > 4);
                         WaterBillCalc(new_index_water, old_index_water, consumer_type, cl_id, TotalReport, &water_id);
-                        PrintTotalReport(TotalReport, elec_id, water_id, intphone_id, cl_id);
-                        break;
+                        PrintTotalReport(TotalReport, &elec_id, &water_id, &intphone_id, cl_id);                        break;
 					case 2:
                    
                         printf("\033[33m[!] Enter client id: \033[0m\n");
@@ -241,10 +259,8 @@ int main() {
                         }
 						char internet_type[20], phone_type[20];
 						float connection_speed, internet_months, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes, month_sub=0;
-						int o_month =12;
-						int o_year=2026;
 						printf("\033[33m[!] Enter internet months: \033[0m\n");
-                        scanf("%d", &internet_months);
+                        scanf("%f", &internet_months);
 						printf("\033[33m[!] Enter phone months amount (at least 1 month): \033[0m\n");
                         do{
                        }while(scanf("%f", &phone_months)==0 || phone_months < 1);
@@ -264,8 +280,7 @@ int main() {
 						GetClientColumnDB(cl_id, "fix_sub_type", phone_type,NULL,"clients",1);
                         GetClientColumnDB(cl_id, "internet_speed", NULL, &connection_speed,"clients",1);
                         IntPhoneCalc(cl_id, internet_type, connection_speed, internet_months, phone_type, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes, TotalReport, &intphone_id);     
-						PrintTotalReport(TotalReport, &elec_id, &water_id, &intphone_id, &cl_id);
-                        break;
+                        PrintTotalReport(TotalReport, &elec_id, &water_id, &intphone_id, cl_id);                        break;
 					default:
 						printf("\033[31m[-] Invalid subscription type. Please try again.\033[0m\n");
 					}

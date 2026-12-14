@@ -231,7 +231,6 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
     }
 }
 
-
 void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, int ClientId, int* TotalReport, int* water_id)
 {//consumtion cant be caluclated for 54321 and 1234
     float tva9=0;
@@ -411,7 +410,7 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
     g_bill.favorite_minutes = favorite_minutes;
     g_bill.same_type_minutes = same_type_minutes;
     if (strcmp(internet_type, "fiber") == 0) {
-        switch (connection_speed) {
+        switch (connection_speed) { 
         case 60:
             net_rate = 2200;
             break;
@@ -434,8 +433,11 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
             net_rate = 4200;
             break;
         default:
+            printf("\033[31m[-] Connection speed is not supported by ALG-TELECOME\033[0m\n");
             net_rate = 0;
+            return 0;
             break;
+           
         }
     }
     else if (strcmp(internet_type, "adsl") == 0) {
@@ -477,7 +479,7 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
     if (choice == 'y' || choice == 'Y') {
         char* html_content = build_int_phone_bill_html(&g_bill); //Build the html content for the bill.
         char email[100] = "";
-        GetMailById(client_id, email); //Get the uuser email address   
+        GetMailById(client_id, email); //Get the user email address from DB
         MailMessage msg = { 0 };
         msg.from = "minicalcservices@pcserver.ddns.net";
         msg.username = "minicalcservices@pcserver.ddns.net";
@@ -489,7 +491,7 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
         if (MailSend(&msg) != -1) {
             printf("\033[32m[+] Bill was sent through mail to %s\033[0m\n", email);
         }
-        free(html_content); //To free up memory.  
+        free(html_content); //To free up memory because html_content is too big.
     }
     printf("\033[34m[?]Do you want to save the bill as an html file? (y/n):\033[0m");
     scanf(" %c", &choice);
@@ -504,7 +506,6 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
                 print_internet_phone_ar(g_bill); // Call the function to save the bill as an HTML file
             }
         }
-        // Call the email function to send the bill to the client
     }
 }
 void PrintTotalReport(int* TotalReport, int* elec_id, int* water_id, int* intphone_id, int client_id) {
@@ -513,10 +514,10 @@ void PrintTotalReport(int* TotalReport, int* elec_id, int* water_id, int* intpho
     }
 
     if (*elec_id == 0 && *water_id == 0 && *intphone_id == 0) {
-        return; // No bills to report
+        return; // Cannot show annexB
     }
 
-    printf("\033[34m[*] Do you want to print the total report? (y/n): \033[0m");
+    printf("\033[34m[?] Do you want to print the total report? (y or n): \033[0m");
     char choice;
     scanf(" %c", &choice);
 
@@ -526,7 +527,7 @@ void PrintTotalReport(int* TotalReport, int* elec_id, int* water_id, int* intpho
         float elecgaz_ttc = 0.0f, water_ttc = 0.0f, intphone_ttc = 0.0f;
         float elec_gaz_tva = 0.0f, water_tva = 0.0f, phone_tva = 0.0f, int_tva = 0.0f;
 
-        // Fetch Electricity & Gas data if a bill ID exists
+        // Search Electricity/Gas data if a bill ID exists
         if (*elec_id > 0) {
             GetClientColumnDB(*elec_id, "ht", NULL, &elecgaz_ht, "elec_gaz_bills", 0);
             GetClientColumnDB(*elec_id, "ttc", NULL, &elecgaz_ttc, "elec_gaz_bills", 0);
@@ -540,7 +541,7 @@ void PrintTotalReport(int* TotalReport, int* elec_id, int* water_id, int* intpho
             GetClientColumnDB(*water_id, "tva", NULL, &water_tva, "water_bills", 0);
         }
 
-        // Fetch Internet & Phone data if a bill ID exists
+        // Fetch Internet and Phone data if a bill id exists
         if (*intphone_id > 0) {
             GetClientColumnDB(*intphone_id, "total_price", NULL, &intphone_ht, "int_phone_bills", 0);
             GetClientColumnDB(*intphone_id, "total_price_tva", NULL, &intphone_ttc, "int_phone_bills", 0);
@@ -557,10 +558,10 @@ void PrintTotalReport(int* TotalReport, int* elec_id, int* water_id, int* intpho
         GetDate(date_str);
         int index = 1;
 
-        // Print Header & Formatted Table
+        // Table which shows annexB testing in a beautiful way. (AI helped with it honestly)
         printf("\033[34m[%d] Client ID: %d | Date: %s\033[0m\n", index, client_id, date_str);
         printf("+--------------------+------------+---------------+---------------+---------------+\n");
-        printf("| Service            | Bill ID    | Before VAT    | VAT (TVA)     | After VAT     |\n");
+        printf("| Service            | Bill ID    | Before TVA    |     (TVA)     | After TVA     |\n");
         printf("+--------------------+------------+---------------+---------------+---------------+\n");
         printf("| Electricity & Gas  | %-10d | %13.2f | %13.2f | %13.2f |\n", *elec_id, elecgaz_ht, elec_gaz_tva, elecgaz_ttc);
         printf("| Water              | %-10d | %13.2f | %13.2f | %13.2f |\n", *water_id, water_ht, water_tva, water_ttc);
@@ -569,10 +570,10 @@ void PrintTotalReport(int* TotalReport, int* elec_id, int* water_id, int* intpho
         printf("| TOTAL              | -          | %13.2f | %13.2f | %13.2f |\n", before_vat_total, total_tva, after_vat_total);
         printf("+--------------------+------------+---------------+---------------+---------------+\n");
 
-        pay(after_vat_total);
+        pay(after_vat_total); //Execute Rami paiment function!
     }
 
-    // Reset counters and IDs whether the user answered 'y' or 'n'
+    // Reset counters and IDs whether the user answered 'y' or 'n' to reset the AnexB.
     *TotalReport = 0;
     *elec_id = 0;
     *water_id = 0;

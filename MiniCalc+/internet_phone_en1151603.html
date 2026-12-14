@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet & Telephone Bill</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#e9edf3;color:#263449;padding:30px 15px}
+.invoice{max-width:850px;margin:auto;background:white;border-radius:12px;overflow:hidden;box-shadow:0 8px 35px rgba(20,35,60,.10)}
+.header{background:#18283e;color:white;padding:30px 35px;border-top:6px solid #f29b38}
+.header-top{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:13px;font-weight:bold;color:#f4a64d;letter-spacing:2px}
+.invoice-label{font-size:11px;color:#aebbd0;border:1px solid #52647b;padding:7px 12px;border-radius:4px}
+.header h1{font-size:27px;margin-top:23px}
+.header p{color:#b8c5d8;font-size:13px;margin-top:7px}
+.period{display:flex;justify-content:space-between;align-items:center;background:#f29b38;color:#18283e;padding:16px 35px;gap:15px}
+.period span{font-size:12px;font-weight:bold}.period strong{font-size:16px}
+.content{padding:30px 35px}.section{margin-bottom:28px}
+.section-title{font-size:16px;font-weight:bold;margin-bottom:15px;color:#1c3452;display:flex;align-items:center;gap:9px}
+.section-title:before{content:"";width:5px;height:19px;background:#f29b38;border-radius:3px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.service-card{border:1px solid #e4e9f0;border-radius:9px;padding:19px;background:#f8fafc}
+.service-name{color:#728096;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+.service-card h3{font-size:19px;margin:10px 0;color:#1c3452}
+.price{font-size:22px;font-weight:bold;color:#ed9130}.service-card small{display:block;margin-top:5px;color:#8591a1;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f0f3f7;color:#52657e;text-align:left;padding:12px;font-size:12px}
+td{padding:13px 12px;border-bottom:1px solid #edf0f4}tbody tr:last-child td{border-bottom:none}
+.value{font-weight:bold;color:#273d59}.data{direction:ltr;text-align:right}
+.internet-details{background:#f5f8fc;border-radius:9px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.detail span{display:block;font-size:11px;color:#8491a3;margin-bottom:6px}
+.detail strong{font-size:15px;color:#243c5b}
+.financial{border:1px solid #e6eaf0;border-radius:9px;padding:18px 20px}
+.money-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0;border-bottom:1px solid #edf0f4;font-size:13px}
+.money-row:last-child{border-bottom:none}.money-row span{color:#65758a}
+.money-row strong{color:#293f5c;direction:ltr;white-space:nowrap}
+.money-row.subtotal{background:#f0f4f9;margin:8px -10px;padding:13px 10px;border-radius:5px}
+.money-row.subtotal span,.money-row.subtotal strong{font-weight:bold;color:#1d3b60}
+.total{background:#18283e;color:white;padding:24px;margin-top:20px;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.total span{font-size:14px;font-weight:bold}.total strong{font-size:27px;color:#ffb75e;direction:ltr}
+.footer{background:#f3f5f8;padding:20px;text-align:center;font-size:11px;color:#8491a1}
+.actions{max-width:850px;margin:20px auto;display:flex;justify-content:flex-end}
+.print-btn{background:#f29b38;color:#18283e;border:0;border-radius:6px;padding:12px 22px;font-size:13px;font-weight:bold;cursor:pointer}
+@media(max-width:600px){body{padding:10px 7px}.header{padding:23px 18px}.header h1{font-size:22px}.period{padding:14px 18px}.content{padding:22px 15px}.services{grid-template-columns:1fr}.internet-details{grid-template-columns:1fr 1fr;gap:15px}table{font-size:11px}th,td{padding:11px 7px}.financial{padding:12px}.money-row{font-size:11px}.total{padding:18px 14px}.total strong{font-size:22px}}
+@media print{body{padding:0;background:white}.invoice{box-shadow:none;max-width:100%}.actions{display:none}.header,.period,.total{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="invoice">
+<header class="header">
+<div class="header-top"><div class="brand">TELECOM SERVICES</div><div class="invoice-label">MONTHLY INVOICE</div></div>
+<h1>Internet & Telephone Bill</h1>
+<p>Communication Services Billing Statement</p>
+</header>
+<div class="period"><span>BILLING PERIOD</span><strong>2</strong></div>
+<main class="content">
+<section class="section">
+<h2 class="section-title">Subscribed Services</h2>
+<div class="services">
+<div class="service-card"><div class="service-name">Telephone Service</div><h3>fix250</h3><div class="price">945 DA</div><small>Amount excluding VAT</small></div>
+<div class="service-card"><div class="service-name">Internet Service</div><h3>adsl</h3><div class="price">3210 DA</div><small>Amount excluding VAT</small></div>
+</div></section>
+<section class="section">
+<h2 class="section-title">Telephone Usage Details</h2>
+<table><thead><tr><th>Call Category</th><th>Duration (Minutes)</th></tr></thead><tbody>
+<tr><td>Local Calls</td><td class="value data">11</td></tr>
+<tr><td>International Calls</td><td class="value data">11</td></tr>
+<tr><td>Favorite Number Calls</td><td class="value data">11</td></tr>
+<tr><td>Same-Network Calls</td><td class="value data">12</td></tr>
+</tbody></table></section>
+<section class="section">
+<h2 class="section-title">Internet Subscription Details</h2>
+<div class="internet-details">
+<div class="detail"><span>Connection Speed</span><strong>10</strong></div>
+<div class="detail"><span>Total Months</span><strong>2</strong></div>
+</div></section>
+<section class="section">
+<h2 class="section-title">Payment Summary</h2>
+<div class="financial">
+<div class="money-row"><span>Telephone Amount (Excl. VAT)</span><strong>945 DA</strong></div>
+<div class="money-row"><span>Internet Amount (Excl. VAT)</span><strong>3210 DA</strong></div>
+<div class="money-row"><span>Telephone VAT</span><strong>179 DA</strong></div>
+<div class="money-row"><span>Internet VAT</span><strong>609 DA</strong></div>
+<div class="money-row subtotal"><span>Total Before Tax</span><strong>4155 DA</strong></div>
+</div>
+<div class="total"><span>TOTAL AMOUNT TO PAY</span><strong>4943 DA</strong></div>
+</section></main>
+<footer class="footer">TELECOM SERVICES · Monthly Billing Statement<br><br>Thank you for choosing our services.</footer>
+</div>
+<div class="actions"><button class="print-btn" onclick="window.print()">Print / Save as PDF</button></div>
+</body></html>

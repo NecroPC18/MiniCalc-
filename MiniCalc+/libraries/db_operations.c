@@ -12,6 +12,7 @@ void SaveElecGazDB(ElecGazBill bill, int* TotalReport) {
     if (ResultCode != SQLITE_OK) {
         fprintf(stderr, "\033[31mErrorCode: %d Cannot open database: %s\033[0m\n",ResultCode, sqlite3_errmsg(db));
         sqlite3_close(db);
+        return;
     }
     //This block here prepares the SQL query to insert the data into the elec_gaz_biils table
     const char* insert_sql = "INSERT INTO elec_gaz_bills ("
@@ -197,7 +198,7 @@ void SaveIntPhoneDB(InternetPhoneBill bill, int* TotalReport) {
     
     sqlite3_finalize(stmt);
     sqlite3_close(db);
-    printf("\033[32m[+] Internet/phone bill was saved successfully in the database under the id: %d.\033[0m\n", bill_id);
+    printf("\033[32m[+] Internet/phone bill was saved successfully in the database under the id: %d.\033[0m\n", bill.facture_id);
     (*TotalReport) += 1;
 }
 
@@ -267,7 +268,7 @@ void DeleteClientDB(int client_id) {
         "DELETE FROM clients WHERE id = ?;"
     };
 
-    for (int i = 0; i < 4; i++) {
+	for (int i = 0; i < 4; i++) { // This loop iterates through the queries array and executes each query to delete the associated bills and client record.
         ResultCode = sqlite3_prepare_v2(db, queries[i], -1, &stmt, NULL);
         if (ResultCode != SQLITE_OK) {
             fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
@@ -396,7 +397,7 @@ void SearchBills(int client_id, int bill_type, char* date) {
         sql = "SELECT facture_id, client_id, date, ttc FROM water_bills WHERE client_id = ? AND date = ?;";
         break;
     case 2: //InternetBill
-        sql = "SELECT facture_id, client_id, date, ttc FROM internet_bills WHERE client_id = ? AND date = ?;";
+        sql = "SELECT facture_id, client_id, date, ttc FROM int_phone_bills WHERE client_id = ? AND date = ?;";
         break;   
     }
    int ResultCode = sqlite3_prepare_v2(db, sql, -1, &stmt, NULL); //Build the SQLQuery (The SQL job)
@@ -420,6 +421,7 @@ void SearchBills(int client_id, int bill_type, char* date) {
         return;
     }
     sqlite3_finalize(stmt); //Close up the connection to DB
+    sqlite3_close(db);
     printf("\033[32m[+] Found bills for client %d: %d\033[0m\n",client_id,counter);
 }
 int ClientExists(int client_id) {
@@ -428,7 +430,8 @@ int ClientExists(int client_id) {
     const char* sql = "SELECT 1 FROM clients WHERE id = ? LIMIT 1;";
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) {
         fprintf(stderr, "\033[31m[-] DB prepare failed: %s\033[0m\n", sqlite3_errmsg(db));
-        return;
+        sqlite3_close(db);
+        return -1;
     }
     sqlite3_bind_int(stmt, 1, client_id); //replace the id using safe functions to prevent SQL Injection.
     int ResultCode = sqlite3_step(stmt);
@@ -441,6 +444,7 @@ int ClientExists(int client_id) {
         exists = -1;
     }
     sqlite3_finalize(stmt);
+    sqlite3_close(db);
     return exists;
 }
 //Check if a client has a specific subscription type. 0 for electricity and gaz, 1 for water, 2 for internet.
@@ -488,6 +492,7 @@ void GetMailById(int client_id, char* email) {
         strcpy(email, sqlite3_column_text(stmt, 0));
     }
     sqlite3_finalize(stmt);
+    sqlite3_close(db);
 }
 void GetClientColumnDB(int specific_id, const char* column, char* out_txt, float* out_float, const char* table_name, int UseClientId) {
     sqlite3_stmt* stmt = NULL;
