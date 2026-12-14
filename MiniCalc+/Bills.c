@@ -9,6 +9,7 @@
 #include <BillTypes.h> // This header file is used to define the bill structure
 #include <MailMaster.h> // This header file is used to send emails using libcurl
 #include <time.h>
+#include "bank.h"
 ElecGazBill elec_gaz_bill = { 0 }; // This is our custom type that will hold all the information about a bill.
 WaterBill water_bill = {0};
 InternetPhoneBill g_bill = { 0 };
