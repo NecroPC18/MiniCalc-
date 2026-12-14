@@ -230,7 +230,7 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
 
 
 void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, int ClientId)
-{
+{//consumtion cant be caluclated for 54321 and 1234
     float tva9=0;
     float ht = 0; // amount befor taxes
     float consumption_amount = 0; // consumption in m3
