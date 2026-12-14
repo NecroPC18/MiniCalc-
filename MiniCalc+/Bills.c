@@ -307,15 +307,15 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
      //   consumer_type = "commercial consumer";
         fixed_water_fee = 450;
         fixed_sanitation_fee = 4500;
-        //water_cost = consumption_amount * 34.65; //It's not logical to double the cost 34 time!
-        //sanitation_cost = consumption_amount * 12.93;
+        water_cost = consumption_amount * 34.65; //It's not logical to double the cost 34 time!
+        sanitation_cost = consumption_amount * 12.93;
     }
     else if (consumer_type == 3) {
       //  consumer_type = "Industrial consumer";
         fixed_water_fee = 4500;
         fixed_sanitation_fee = 2100;
-        //	water_cost = consumption_amount * 40.95; It's not logical to double the cost 40 time! Med Amine
-        //	sanitation_cost = consumption_amount * 15.28; Med Amine
+        	water_cost = consumption_amount * 40.95; 
+        	sanitation_cost = consumption_amount * 15.28;
     }
     else if (consumer_type == 4) {
       //consumer_type = "Institutional consumer";
