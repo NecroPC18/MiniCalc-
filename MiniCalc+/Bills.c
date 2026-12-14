@@ -51,7 +51,7 @@ void GazCalc(int new_index, int old_index, char* sub_type, float* gaz_ht9, float
                 gaz_tva19 += t_price * 0.19;
             }
         }
-        else if (strcmp(*sub_type, "23nm") == 0) {
+        else if (strcmp(*sub_type, "23nm") == 0) {// batata didnt work i put 40 kw
             if (consumption <= 2500) {
                 t_price = consumption * 0.3245;
                 elec_gaz_bill.t1_gaz = t_price;
