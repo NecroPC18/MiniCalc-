@@ -552,7 +552,7 @@ void PrintTotalReport(int* TotalReport, int elec_id, int water_id, int intphone_
             printf("+--------------------+------------+---------------+---------------+---------------+\n");
             printf("| TOTAL              | -          | %13.2f | %13.2f | %13.2f |\n", before_vat_total, total_tva, after_vat_total);
             printf("+--------------------+------------+---------------+---------------+---------------+\n");
-       
+       		pay(after_vat_total);
 			*(TotalReport) = 0; // Reset the TotalReport flag after printing
 		}
 		return;
