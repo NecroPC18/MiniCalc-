@@ -325,7 +325,7 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
         printf("\033[31m[-] Invalid consumer type\033[0m\n");
     }
     management_fee = consumption_amount * 3;// Management fee RDG
-    water_quality_fee = water_cost * 0.04;	// Water quality fee RQE
+    water_quality_fee = water_cost * 0.04;	// Water quality fee RQE  //instialzation error in water cost
     water_economy_fee = water_cost * 0.04;	// Water economy fee REE
     ht = water_cost + sanitation_cost + fixed_water_fee + fixed_sanitation_fee; //Total before taxes	
     tva9 += ht * 0.09;
