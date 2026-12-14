@@ -9,7 +9,7 @@ int count = 0;
 int* TotalReport = &count;
 //int* TotalReport; // This variable is used to keep track of the total number of bills generated during the program's execution. It is initialized to zero at the start of the program and incremented each time a new bill is created. This allows for easy tracking and reporting of the total number of bills generated, which can be useful for auditing and analysis purposes.
 //*TotalReport = 0; // Initialize the total report counter to zero at the start of the program
-int* elec_id,water_id,intphone_id; 
+int elec_id = 0, water_id = 0, intphone_id = 0;
 int show_menu() {
     int choice = 0;
     printf("\033[36m+--------------------------------------+\033[0m\n");

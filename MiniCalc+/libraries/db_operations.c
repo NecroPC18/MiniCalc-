@@ -251,20 +251,25 @@ void InsertClient(Client cl)
 //This is for deleting a client from the db with all associated bills.
 void DeleteClientDB(int client_id) {
     sqlite3_stmt* stmt = NULL;
-    int ResultCode = sqlite3_open("MiniCalcDb+.db", &db);
+	int ResultCode = sqlite3_open("MiniCalcDb+.db", &db); //Open the database connection
     if (ResultCode != SQLITE_OK) {
         fprintf(stderr, "\033[31m[-] ErrorCode: %d Cannot open database: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
-        sqlite3_close(db);
+        if (db != NULL) {
+            sqlite3_close(db);
+        }
         return;
     }
-     char* queries[4] = {
+
+    const char* queries[4] = {
         "DELETE FROM water_bills WHERE client_id = ?;",
         "DELETE FROM elec_gaz_bills WHERE client_id = ?;",
         "DELETE FROM int_phone_bills WHERE client_id = ?;",
         "DELETE FROM clients WHERE id = ?;"
     };
+
     for (int i = 0; i < 4; i++) {
-        if (sqlite3_prepare_v2(db, queries[i], -1, &stmt, NULL) != SQLITE_OK) {
+        ResultCode = sqlite3_prepare_v2(db, queries[i], -1, &stmt, NULL);
+        if (ResultCode != SQLITE_OK) {
             fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
             sqlite3_finalize(stmt);
             sqlite3_close(db);
@@ -272,22 +277,26 @@ void DeleteClientDB(int client_id) {
         }
 
         sqlite3_bind_int(stmt, 1, client_id);
-        if (sqlite3_step(stmt) != SQLITE_DONE) {
+        ResultCode = sqlite3_step(stmt);
+        if (ResultCode != SQLITE_DONE) {
             fprintf(stderr, "\033[31m[-] ErrorCode: %d Delete failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
             sqlite3_finalize(stmt);
             sqlite3_close(db);
             return;
         }
-        if (i == 2 && sqlite3_changes(db) == 0) {
-            //No client exists, so nothing is done.
+        if (i == 3 && sqlite3_changes(db) == 0) {
             printf("\033[31m[-] No client found with id %d\033[0m\n", client_id);
+            sqlite3_finalize(stmt);
+            sqlite3_close(db);
             return;
         }
-        sqlite3_finalize(stmt); //free up the memory.
+
+        sqlite3_finalize(stmt);
         stmt = NULL;
     }
-    sqlite3_close(db); //Close the db connection.
-	printf("\033[32m[+] Client with id %d and all associated bills were deleted successfully.\033[0m\n", client_id);
+
+    sqlite3_close(db);
+    printf("\033[32m[+] Client with id %d and all associated bills were deleted successfully.\033[0m\n", client_id);
 }
 
 //Modify related client info in the db.

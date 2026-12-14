@@ -507,59 +507,74 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
         // Call the email function to send the bill to the client
     }
 }
-void PrintTotalReport(int* TotalReport, int* elec_id, int* water_id, int* intphone_id, int* client_id) {
-	if (*TotalReport >= 3) {
-        if (*elec_id == 0 && *water_id == 0 && *intphone_id == 0) {
-			return; // No bills to report
+void PrintTotalReport(int* TotalReport, int* elec_id, int* water_id, int* intphone_id, int client_id) {
+    if (TotalReport == NULL || *TotalReport < 3) {
+        return;
+    }
+
+    if (*elec_id == 0 && *water_id == 0 && *intphone_id == 0) {
+        return; // No bills to report
+    }
+
+    printf("\033[34m[*] Do you want to print the total report? (y/n): \033[0m");
+    char choice;
+    scanf(" %c", &choice);
+
+    if (choice == 'y' || choice == 'Y') {
+        // Initialize variables to 0.0f so missing bills don't cause garbage values
+        float elecgaz_ht = 0.0f, water_ht = 0.0f, intphone_ht = 0.0f;
+        float elecgaz_ttc = 0.0f, water_ttc = 0.0f, intphone_ttc = 0.0f;
+        float elec_gaz_tva = 0.0f, water_tva = 0.0f, phone_tva = 0.0f, int_tva = 0.0f;
+
+        // Fetch Electricity & Gas data if a bill ID exists
+        if (*elec_id > 0) {
+            GetClientColumnDB(*elec_id, "ht", NULL, &elecgaz_ht, "elec_gaz_bills", 0);
+            GetClientColumnDB(*elec_id, "ttc", NULL, &elecgaz_ttc, "elec_gaz_bills", 0);
+            GetClientColumnDB(*elec_id, "total_tva", NULL, &elec_gaz_tva, "elec_gaz_bills", 0);
         }
-        printf("\033[34m[*] Do you want to print the total report? (y/n):\033[0m");
-		char choice;
-		scanf(" %c", &choice);
-		if (choice == 'y' || choice == 'Y') {
-            // Initialize variables to 0.0f so missing bills don't cause garbage values
-            float elecgaz_ht = 0.0f, water_ht = 0.0f, intphone_ht = 0.0f;
-            float elecgaz_ttc = 0.0f, water_ttc = 0.0f, intphone_ttc = 0.0f;
-            float elec_gaz_tva = 0.0f, water_tva = 0.0f, phone_tva = 0.0f, int_tva = 0.0f;
 
-            // Get HT (Before VAT) of each bill
-            GetClientColumnDB(*elec_id, "ht", NULL, &elecgaz_ht, "elec_gaz_bills",0);
-            GetClientColumnDB(*water_id, "ht", NULL, &water_ht, "water_bills",0);
-            GetClientColumnDB(*intphone_id, "total_price", NULL, &intphone_ht, "int_phone_bills",0);
+        // Fetch Water data if a bill ID exists
+        if (*water_id > 0) {
+            GetClientColumnDB(*water_id, "ht", NULL, &water_ht, "water_bills", 0);
+            GetClientColumnDB(*water_id, "ttc", NULL, &water_ttc, "water_bills", 0);
+            GetClientColumnDB(*water_id, "tva", NULL, &water_tva, "water_bills", 0);
+        }
 
-            // Get TTC (After VAT) of each bill
-            GetClientColumnDB(*elec_id, "ttc", NULL, &elecgaz_ttc, "elec_gaz_bills",0);
-            GetClientColumnDB(*water_id, "ttc", NULL, &water_ttc, "water_bills",0);
-            GetClientColumnDB(*intphone_id, "total_price_tva", NULL, &intphone_ttc, "int_phone_bills",0);
+        // Fetch Internet & Phone data if a bill ID exists
+        if (*intphone_id > 0) {
+            GetClientColumnDB(*intphone_id, "total_price", NULL, &intphone_ht, "int_phone_bills", 0);
+            GetClientColumnDB(*intphone_id, "total_price_tva", NULL, &intphone_ttc, "int_phone_bills", 0);
+            GetClientColumnDB(*intphone_id, "phone_tva", NULL, &phone_tva, "int_phone_bills", 0);
+            GetClientColumnDB(*intphone_id, "internet_tva", NULL, &int_tva, "int_phone_bills", 0);
+        }
 
-            // Get TVA of each bill
-            GetClientColumnDB(*elec_id, "total_tva", NULL, &elec_gaz_tva, "elec_gaz_bills",0);
-            GetClientColumnDB(*water_id, "tva", NULL, &water_tva, "water_bills",0);
-            GetClientColumnDB(*intphone_id, "phone_tva", NULL, &phone_tva, "int_phone_bills",0);
-            GetClientColumnDB(*intphone_id, "internet_tva", NULL, &int_tva, "int_phone_bills",0);
-            float intphone_tva = phone_tva + int_tva;
-            float before_vat_total = elecgaz_ht + water_ht + intphone_ht;
-            float total_tva = elec_gaz_tva + water_tva + intphone_tva;
-            float after_vat_total = elecgaz_ttc + water_ttc + intphone_ttc;
+        float intphone_tva = phone_tva + int_tva;
+        float before_vat_total = elecgaz_ht + water_ht + intphone_ht;
+        float total_tva = elec_gaz_tva + water_tva + intphone_tva;
+        float after_vat_total = elecgaz_ttc + water_ttc + intphone_ttc;
 
-			int index = 0; // Assuming index is 1 for this example, you can modify it as needed
-            // Print Header & Formatted Table
-            printf("\033[34m[%d] Client ID: %d | Date: %s\033[0m\n", index++, *client_id, "date_str");
-            printf("+--------------------+------------+---------------+---------------+---------------+\n");
-            printf("| Service            | Bill ID    | Before VAT    | VAT (TVA)     | After VAT     |\n");
-            printf("+--------------------+------------+---------------+---------------+---------------+\n");
-            printf("| Electricity & Gas  | %-10d | %13.2f | %13.2f | %13.2f |\n", *elec_id, elecgaz_ht, elec_gaz_tva, elecgaz_ttc);
-            printf("| Water              | %-10d | %13.2f | %13.2f | %13.2f |\n", *water_id, water_ht, water_tva, water_ttc);
-            printf("| Internet & Phone   | %-10d | %13.2f | %13.2f | %13.2f |\n", *intphone_id, intphone_ht, intphone_tva, intphone_ttc);
-            printf("+--------------------+------------+---------------+---------------+---------------+\n");
-            printf("| TOTAL              | -          | %13.2f | %13.2f | %13.2f |\n", before_vat_total, total_tva, after_vat_total);
-            printf("+--------------------+------------+---------------+---------------+---------------+\n");
-       		pay(after_vat_total);
-			*(TotalReport) = 0; // Reset the TotalReport flag after printing
-            *elec_id = 0;
-			*water_id = 0;
-			*intphone_id = 0;
-		}
-		return;
-	}
+        char date_str[11] = "";
+        GetDate(date_str);
+        int index = 1;
 
+        // Print Header & Formatted Table
+        printf("\033[34m[%d] Client ID: %d | Date: %s\033[0m\n", index, client_id, date_str);
+        printf("+--------------------+------------+---------------+---------------+---------------+\n");
+        printf("| Service            | Bill ID    | Before VAT    | VAT (TVA)     | After VAT     |\n");
+        printf("+--------------------+------------+---------------+---------------+---------------+\n");
+        printf("| Electricity & Gas  | %-10d | %13.2f | %13.2f | %13.2f |\n", *elec_id, elecgaz_ht, elec_gaz_tva, elecgaz_ttc);
+        printf("| Water              | %-10d | %13.2f | %13.2f | %13.2f |\n", *water_id, water_ht, water_tva, water_ttc);
+        printf("| Internet & Phone   | %-10d | %13.2f | %13.2f | %13.2f |\n", *intphone_id, intphone_ht, intphone_tva, intphone_ttc);
+        printf("+--------------------+------------+---------------+---------------+---------------+\n");
+        printf("| TOTAL              | -          | %13.2f | %13.2f | %13.2f |\n", before_vat_total, total_tva, after_vat_total);
+        printf("+--------------------+------------+---------------+---------------+---------------+\n");
+
+        pay(after_vat_total);
+    }
+
+    // Reset counters and IDs whether the user answered 'y' or 'n'
+    *TotalReport = 0;
+    *elec_id = 0;
+    *water_id = 0;
+    *intphone_id = 0;
 }
