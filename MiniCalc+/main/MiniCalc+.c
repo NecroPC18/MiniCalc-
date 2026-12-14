@@ -233,7 +233,8 @@ int main() {
                         }
 						char internet_type[20], phone_type[20];
 						int connection_speed, internet_months, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes;
-						
+						int o_month =12;
+						int o_year=2026;
 						printf("\033[33m[!] Enter internet months: \033[0m\n");
                         scanf("%d", &internet_months);
 						printf("\033[33m[!] Enter phone months amount (at least 1 month): \033[0m\n");
@@ -254,7 +255,21 @@ int main() {
 						GetClientColumnDB(cl_id, "internet_type", internet_type, NULL);
 						GetClientColumnDB(cl_id, "fix_sub_type", phone_type,NULL);
                         GetClientColumnDB(cl_id, "internet_speed", NULL, &connection_speed);
-                        IntPhoneCalc(cl_id, internet_type, connection_speed, internet_months, phone_type, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes);
+                        IntPhoneCalc(
+   client_id,
+     internet_type,
+     connection_speed,
+     month_add,
+     month_sub,
+     &o_month,
+     &o_year,
+      phone_type,
+     phone_months,
+     local_minutes,
+     international_minutes,
+     favorite_minutes,
+     same_type_minutes
+);
 						break;
 					default:
 						printf("\033[31m[-] Invalid subscription type. Please try again.\033[0m\n");
