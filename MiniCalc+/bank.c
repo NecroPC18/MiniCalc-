@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include "bank.h"
 
-void pay(int pay_amount) {
+void pay(float pay_amount) {
     int count = 0;
     int num;
 
