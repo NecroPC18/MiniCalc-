@@ -9,6 +9,7 @@
 #include <BillTypes.h> // This header file is used to define the bill structure
 #include <MailMaster.h> // This header file is used to send emails using libcurl
 #include <time.h>
+#include "bank.h"
 ElecGazBill elec_gaz_bill = { 0 }; // This is our custom type that will hold all the information about a bill.
 WaterBill water_bill = {0};
 InternetPhoneBill g_bill = { 0 };
@@ -549,7 +550,7 @@ void PrintTotalReport(int* TotalReport, int elec_id, int water_id, int intphone_
             printf("+--------------------+------------+---------------+---------------+---------------+\n");
             printf("| TOTAL              | -          | %13.2f | %13.2f | %13.2f |\n", before_vat_total, total_tva, after_vat_total);
             printf("+--------------------+------------+---------------+---------------+---------------+\n");
-       
+       		pay(after_vat_total);
 			*(TotalReport) = 0; // Reset the TotalReport flag after printing
 		}
 		return;
