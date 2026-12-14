@@ -219,7 +219,7 @@ void ElecGazCalc(int elec_new_index, int elec_old_index, int gaz_new_index, int 
     printf("\033[34m[?]Do you want to save the bill as an html file? (y/n):\033[0m");
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
-        printf("\033[34m[?] Choose 'e' for English, 'a' for Arabic::\033[0m");
+        printf("\033[34m[?] Choose 'e' for English, 'a' for Arabic:\033[0m");
         scanf(" %c", &choice);
 		if (choice == 'e') { 
 			print_elec_gaz_en(elec_gaz_bill); // Call the function to save the bill as an HTML file
@@ -383,7 +383,7 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
     scanf(" %c", &choice);
     if (choice == 'y' || choice == 'Y') {
         if (choice == 'y' || choice == 'Y') {
-            printf("\033[34m[?] Choose 'e' for English, 'a' for Arabic::\033[0m");
+            printf("\033[34m[?] Choose 'e' for English, 'a' for Arabic:\033[0m");
             scanf(" %c", &choice);
             if (choice == 'e') {
                 print_water_en(water_bill); // Call the function to save the bill as an HTML file
@@ -391,7 +391,6 @@ void WaterBillCalc(int water_new_index, int water_old_index, int consumer_type, 
             else {
                 print_water_ar(water_bill); // Call the function to save the bill as an HTML file
             }
-
         }
         // Call the email function to send the bill to the client
     }
@@ -444,7 +443,6 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
         case 15:  net_rate = 2000; break;
         case 20:  net_rate = 2150; break;
         case 50:  net_rate = 2350; break;
-        case 100: net_rate = 2550; break;
         default:  net_rate = 0;    break;
         }
     }
@@ -510,7 +508,7 @@ void IntPhoneCalc(int client_id, char internet_type[], int connection_speed, int
 }
 void PrintTotalReport(int* TotalReport, int elec_id, int water_id, int intphone_id, int client_id) {
 	if (*TotalReport == 3) {
-		printf("\033[31m[*] Do you want to print the total report? (y/n):\033[0m");
+		printf("\033[34m[*] Do you want to print the total report? (y/n):\033[0m");
 		char choice;
 		scanf(" %c", &choice);
 		if (choice == 'y' || choice == 'Y') {

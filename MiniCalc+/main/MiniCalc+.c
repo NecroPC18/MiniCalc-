@@ -71,12 +71,12 @@ int main() {
 				
                     }
                     else {
-                        printf("\033[33m[!] Enter the client landline subscription type:\033[0m\n");
+                        printf("\033[33m[!] Enter the client landline subscription type (fix250/fix500/fix750):\033[0m\n");
                         scanf("%s", cl.fix_sub_type);
-                        printf("\033[33m[!] Enter the client internet type:\033[0m\n");
+                        printf("\033[33m[!] Enter the client internet type: (adsl or fiber)\033[0m\n");
                         do {
                         } while (scanf("%s", cl.internet_type) == 0 && (strcmp(cl.internet_type, "adsl") != 0 || strcmp(cl.internet_type, "fiber") != 0));
-                        printf("\033[33m[!] Enter the client internet speed: \033[0m\n");
+                        printf("\033[33m[!] Enter the client internet speed: (10/15/20/50 Mbps for adsl and 60/120/240/480/600/1000/1500 Mbps for fiber) \033[0m\n");
                         scanf("%d", &cl.internet_speed);
                     }			
                     InsertClient(cl);
@@ -248,16 +248,16 @@ int main() {
 						printf("\033[33m[!] Enter phone months amount (at least 1 month): \033[0m\n");
                         do{
                        }while(scanf("%d", &phone_months)==0 || phone_months < 1);
-						printf("\033[33m[!] Enter local numbers minutes: \033[0m\n");
+						printf("\033[33m[!] Enter call durations via local landline numbers (in min): \033[0m\n");
                         do {
                         } while (scanf("%d", &local_minutes) == 0 || local_minutes < 0);
-						printf("\033[33m[!] Enter international numbers' minutes: \033[0m\n");
+						printf("\033[33m[!] Enter call durations via international numbers (in min): \033[0m\n");
                         do {
                         } while (scanf("%d", &international_minutes) == 0 || international_minutes < 0);
-						printf("\033[33m[!] Enter favorite numbers' total minutes : \033[0m\n");
+						printf("\033[33m[!] Enter call durations via favorite landline numbers (in min) : \033[0m\n");
                         do {
                         } while (scanf("%d", &favorite_minutes) == 0 || favorite_minutes < 0);
-						printf("\033[33m[!] Enter same type numbers' minutes: \033[0m\n");
+						printf("\033[33m[!] Enter call durations via cell-phones (in min): \033[0m\n");
                         do {
                         } while (scanf("%d", &same_type_minutes) == 0 || same_type_minutes < 0);
 						GetClientColumnDB(cl_id, "internet_type", internet_type, NULL,"clients",1);

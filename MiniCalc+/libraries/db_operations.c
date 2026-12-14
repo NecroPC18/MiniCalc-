@@ -257,12 +257,13 @@ void DeleteClientDB(int client_id) {
         sqlite3_close(db);
         return;
     }
-    const char* queries[3] = {
+     char* queries[4] = {
         "DELETE FROM water_bills WHERE client_id = ?;",
         "DELETE FROM elec_gaz_bills WHERE client_id = ?;",
+        "DELETE FROM int_phone_bills WHERE client_id = ?;",
         "DELETE FROM clients WHERE id = ?;"
     };
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < 4; i++) {
         if (sqlite3_prepare_v2(db, queries[i], -1, &stmt, NULL) != SQLITE_OK) {
             fprintf(stderr, "\033[31m[-] ErrorCode: %d Prepare failed: %s\033[0m\n", ResultCode, sqlite3_errmsg(db));
             sqlite3_finalize(stmt);
