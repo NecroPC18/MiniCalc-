@@ -4,6 +4,7 @@
 #include <BillTypes.h>
 #include <db_operations.h>
 #include <Bills.h>
+#include "bank.h"
 int count = 0;
 int* TotalReport = &count;
 //int* TotalReport; // This variable is used to keep track of the total number of bills generated during the program's execution. It is initialized to zero at the start of the program and incremented each time a new bill is created. This allows for easy tracking and reporting of the total number of bills generated, which can be useful for auditing and analysis purposes.
