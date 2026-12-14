@@ -240,31 +240,31 @@ int main() {
                             break;
                         }
 						char internet_type[20], phone_type[20];
-						int connection_speed, internet_months, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes, month_sub=0;
+						float connection_speed, internet_months, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes, month_sub=0;
 						int o_month =12;
 						int o_year=2026;
 						printf("\033[33m[!] Enter internet months: \033[0m\n");
                         scanf("%d", &internet_months);
 						printf("\033[33m[!] Enter phone months amount (at least 1 month): \033[0m\n");
                         do{
-                       }while(scanf("%d", &phone_months)==0 || phone_months < 1);
+                       }while(scanf("%f", &phone_months)==0 || phone_months < 1);
 						printf("\033[33m[!] Enter call durations via local landline numbers (in min): \033[0m\n");
                         do {
-                        } while (scanf("%d", &local_minutes) == 0 || local_minutes < 0);
+                        } while (scanf("%f", &local_minutes) == 0 || local_minutes < 0);
 						printf("\033[33m[!] Enter call durations via international numbers (in min): \033[0m\n");
                         do {
-                        } while (scanf("%d", &international_minutes) == 0 || international_minutes < 0);
+                        } while (scanf("%f", &international_minutes) == 0 || international_minutes < 0);
 						printf("\033[33m[!] Enter call durations via favorite landline numbers (in min) : \033[0m\n");
                         do {
-                        } while (scanf("%d", &favorite_minutes) == 0 || favorite_minutes < 0);
+                        } while (scanf("%f", &favorite_minutes) == 0 || favorite_minutes < 0);
 						printf("\033[33m[!] Enter call durations via cell-phones (in min): \033[0m\n");
                         do {
-                        } while (scanf("%d", &same_type_minutes) == 0 || same_type_minutes < 0);
+                        } while (scanf("%f", &same_type_minutes) == 0 || same_type_minutes < 0);
 						GetClientColumnDB(cl_id, "internet_type", internet_type, NULL,"clients",1);
 						GetClientColumnDB(cl_id, "fix_sub_type", phone_type,NULL,"clients",1);
                         GetClientColumnDB(cl_id, "internet_speed", NULL, &connection_speed,"clients",1);
                         IntPhoneCalc(cl_id, internet_type, connection_speed, internet_months, phone_type, phone_months, local_minutes, international_minutes, favorite_minutes, same_type_minutes, TotalReport, &intphone_id);     
-						PrintTotalReport(TotalReport, elec_id, water_id, intphone_id, cl_id);
+						PrintTotalReport(TotalReport, &elec_id, &water_id, &intphone_id, &cl_id);
                         break;
 					default:
 						printf("\033[31m[-] Invalid subscription type. Please try again.\033[0m\n");

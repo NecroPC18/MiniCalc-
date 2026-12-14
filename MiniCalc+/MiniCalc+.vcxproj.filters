@@ -39,6 +39,9 @@
     <ClCompile Include="libraries\HtmlHandler.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="bank.c">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="libraries\sqlite3.h">
@@ -368,6 +371,9 @@
     <ClInclude Include="libraries\HtmlHandler.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
+    <ClInclude Include="bank.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="libraries\curl\lib\libbrotlicommon.a" />
@@ -387,5 +393,8 @@
       <Filter>Fichiers sources</Filter>
     </None>
     <None Include="MiniCalcDb+.db" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="accounts.txt" />
   </ItemGroup>
 </Project>

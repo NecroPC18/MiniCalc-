@@ -178,6 +178,7 @@ xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="bank.c" />
     <ClCompile Include="Bills.c" />
     <ClCompile Include="libraries\BillTypes.c" />
     <ClCompile Include="libraries\db_operations.c" />
@@ -187,6 +188,7 @@ xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="main\MiniCalc+.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="bank.h" />
     <ClInclude Include="Bills.h" />
     <ClInclude Include="libraries\BillTypes.h" />
     <ClInclude Include="libraries\curl\include\brotli\decode.h" />
@@ -311,6 +313,9 @@ xcopy /Y /D "$(ProjectDir)libraries\curl\bin\*.dll" "$(OutDir)"</Command>
     <Library Include="libraries\curl\lib\libbrotlidec.a" />
     <Library Include="libraries\curl\lib\libcrypto.a" />
     <Library Include="libraries\curl\lib\libcurl.lib" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="accounts.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
