@@ -34,8 +34,8 @@ typedef struct {
 } WaterBill;
 
 typedef struct {
-	int client_id;
-	int facture_id;
+    int client_id;
+    int facture_id;
     char internet_type[50];
     int connection_speed;
     int internet_months;
@@ -51,10 +51,6 @@ typedef struct {
     int phone_tva;
     int total_price;
     int total_price_tva;
-	int internet_month_stealing;
-	int old_month;
-    int old_year;
-	
 } InternetPhoneBill;
 typedef struct {
     char name[100];
